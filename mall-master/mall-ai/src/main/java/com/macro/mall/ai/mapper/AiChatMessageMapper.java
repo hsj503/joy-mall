@@ -27,8 +27,14 @@ public interface AiChatMessageMapper {
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int insert(AiChatMessage message);
 
+    /** 追问只需上一条有效用户提问，按 idx_session(session_id, id) 从最新消息向前查找。 */
+    @Select("SELECT content FROM ai_chat_message "
+            + "WHERE session_id = #{sessionId} AND role = 'user' "
+            + "AND content REGEXP '[^[:space:]]' ORDER BY id DESC LIMIT 1")
+    String latestUserQuestion(@Param("sessionId") Long sessionId);
+
     /**
-     * 查询会话的全部历史消息（按 id 升序），用于上下文追问与历史展示。
+     * 查询会话的全部历史消息（按 id 升序），用于历史展示。
      *
      * @param sessionId 会话ID
      * @return 消息列表

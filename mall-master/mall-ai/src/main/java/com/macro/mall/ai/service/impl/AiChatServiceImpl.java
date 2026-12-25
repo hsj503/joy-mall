@@ -73,8 +73,8 @@ public class AiChatServiceImpl implements AiChatService {
         Long memberId = request.getMemberId() == null ? ANONYMOUS_MEMBER_ID : request.getMemberId();
 
         Long sessionId = resolveSession(request.getSessionId(), memberId, question);
-        List<AiChatMessage> history = listMessages(sessionId);
-        String effectiveQuery = buildEffectiveQuery(question, history);
+        String effectiveQuery = sessionId.equals(request.getSessionId())
+                ? buildEffectiveQuery(question, sessionId) : question;
         saveMessage(sessionId, ROLE_USER, question, null);
 
         AiChatResponse gatewayResponse = callGateway(request);
@@ -251,21 +251,23 @@ public class AiChatServiceImpl implements AiChatService {
      * 构造带上下文的检索词：识别出「再便宜点」这类追问时，拼接上一轮用户问题，
      * 使 HybridSearchService 的价格意图重排基于会话上下文生效。
      */
-    private String buildEffectiveQuery(String question, List<AiChatMessage> history) {
-        String lastUserQuestion = null;
-        for (int i = history.size() - 1; i >= 0; i--) {
-            AiChatMessage message = history.get(i);
-            if (message != null && ROLE_USER.equals(message.getRole())
-                    && message.getContent() != null && !message.getContent().trim().isEmpty()) {
-                lastUserQuestion = message.getContent().trim();
-                break;
-            }
-        }
+    private String buildEffectiveQuery(String question, Long sessionId) {
         boolean followUp = question.length() <= 12
                 || question.contains("再") || question.contains("更") || question.contains("便宜")
                 || question.contains("还有") || question.contains("换") || question.contains("其他");
-        if (followUp && lastUserQuestion != null && !lastUserQuestion.equals(question)) {
-            return lastUserQuestion + " " + question;
+        if (!followUp) {
+            return question;
+        }
+        try {
+            String previous = aiChatMessageMapper.latestUserQuestion(sessionId);
+            if (previous != null) {
+                previous = previous.trim();
+                if (!previous.isEmpty() && !previous.equals(question)) {
+                    return previous + " " + question;
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.warn("查询上一条用户提问失败，按当前问题检索 sessionId={}", sessionId, e);
         }
         return question;
     }

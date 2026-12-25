@@ -149,6 +149,9 @@ public class KeywordRecallClient {
         if (budget != null) {
             for (String candidate : candidates) {
                 queryAndAppend(candidate, budget, limit, collected, seen);
+                if (collected.size() >= limit) {
+                    return collected;
+                }
             }
         }
         for (String candidate : candidates) {
@@ -210,7 +213,7 @@ public class KeywordRecallClient {
         }
         candidates.add(keyword);
         for (String category : CATEGORY_TOKENS) {
-            if (keyword.contains(category)) {
+            if (!keyword.equals(category) && keyword.contains(category)) {
                 candidates.add(category);
             }
         }

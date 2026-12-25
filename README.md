@@ -12,7 +12,7 @@ JoyMall 是一个全栈电商项目。用户可以在商城里搜索商品、咨
 
 - **秒杀与对账**。Redis Lua 预扣库存，RabbitMQ 异步处理订单，数据库唯一索引限制重复购买。见 [系统架构](mall-master/docs/architecture.md) 和 [秒杀实测](mall-master/docs/phase-7.1.md)。
 - **导购与检索**。支持关键词和向量检索结果融合。开发环境默认使用模拟 AI 响应，无需外部模型密钥。见 [设计说明](mall-master/docs/design-ab.md)。
-- **性能验证**。[压测脚本](mall-master/docs/perf) 和 [本机实测报告](mall-master/docs/perf/results-2026-12-12.md) 包含测试条件、原始数据和对账结果。模拟 AI 的耗时不能代表真实模型的响应速度。
+- **性能验证**。[导购和混合检索实测](mall-master/docs/phase-8.md) 使用含 20 件商品的本机 ES 索引和模拟向量结果。预热后 16 个客户端下，关键词搜索与混合检索三轮 P95 中位数分别为 94.584 和 258.748 毫秒。72 次故障测试均返回降级商品卡。详见[性能报告](mall-master/docs/performance-report.md)和[离线复核命令](mall-master/docs/perf/t08/README.md)。
 
 ## 本地运行
 

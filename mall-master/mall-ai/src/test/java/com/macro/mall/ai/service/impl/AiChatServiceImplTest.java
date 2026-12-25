@@ -37,9 +37,11 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 /**
@@ -100,6 +102,33 @@ class AiChatServiceImplTest {
     }
 
     @Test
+    void newSessionShouldNotReadAnyHistory() {
+        when(aiChatSessionMapper.insert(any(AiChatSession.class))).thenAnswer(call -> {
+            call.getArgument(0, AiChatSession.class).setId(78L);
+            return 1;
+        });
+
+        AiChatResponse response = service.chat(request(null, "再便宜点", 3));
+
+        assertEquals(78L, response.getSessionId());
+        verify(hybridSearchService).search("再便宜点", 3, 60);
+        verify(aiChatMessageMapper, times(2)).insert(any(AiChatMessage.class));
+        verifyNoMoreInteractions(aiChatMessageMapper);
+    }
+
+    @Test
+    void independentQuestionInExistingSessionShouldNotReadAnyHistory() {
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        String question = "推荐一款适合长途旅行使用的拍照手机";
+
+        service.chat(request(55L, question, 3));
+
+        verify(hybridSearchService).search(question, 3, 60);
+        verify(aiChatMessageMapper, times(2)).insert(any(AiChatMessage.class));
+        verifyNoMoreInteractions(aiChatMessageMapper);
+    }
+
+    @Test
     void gatewayDegradedShouldPropagateDegradedAndFallbackSource() {
         when(aiGateway.chat(any())).thenReturn(gatewayResponse(true));
 
@@ -142,28 +171,42 @@ class AiChatServiceImplTest {
         existing.setId(55L);
         when(aiChatSessionMapper.selectById(55L)).thenReturn(existing);
 
-        AiChatMessage previousUser = new AiChatMessage();
-        previousUser.setRole("user");
-        previousUser.setContent("2000 元以内拍照手机");
-        AiChatMessage previousAssistant = new AiChatMessage();
-        previousAssistant.setRole("assistant");
-        previousAssistant.setContent("已为您找到商品");
-        when(aiChatMessageMapper.listBySessionId(55L))
-                .thenReturn(Arrays.asList(previousUser, previousAssistant));
+        when(aiChatMessageMapper.latestUserQuestion(55L)).thenReturn("  2000 元以内拍照手机  ");
 
         service.chat(request(55L, "再便宜点", 3));
 
-        ArgumentCaptor<String> keywordCaptor = ArgumentCaptor.forClass(String.class);
-        verify(hybridSearchService).search(keywordCaptor.capture(), anyInt(), anyInt());
-        assertTrue(keywordCaptor.getValue().contains("2000"));
-        assertTrue(keywordCaptor.getValue().contains("再便宜点"));
+        verify(hybridSearchService).search("2000 元以内拍照手机 再便宜点", 3, 60);
+        var messages = inOrder(aiChatMessageMapper);
+        messages.verify(aiChatMessageMapper).latestUserQuestion(55L);
+        messages.verify(aiChatMessageMapper, times(2)).insert(any(AiChatMessage.class));
+        verify(aiChatMessageMapper, never()).listBySessionId(anyLong());
+    }
+
+    @Test
+    void repeatedQuestionShouldNotDuplicateTheSearchTerms() {
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        when(aiChatMessageMapper.latestUserQuestion(55L)).thenReturn(" 手机 ");
+
+        service.chat(request(55L, "手机", 3));
+
+        verify(hybridSearchService).search("手机", 3, 60);
+    }
+
+    @Test
+    void failedContextReadShouldSearchWithTheCurrentQuestion() {
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        when(aiChatMessageMapper.latestUserQuestion(55L)).thenThrow(new RuntimeException("db down"));
+
+        AiChatResponse response = service.chat(request(55L, "再便宜点", 3));
+
+        verify(aiChatMessageMapper).latestUserQuestion(55L);
+        verify(hybridSearchService).search("再便宜点", 3, 60);
+        assertEquals(2, response.getItems().size());
     }
 
     @Test
     void persistenceFailureShouldNotBreakChatResponse() {
         when(aiChatSessionMapper.insert(any(AiChatSession.class)))
-                .thenThrow(new RuntimeException("db down"));
-        when(aiChatMessageMapper.listBySessionId(anyLong()))
                 .thenThrow(new RuntimeException("db down"));
         when(aiChatMessageMapper.insert(any(AiChatMessage.class)))
                 .thenThrow(new RuntimeException("db down"));

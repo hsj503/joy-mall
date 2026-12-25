@@ -14,6 +14,7 @@
 | `已实现` | 现在就能现场跑通 | 1、2、3、4、5、6、7（T01 / T02 / T03 / T04 全部落地） |
 | `已实现`（T05 进阶） | T05 五项能力已落地、可演示，但演示耗时较长 | 第 7 节「T05 进阶演示」：延迟关单、对账、ES 同步、后台文案按钮 |
 | 部分实测 | 本机秒杀突发请求 | 仅引用 [T07](phase-7.md) 和 [T07.1](phase-7.1.md) 已验证的范围 |
+| 部分实测 | 本机导购与检索 | [T08](phase-8.md) 使用真实 ES 与模拟向量。演示时区分模拟网关、HTTP 故障验证和外部真实模型 |
 
 **红线**：
 - 分镜 4、5 已由 T03 落地，直接按正式路径演示；**不要**再讲「这部分正在开发」。
@@ -33,7 +34,7 @@
 | 3 | 数据库 | 导入 `document/sql/mall.sql` + `ai_ddl.sql` + `seckill_ddl.sql` | 6 张新表存在；`pms_product` 有商品数据 |
 | 4 | 检查演示数据 | 使用专用会员与新活动，核对 Redis 库存和现有队列 TTL | 保留历史活动与库存 |
 | 5 | 编译 | `mvn clean install -DskipTests -Ddocker.skip=true` | T03 验收：9 个模块 BUILD SUCCESS |
-| 6 | 测试（可选） | 见 [T07.1 验证命令](phase-7.1.md)，本机已有队列 TTL 为 10 秒 | T07.1 回归 135 项通过，包含 3 项按需基础设施测试 |
+| 6 | 测试（可选） | 见 [T08 验证命令](phase-8.md)，使用隔离 ES，本机已有队列 TTL 为 10 秒 | T08 后端回归 143 项通过，包含 3 项按需基础设施测试 |
 | 7 | 启动 | `mall-admin` 8080、`mall-portal` 8085、`mall-ai` 8083、`mall-search` 8081 | 四个 Swagger UI 可访问；AI 演示只启 8083 即可 |
 | 8 | mock 开关 | 确认 `mall-ai/src/main/resources/application-dev.yml` 中 `ai.provider.mock-mode: true` | 凭证保持空占位 |
 | 9 | 演示数据 | 准备一个**真实存在的 skuId**、秒杀价、库存、起止时间，记下 `<skuId>` / `<stock>` / `<activityId>` | 不在文档里写死数字 |
