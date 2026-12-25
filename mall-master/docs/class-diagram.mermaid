@@ -1,0 +1,140 @@
+classDiagram
+    class CommonResult~T~ {
+        +Integer code
+        +String message
+        +T data
+        +success(T) CommonResult
+        +failed() CommonResult
+    }
+    class AiChatRequest {
+        +Long sessionId
+        +String question
+        +Integer topN
+    }
+    class AiChatResponse {
+        +Long sessionId
+        +String answer
+        +List~RecommendItemDTO~ items
+        +String source
+        +Boolean degraded
+    }
+    class RecommendItemDTO {
+        +Long skuId
+        +String reason
+        +Double score
+    }
+    class HybridItem {
+        +Long skuId
+        +Double score
+        +String source
+    }
+    class AiCallLog {
+        +Long id
+        +String module
+        +String provider
+        +Integer costMs
+        +Boolean success
+        +Boolean fallback
+    }
+    class SeckillActivity {
+        +Long id
+        +Long skuId
+        +BigDecimal seckillPrice
+        +Integer stock
+        +LocalDateTime startTime
+        +LocalDateTime endTime
+        +Integer status
+    }
+    class SeckillOrder {
+        +Long id
+        +Long activityId
+        +Long memberId
+        +Long skuId
+        +String orderNo
+        +Integer status
+    }
+    class SeckillOrderMessage {
+        +Long activityId
+        +Long memberId
+        +String orderNo
+    }
+
+    class AiGateway {
+        -DifyClient difyClient
+        -FastGPTClient fastGPTClient
+        -AiCallLogService logService
+        +chat(AiChatRequest) AiChatResponse
+        +generateCopy(AiCopyRequest) AiCopyResponse
+        -fallback(String) AiChatResponse
+    }
+    class AiChatService {
+        +chat(AiChatRequest) AiChatResponse
+        +listMessages(Long) List~AiChatMessage~
+    }
+    class HybridSearchService {
+        +hybridSearch(String, int, int) List~HybridItem~
+        -rrfFusion(List, List, int) List~HybridItem~
+    }
+    class DifyClient {
+        +workflow(String, Object) String
+        +chatMessages(String, String) String
+    }
+    class FastGPTClient {
+        +knowledgeSearch(String, String) String
+    }
+    class VectorStoreClient {
+        +search(String, int) List~HybridItem~
+    }
+    class SeckillService {
+        -RedisService redisService
+        -LuaScriptLoader luaLoader
+        +seckill(Long, Long) Long
+        +queryResult(Long, Long) SeckillResult
+    }
+    class SeckillOrderConsumer {
+        +consume(SeckillOrderMessage) void
+    }
+    class OrderCloseConsumer {
+        +closeTimeoutOrder(Long) void
+    }
+    class ReconcileJob {
+        +reconcile() void
+    }
+    class EsSyncConsumer {
+        +syncProduct(Long) void
+    }
+    class RedisService {
+        +executeLua(String, List, Object...) Object
+        +setNxEx(String, String, long) Boolean
+    }
+    class LuaScriptLoader {
+        +getScript(String) String
+    }
+
+    AiChatRequest ..> AiGateway : 输入
+    AiGateway --> DifyClient : 调用
+    AiGateway --> FastGPTClient : 调用
+    AiGateway --> AiCallLogService : 记录
+    AiGateway ..> AiChatResponse : 输出
+    AiChatResponse *-- RecommendItemDTO : 包含
+    AiChatService --> AiGateway : 编排
+    AiChatService --> HybridSearchService : 检索增强
+    HybridSearchService --> VectorStoreClient : 向量召回
+    HybridSearchService --> DifyClient : 关键词召回(经mall-search)
+    HybridSearchService ..> HybridItem : 产出
+    AiGateway ..> AiCallLog : 落库
+    CommonResult ..> AiChatResponse : 封装
+    CommonResult ..> HybridItem : 封装
+
+    AiGateway ..> SeckillService : 无(解耦)
+    SeckillService --> RedisService : Lua预扣
+    SeckillService --> LuaScriptLoader : 加载脚本
+    RedisService --> LuaScriptLoader : 使用
+    SeckillService ..> SeckillOrderMessage : 发MQ
+    SeckillOrderMessage ~> SeckillOrderConsumer : 消费
+    SeckillOrderConsumer ..> SeckillOrder : 落库
+    SeckillOrderConsumer ..> EsSyncConsumer : 触发同步
+    SeckillActivity "1" --> "0..*" SeckillOrder : 包含
+    OrderCloseConsumer ..> SeckillOrder : 关单
+    ReconcileJob ..> SeckillActivity : 对账
+    ReconcileJob ..> RedisService : 读库存

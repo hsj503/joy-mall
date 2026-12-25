@@ -1,0 +1,13 @@
+# 本机压测时与 dev 组合启用。常规 dev / prod 不引入这组参数。
+logging:
+  level:
+    com.macro.mall: info
+    # 压测时关闭逐请求的接口入参和返回体日志，避免记录测试凭证。
+    com.macro.mall.common.log: "OFF"
+    # 保留重试与失败告警，减少逐单成功日志造成的写入竞争。
+    com.macro.mall.portal.mq: warn
+
+mall:
+  seckill:
+    # 仅并行处理秒杀落单，关单和原商城队列仍用各自的默认值。
+    order-consumers: 4

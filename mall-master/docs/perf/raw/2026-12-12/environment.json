@@ -1,0 +1,36 @@
+{
+  "cpu": {
+    "Name": "12th Gen Intel(R) Core(TM) i9-12900H",
+    "NumberOfCores": 14,
+    "NumberOfLogicalProcessors": 20
+  },
+  "memory": {
+    "TotalPhysicalMemory": 34142150656
+  },
+  "os": {
+    "Caption": "Microsoft Windows 11 家庭版 中文版",
+    "Version": "10.0.26300",
+    "OSArchitecture": "64 位"
+  },
+  "same_machine": true,
+  "java": "17.0.21.1",
+  "spring_boot": "3.5.14",
+  "app_jvm_flags": [
+    "-Xms256m",
+    "-Xmx512m"
+  ],
+  "application_profile": "dev",
+  "server_bind": "127.0.0.1",
+  "mock_mode": true,
+  "close_ttl_ms": 10000,
+  "es_documents": 1,
+  "queries": [
+    "手机",
+    "小米",
+    "华为",
+    "苹果"
+  ],
+  "load_client": "Python 3.13.12 requests ThreadPoolExecutor, no think time",
+  "logging": "existing dev DEBUG; no tuning",
+  "limits": "seckill 100/60s, AI 10/60s; unchanged"
+}

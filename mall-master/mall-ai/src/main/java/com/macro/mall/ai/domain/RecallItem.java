@@ -1,0 +1,30 @@
+package com.macro.mall.ai.domain;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+/**
+ * 内部召回候选（关键词通道 / 向量通道 / DB 兜底统一结构）。
+ *
+ * <p>不属于对外 API，仅用于 RRF 融合前的数据归一化；不进入 mall-mbg。</p>
+ */
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class RecallItem {
+
+    private Long skuId;
+    private String name;
+    private BigDecimal price;
+    private String pic;
+    private Integer sale;
+    private Integer stock;
+    private String subTitle;
+}

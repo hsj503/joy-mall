@@ -1,0 +1,186 @@
+[
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.common.AiErrorCodeTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.controller.AiControllerErrorCodeTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.gateway.AiGatewayChatFallbackTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.gateway.AiGatewayTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.gateway.AiQaBoundaryTest",
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.service.impl.AiChatServiceImplTest",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.service.impl.AiFeedbackServiceImplTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.service.impl.HybridSearchDegradationTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-ai",
+    "name": "com.macro.mall.ai.service.impl.HybridSearchServiceImplTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-common",
+    "name": "com.macro.mall.common.aspect.AspectBehaviorTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-common",
+    "name": "com.macro.mall.common.redis.LuaScriptLoaderTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-common",
+    "name": "com.macro.mall.common.redis.RedisValueEncodingTest",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-demo",
+    "name": "com.macro.mall.demo.MallDemoApplicationTests",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.job.ReconcileJobTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.MallPortalApplicationTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.mq.OrderCloseConsumerTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.mq.SeckillOrderConsumerTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.PortalProductDaoTests",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.SeckillQaBoundaryTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.service.impl.SeckillCacheServiceImplTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-portal",
+    "name": "com.macro.mall.portal.service.impl.SeckillServiceTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-search",
+    "name": "com.macro.mall.search.MallSearchApplicationTests",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "mall-search",
+    "name": "com.macro.mall.search.mq.EsSyncConsumerTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

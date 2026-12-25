@@ -1,0 +1,67 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/mall?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${MALL_DB_PASSWORD}
+    druid:
+      initial-size: 5 #连接池初始化大小
+      min-idle: 10 #最小空闲连接数
+      max-active: 20 #最大连接数
+      web-stat-filter:
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*" #不统计这些请求数据
+      stat-view-servlet: #访问监控网页的登录用户名和密码
+        login-username: druid
+        login-password: druid
+  data:
+    redis:
+      host: localhost # Redis服务器地址
+      database: 0 # Redis数据库索引（默认为0）
+      port: 6379 # Redis服务器连接端口
+      password: # Redis服务器连接密码（默认为空）
+      timeout: 300ms # 连接超时时间（毫秒）
+  rabbitmq:
+    host: localhost
+    port: 5672
+    virtual-host: /
+    username: guest
+    password: guest
+  elasticsearch:
+    uris: localhost:9200
+
+logging:
+  level:
+    root: info
+    com.macro.mall: debug
+
+logstash:
+  host: localhost
+  enableInnerLog: false
+
+# AI Provider 配置：Key / 应用ID 由用户提供后填入（或环境变量），禁止硬编码。
+# mock-mode=true 时客户端返回带 [MOCK] 标记的结构化数据，仍走同一套网关/降级/日志链路；
+# 用户拿到真实 Key 后填 api-key/app-id，并把 mock-mode 改为 false 即可切换。
+ai:
+  provider:
+    mock-mode: true
+  dify:
+    base-url: http://localhost:8000/v1
+    api-key: ""
+    app-id: ""
+    dataset-id: ""
+    timeout-ms: 8000
+  fastgpt:
+    base-url: http://localhost:3000/api
+    api-key: ""
+    app-id: ""
+    timeout-ms: 8000
+  timeout:
+    gateway-ms: 8000
+    connect-ms: 2000
+  rate-limit:
+    limit: 10
+    window: 60
+  # T03 混合检索：mall-search 内部关键词召回接口（mock-mode=true 时不发起该 HTTP 调用）
+  search:
+    base-url: http://localhost:8081
+    recall-path: /esProduct/recall
+    timeout-ms: 3000

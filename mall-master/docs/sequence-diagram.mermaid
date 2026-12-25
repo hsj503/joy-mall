@@ -1,0 +1,79 @@
+%% 图1：AI 导购 + 混合检索链路（含降级分支）
+sequenceDiagram
+    autonumber
+    participant U as 用户(前端)
+    participant P as mall-portal
+    participant G as AiGateway(mall-ai)
+    participant C as DifyClient
+    participant S as mall-search
+    participant V as 向量库(Dify KB)
+    participant M as MySQL
+    participant MQ as RabbitMQ
+
+    U->>P: POST /portal/ai/chat {question}
+    P->>G: chat(req) [JWT透传]
+    G->>G: @RateLimit 用户级限流(超限→快速失败)
+    Note over G: 超时闸门 8s + fallback 开关
+    G->>C: 意图识别+工具调用(workflow)
+    alt Dify 正常且返回合法 JSON schema
+        C-->>G: {items:[{skuId,reason,score}]}
+        G->>S: HTTP /esProduct/recall(keyword) 关键词召回top20
+        S-->>G: ES候选集
+        G->>V: 向量召回top20
+        V-->>G: 向量候选集
+        G->>G: RRF融合 score=Σ1/(k+rank_i) + 销量/库存加权
+        G->>M: 落库 session/message/feedback
+        G->>MQ: 异步写 ai_call_log(success=1)
+        G-->>P: AiChatResponse{items, source, degraded=false}
+    else Dify 超时/异常/输出校验失败
+        Note over G: 触发降级: 不抛500
+        G->>S: 直接关键词搜索 /esProduct/recall
+        S-->>G: ES候选集
+        G->>M: 落库 ai_call_log(success=0, fallback=1, error_msg)
+        G-->>P: AiChatResponse{items=ES结果, source=es, degraded=true}
+    end
+    P-->>U: CommonResult<AiChatResponse> 渲染商品卡
+
+%% 图2：秒杀下单 + 延迟关单链路（含幂等与对账）
+sequenceDiagram
+    autonumber
+    participant U as 用户(前端)
+    participant P as mall-portal
+    participant R as Redis 3.0
+    participant MQ as RabbitMQ
+    participant DB as MySQL
+    participant C as SeckillOrderConsumer
+    participant X as OrderCloseConsumer(死信)
+    participant J as ReconcileJob
+    participant E as ES(mall-search)
+
+    Note over P,R: 活动开始前 admin 预热库存 SET seckill:stock:{aid}=stock
+    U->>P: POST /portal/seckill/order {activityId}
+    P->>P: @Idempotent token SETNX 防重复点击
+    P->>R: EVAL seckill_deduct.lua(库存-1, 用户去重)
+    alt Lua 返回成功(库存足且未重复)
+        R-->>P: 1 (预扣成功)
+        P->>MQ: 发送下单消息(延迟TTL=15min进死信)
+        P-->>U: 返回"排队中"(orderNo)
+        MQ->>C: 投递下单消息
+        C->>DB: 异步落 seckill_order + 真实订单(唯一索引兜底幂等)
+        C->>MQ: 发订单状态变更消息
+        MQ->>E: EsSyncConsumer 异步更新ES索引
+        U->>P: GET /portal/seckill/result 轮询
+        P-->>U: {status:待支付}
+        alt 用户15min内支付
+            U->>P: 支付回调
+            P->>DB: status=已支付, 取消延迟关单
+        else 15min未支付(死信投递)
+            MQ->>X: 死信消息
+            X->>DB: status=已关闭
+            X->>R: INCR 回补 seckill:stock:{aid}
+        end
+    else Lua 返回失败(售罄/重复)
+        R-->>P: 0 / -1
+        P-->>U: CommonResult.failed(已抢完/请勿重复下单)
+    end
+    Note over J: 定时(如每5min)
+    J->>R: 读取 seckill:stock:{aid}
+    J->>DB: 统计已支付+待支付订单
+    J->>J: 剩余库存 vs Redis预扣 对账,差异写日志告警

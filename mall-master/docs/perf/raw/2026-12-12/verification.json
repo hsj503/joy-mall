@@ -1,0 +1,33 @@
+{
+  "summary_recalculation": "PASS",
+  "accepted_vs_db_members": [
+    {
+      "activity_id": 5,
+      "admitted": 100,
+      "db_orders": 100,
+      "missing_members": [],
+      "unexpected_members": [],
+      "closed": 100,
+      "redis_stock": 80
+    },
+    {
+      "activity_id": 6,
+      "admitted": 80,
+      "db_orders": 80,
+      "missing_members": [],
+      "unexpected_members": [],
+      "closed": 80,
+      "redis_stock": 80
+    },
+    {
+      "activity_id": 7,
+      "admitted": 80,
+      "db_orders": 80,
+      "missing_members": [],
+      "unexpected_members": [],
+      "closed": 80,
+      "redis_stock": 80
+    }
+  ],
+  "duplicate_groups": 0
+}
