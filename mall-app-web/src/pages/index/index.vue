@@ -39,9 +39,9 @@
         <image src="/static/temp/c3.png"></image>
         <text>专题</text>
       </view>
-      <view class="cate-item" @click="handleNavToTopicPage">
-        <image src="/static/temp/c5.png"></image>
-        <text>话题</text>
+      <view class="cate-item" @click="openSeckill">
+        <image src="/static/icon_flash_promotion.png"></image>
+        <text>秒杀</text>
       </view>
       <view class="cate-item" @click="handleNavToRecommendBrandPage">
         <image src="/static/temp/c6.png"></image>
@@ -53,36 +53,36 @@
       </view>
     </view>
 
-    <!-- 品牌制造商直供 -->
+    <!-- 精选品牌 -->
     <view class="f-header m-t" @click="handleNavToRecommendBrandPage">
       <image src="/static/icon_home_brand.png"></image>
       <view class="tit-box">
-        <text class="tit">品牌制造商直供</text>
-        <text class="tit2">工厂直达消费者，剔除品牌溢价</text>
+        <text class="tit">精选品牌</text>
+        <text class="tit2">按品牌浏览商品</text>
       </view>
       <text class="yticon icon-you"></text>
     </view>
-    <view class="guess-section">
+    <view class="brand-grid">
       <view
-        v-for="(item, index) in brandList"
-        :key="index"
-        class="guess-item"
+        v-for="item in brandList"
+        :key="item.id"
+        class="brand-tile"
         @click="handleNavToBrandDetailPage(item)"
       >
-        <view class="image-wrapper-brand">
-          <image :src="item.logo" mode="aspectFit"></image>
+        <view>
+          <text class="brand-title">{{ item.name }}</text>
+          <text class="brand-count">{{ item.productCount }} 件商品</text>
         </view>
-        <text class="title clamp">{{ item.name }}</text>
-        <text class="title2">商品数量：{{ item.productCount }}</text>
+        <image v-if="brandPreview(item)" :src="brandPreview(item)" mode="aspectFit" />
       </view>
     </view>
 
     <!-- 秒杀专区 -->
-    <view class="f-header m-t" v-if="homeFlashPromotion">
+    <view class="f-header m-t" v-if="homeFlashPromotion?.productList?.length">
       <image src="/static/icon_flash_promotion.png"></image>
       <view class="tit-box">
         <text class="tit">秒杀专区</text>
-        <text class="tit2">下一场 {{ formatTime(homeFlashPromotion?.nextStartTime) }} 开始</text>
+        <text v-if="homeFlashPromotion.nextStartTime" class="tit2">下一场 {{ formatTime(homeFlashPromotion.nextStartTime) }} 开始</text>
       </view>
       <view class="tit-box">
         <text class="tit2" style="text-align: right">本场结束剩余：</text>
@@ -95,7 +95,7 @@
         </view>
       </view>
     </view>
-    <view class="guess-section" v-if="homeFlashPromotion">
+    <view class="guess-section" v-if="homeFlashPromotion?.productList?.length">
       <view
         v-for="(item, index) in homeFlashPromotion.productList"
         :key="index"
@@ -143,7 +143,7 @@
       <image src="/static/icon_hot_product.png"></image>
       <view class="tit-box">
         <text class="tit">人气推荐</text>
-        <text class="tit2">大家都赞不绝口的</text>
+        <text class="tit2">看看本期精选</text>
       </view>
       <text class="yticon icon-you"></text>
     </view>
@@ -218,7 +218,7 @@ import type { PageParam } from '@/types/common'
 // 标题栏背景色
 const titleNViewBackground = ref('')
 // 标题栏背景色列表
-const titleNViewBackgroundList = ['rgb(203, 87, 60)', 'rgb(205, 215, 218)']
+const titleNViewBackgroundList = ['#a5365a', '#b4522b', '#685a9e']
 // 轮播图当前索引
 const swiperCurrent = ref(0)
 // 轮播图长度
@@ -233,9 +233,12 @@ const advertiseList = ref<SmsHomeAdvertise[]>([])
 // 品牌制造商直供
 const brandList = ref<PmsBrand[]>([])
 // 秒杀专区
+const openSeckill = () => uni.navigateTo({ url: '/pages/seckill/index' })
 const homeFlashPromotion = ref<HomeFlashPromotion | null>(null)
 // 新鲜好物
 const newProductList = ref<PmsProduct[]>([])
+const brandPreview = (item: PmsBrand) =>
+  newProductList.value.find(product => product.brandId === item.id)?.pic || item.logo
 // 人气推荐
 const hotProductList = ref<PmsProduct[]>([])
 // 猜你喜欢
@@ -375,7 +378,9 @@ const handleNavToDetailPage = (item: PmsProduct) => {
 
 // 跳转到广告详情页
 const handleNavToAdvertisePage = (item: SmsHomeAdvertise) => {
-  // TODO: 实现广告详情页跳转逻辑
+  if (/^\/pages\/(product\/product|brand\/brandDetail)\?id=\d+$/.test(item.url)) {
+    uni.navigateTo({ url: item.url })
+  }
 }
 
 // 跳转到品牌制造商直供页
@@ -698,6 +703,30 @@ page {
     height: 100%;
   }
 }
+
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20rpx;
+  padding: 4rpx 28rpx 24rpx;
+  background: white;
+}
+.brand-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f7f7fa;
+  border-radius: 20rpx;
+  padding: 12rpx 16rpx 12rpx 24rpx;
+  image {
+    width: 124rpx;
+    height: 124rpx;
+    mix-blend-mode: multiply;
+  }
+}
+.brand-title, .brand-count { display: block; }
+.brand-title { font-size: 32rpx; color: #252736; font-weight: 600; }
+.brand-count { font-size: 24rpx; color: #686b79; margin-top: 8rpx; }
 
 /* 秒杀专区 */
 .seckill-section {

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" width="1360" height="1235" viewBox="0 0 1360 1235" role="img">
+  <title id="title">JoyMall · 智能导购时序</title>
+  <desc id="desc">商城前端向 mall-ai 发送提问，服务根据会话决定是否读取上一条有效提问，再调用话术网关与混合检索。话术失败仍尝试提供商品卡。</desc>
+  <rect x="0" y="0" width="1360" height="1235" fill="#ffffff" />
+  <rect stroke-width="1.5" x="42" y="34" width="40" height="40" fill="#087568" rx="10" stroke="none" />
+  <text font-size="27" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="62" y="63.45" fill="#ffffff">J</text>
+  <text font-size="23" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="96" y="62.05" fill="#152d46">JoyMall</text>
+  <polyline stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" points="206,43 206,66" fill="none" stroke="#d4e0ea" />
+  <text font-size="18" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="226" y="60.3" fill="#587088">智能导购时序</text>
+  <text font-size="18" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="end" x="1316" y="60.3" fill="#087568">02  /  03</text>
+  <text font-size="36" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="42" y="126.6" fill="#152d46">从用户提问到商品推荐</text>
+  <polyline stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="1223,114 1269,114" fill="none" stroke="#152d46" />
+  <polyline stroke-width="2.2" stroke-linejoin="round" points="1256.7,119.43 1269,114 1256.7,108.57" fill="none" stroke="#152d46" />
+  <text font-size="17" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="end" x="1316" y="119.95" fill="#425f74">返回</text>
+  <polyline stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round" points="1044,114 1077.7,114.0" fill="none" stroke="#152d46" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="1077.7,119.43 1090,114 1077.7,108.57" fill="#152d46" stroke="#152d46" />
+  <text font-size="17" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="end" x="1188" y="119.95" fill="#425f74">请求或写入</text>
+  <rect stroke-width="1.5" x="42.0" y="162" width="216" height="88" fill="#152d46" rx="14" stroke="none" />
+  <text font-size="22" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="150" y="198.7" fill="#ffffff">商城前端</text>
+  <text font-size="16" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="150" y="230.6" fill="#d4e5f9">mall-app-web</text>
+  <rect stroke-width="1.5" x="307.0" y="162" width="216" height="88" fill="#152d46" rx="14" stroke="none" />
+  <text font-size="22" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="415" y="198.7" fill="#ffffff">导购编排</text>
+  <text font-size="16" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="415" y="230.6" fill="#d4e5f9">mall-ai</text>
+  <rect stroke-width="1.5" x="572.0" y="162" width="216" height="88" fill="#152d46" rx="14" stroke="none" />
+  <text font-size="22" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="680" y="198.7" fill="#ffffff">会话与日志</text>
+  <text font-size="16" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="680" y="230.6" fill="#d4e5f9">MySQL</text>
+  <rect stroke-width="1.5" x="837.0" y="162" width="216" height="88" fill="#152d46" rx="14" stroke="none" />
+  <text font-size="22" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="945" y="198.7" fill="#ffffff">话术网关</text>
+  <text font-size="16" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="945" y="230.6" fill="#d4e5f9">AiGateway</text>
+  <rect stroke-width="1.5" x="1102.0" y="162" width="216" height="88" fill="#152d46" rx="14" stroke="none" />
+  <text font-size="22" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="1210" y="198.7" fill="#ffffff">混合检索</text>
+  <text font-size="16" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="1210" y="230.6" fill="#d4e5f9">HybridSearchService</text>
+  <rect stroke-width="1.5" x="42" y="266" width="1276" height="236" fill="#f4f8fc" rx="12" stroke="none" />
+  <rect stroke-width="1.5" x="42" y="510" width="1276" height="248" fill="#ffffff" rx="12" stroke="none" />
+  <rect stroke-width="1.5" x="42" y="766" width="1276" height="298" fill="#f4f8fc" rx="12" stroke="none" />
+  <polyline stroke-width="1.55" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="150,250 150,1064" fill="none" stroke="#aabed0" />
+  <polyline stroke-width="1.55" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="415,250 415,1064" fill="none" stroke="#aabed0" />
+  <polyline stroke-width="1.55" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="680,250 680,1064" fill="none" stroke="#aabed0" />
+  <polyline stroke-width="1.55" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="945,250 945,1064" fill="none" stroke="#aabed0" />
+  <polyline stroke-width="1.55" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="1210,250 1210,1064" fill="none" stroke="#aabed0" />
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="150,317 402.55,317.0" fill="none" stroke="#2558b8" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="402.55,322.495 415,317 402.55,311.505" fill="#2558b8" stroke="#2558b8" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="282.5" y="301.65" fill="#2558b8">POST /ai/chat</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="415,372 667.55,372.0" fill="none" stroke="#2558b8" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="667.55,377.495 680,372 667.55,366.505" fill="#2558b8" stroke="#2558b8" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="547.5" y="356.65" fill="#2558b8">建立或续接会话</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="680,427 415,427" fill="none" stroke="#2558b8" />
+  <polyline stroke-width="2.3" stroke-linejoin="round" points="427.45,421.505 415,427 427.45,432.495" fill="none" stroke="#2558b8" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="547.5" y="411.65" fill="#2558b8">追问时取上一条用户问题</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="415,482 667.55,482.0" fill="none" stroke="#2558b8" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="667.55,487.495 680,482 667.55,476.505" fill="#2558b8" stroke="#2558b8" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="547.5" y="466.65" fill="#2558b8">写入本次提问</text>
+  <rect stroke-width="1.3" x="797" y="294" width="490" height="177" fill="#e9f1ff" rx="13" stroke="#b9d2f5" />
+  <rect stroke-width="1.5" x="817" y="314.0" width="44" height="30" fill="#2558b8" rx="15.0" stroke="none" />
+  <text font-size="16" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="839.0" y="334.6" fill="#ffffff">01</text>
+  <text font-size="21" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="874" y="336.35" fill="#2558b8">构造检索上下文</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="819" y="382.3" fill="#425f74">新会话和独立问题跳过历史查询。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="819" y="414.3" fill="#425f74">追问只读取上一条有效用户提问。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="819" y="446.3" fill="#425f74">完整历史仍可从会话接口获取。</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="415,558 932.55,558.0" fill="none" stroke="#087568" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="932.55,563.495 945,558 932.55,552.505" fill="#087568" stroke="#087568" />
+  <rect stroke-width="1.5" x="565.5" y="522" width="229" height="28" fill="#ffffff" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="680.0" y="542.65" fill="#087568">校验限流后生成导购话术</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="945,589 1025,589 1025,619 957.45,619.0" fill="none" stroke="#087568" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="957.45,613.505 945,619 957.45,624.495" fill="#087568" stroke="#087568" />
+  <rect stroke-width="1.5" x="1034" y="588" width="189.93" height="32" fill="#ffffff" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="1039" y="610.65" fill="#087568">内置模拟或调用 Dify</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="945,681 692.45,681.0" fill="none" stroke="#087568" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="692.45,675.505 680,681 692.45,686.495" fill="#087568" stroke="#087568" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="812.5" y="665.65" fill="#087568">经 MQ 异步写入调用日志</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="945,737 415,737" fill="none" stroke="#087568" />
+  <polyline stroke-width="2.3" stroke-linejoin="round" points="427.45,731.505 415,737 427.45,742.495" fill="none" stroke="#087568" />
+  <rect stroke-width="1.5" x="563.505" y="701" width="232.98999999999998" height="28" fill="#ffffff" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="680.0" y="721.65" fill="#087568">话术与 gatewaySource</text>
+  <rect stroke-width="1.3" x="63" y="536" width="323" height="192" fill="#e6f7f2" rx="13" stroke="#abded2" />
+  <rect stroke-width="1.5" x="83" y="556.0" width="44" height="30" fill="#087568" rx="15.0" stroke="none" />
+  <text font-size="16" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="105.0" y="576.6" fill="#ffffff">02</text>
+  <text font-size="21" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="140" y="578.35" fill="#087568">网关降级</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="624.3" fill="#425f74">话术网关超时阈值为 8 秒。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="656.3" fill="#425f74">超时、异常或空回答时，</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="688.3" fill="#425f74">改用本地话术，继续检索。</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="415,817 1197.55,817.0" fill="none" stroke="#6454a4" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="1197.55,822.495 1210,817 1197.55,811.505" fill="#6454a4" stroke="#6454a4" />
+  <rect stroke-width="1.5" x="698.0" y="781" width="229" height="28" fill="#f4f8fc" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="812.5" y="801.65" fill="#6454a4">提交结合上下文的检索词</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="1210,851 1130,851 1130,881 1197.55,881.0" fill="none" stroke="#6454a4" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="1197.55,886.495 1210,881 1197.55,875.505" fill="#6454a4" stroke="#6454a4" />
+  <rect stroke-width="1.5" x="779.07" y="850" width="341.92999999999995" height="32" fill="#f4f8fc" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="end" x="1116" y="872.65" fill="#6454a4">关键词召回、向量召回与 RRF 融合排序</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="1210,936 415,936" fill="none" stroke="#6454a4" />
+  <polyline stroke-width="2.3" stroke-linejoin="round" points="427.45,930.505 415,936 427.45,941.495" fill="none" stroke="#6454a4" />
+  <rect stroke-width="1.5" x="682.42" y="900" width="260.16" height="28" fill="#f4f8fc" rx="2" stroke="none" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="812.5" y="920.65" fill="#6454a4">推荐候选与 searchSource</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" points="415,991 667.55,991.0" fill="none" stroke="#6454a4" />
+  <polygon stroke-width="1" stroke-linejoin="round" points="667.55,996.495 680,991 667.55,985.505" fill="#6454a4" stroke="#6454a4" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="547.5" y="975.65" fill="#6454a4">保存回答和商品编号</text>
+  <polyline stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="7 6" points="415,1046 150,1046" fill="none" stroke="#6454a4" />
+  <polyline stroke-width="2.3" stroke-linejoin="round" points="162.45,1040.505 150,1046 162.45,1051.495" fill="none" stroke="#6454a4" />
+  <text font-size="19" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="282.5" y="1030.65" fill="#6454a4">回答、商品卡和降级标志</text>
+  <rect stroke-width="1.3" x="63" y="793" width="323" height="178" fill="#f3efff" rx="13" stroke="#d8d3ef" />
+  <rect stroke-width="1.5" x="83" y="813.0" width="44" height="30" fill="#6454a4" rx="15.0" stroke="none" />
+  <text font-size="16" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="middle" x="105.0" y="833.6" fill="#ffffff">03</text>
+  <text font-size="21" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="140" y="835.35" fill="#6454a4">召回通道</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="881.3" fill="#425f74">模拟模式查库并模拟向量。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="913.3" fill="#425f74">非模拟模式调用检索服务，</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="85" y="945.3" fill="#425f74">配置知识库后还会召回向量。</text>
+  <polyline stroke-width="1.5" stroke-linecap="butt" stroke-linejoin="round" points="42,1085 1318,1085" fill="none" stroke="#d4e0ea" />
+  <text font-size="20" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="42" y="1130.0" fill="#087568">响应标志</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="42" y="1167.3" fill="#425f74">降级时 degraded = true，保留推荐卡时来源为 keyword_search。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="42" y="1197.3" fill="#425f74">若无可用商品，来源为 empty_result。</text>
+  <text font-size="20" font-weight="700" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="705" y="1130.0" fill="#2558b8">前端处理</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="705" y="1167.3" fill="#425f74">网络或 HTTP 失败时转向 /portal/ai/chat。</text>
+  <text font-size="18" font-weight="400" font-family="'Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC','PingFang SC','WenQuanYi Micro Hei',Arial,sans-serif" text-anchor="start" x="705" y="1197.3" fill="#425f74">限流等业务错误直接提示用户。</text>
+</svg>

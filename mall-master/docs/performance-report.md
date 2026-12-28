@@ -9,7 +9,7 @@
 > **早期基线**　2026-12-12 经用户授权完成本机 1/10/50 线程基线，见 [实测报告与原始记录](perf/results-2026-12-12.md)。秒杀/导购为有限批次，检索每组10秒；AI为mock，ES仅1条文档，关单TTL沿用QA环境10秒。这些结果不能替代1000并发、真实AI或召回率验收。
 >
 > 已测场景按实际负载模型记录，其他指标保留 `TODO`。目标、功能测试数和模拟服务响应时间均不能用作生产性能证据。
-> 简历、作品集、演示脚本里的量化指标一律以本文实测记录为准；未压测前不得填具体数字。
+> [项目首页](../../README.md)和[演示指南](demo-script.md)引用这些结果时应保留负载条件、数据集和模拟范围。
 
 ---
 
@@ -27,9 +27,9 @@
 | 4 | 混合检索相对纯 ES 基线的召回提升 | 混合检索 | recall@10 |
 | 5 | 优化措施是否真的有效 | 三个场景 | 优化前后对比表 |
 
-### 1.2 目标值（**目标，不是实测结果**）
+### 1.2 目标与观测结果
 
-> 以下来自 `AGENT.md` Phase 8 与 [`design-ab.md`](./design-ab.md) §8 待明确事项 #5「压测目标值与机器规格需实测校准」。**这些是待验证的期望值，绝不能当作实测结果写进简历。**
+原始目标来自项目任务书。[设计文档](design-ab.md) §8 记录了需要按机器规格校准的项目。下表将目标值和实际观测分列。
 
 | 项 | 目标值 | 性质 | 实测结果 |
 |---|---|---|---|
@@ -45,7 +45,7 @@
 
 - T03 智能导购与混合检索、T05 一致性增强均已实现。T07 的结果只覆盖 T06 之后的本地秒杀链路。
 - T05 的延迟关单、对账、ES 同步、热点 key 互斥锁、后台看板与文案按钮均**已实现**（独立 QA 8/8 PASS），但涉及它们的优化前后性能对比仍标 `TODO`，待实测。
-- T05 验收通过 116 项功能测试。T07 回归通过 130 项，T07.1 通过 135 项，均包含 3 项按需基础设施测试，9 个模块打包成功。测试计数与压测指标分开记录。
+- T05 功能验收通过 116 项。T07、T07.1、T08 分别通过 130、135、143 项后端测试，均含 3 项按需中间件测试，9 个模块打包成功。T08 另有 3 项 Node 统计测试，单独计数。
 
 ---
 
@@ -62,7 +62,7 @@
 | Elasticsearch | 7.17.3 | 9200 / 9300 | 需 `xpack.ml.enabled: false`；**无原生 knn** |
 | RabbitMQ | 3.13.7 | 5672，管理台 15672，vhost `/` | 队列 TTL + DLX |
 | MongoDB | 9.0.9 | 27017 | 对话归档可选，默认不用 |
-| Node | 24.21.0 | 系统 PATH | T07 压测客户端 |
+| Node | 24.21.0 | 系统 PATH | T07、T07.1 与 T08 本机压测客户端 |
 
 ### 2.2 应用端口
 
@@ -93,27 +93,21 @@
 
 ## 3. 工具与脚本
 
-[T07 的 Node 工具](perf/node/README.md) 使用内置 HTTP 和 TCP 模块建立预连接。下面保留 Python 持续负载方案。
+[T07 和 T07.1 的 Node 工具](perf/node/README.md)使用内置 HTTP 和 TCP 模块建立预连接。[T08 的独立脚本](perf/t08/README.md)用于导购、检索和故障验证。Python 工具保留早期基线与持续负载方案。
 
 | 项 | 工具 | 版本 | 脚本 / 配置路径 | 执行命令 | 状态 |
 |---|---|---|---|---|---|
-| T07 秒杀突发 | Node | 24.21.0 | `docs/perf/node/` | [执行与离线复核](perf/node/README.md) | 已实测 |
+| T07 / T07.1 秒杀突发 | Node | 24.21.0 | `docs/perf/node/` | [执行与离线复核](perf/node/README.md) | 已实测 |
 | T08 导购与检索 | Node | 24.21.0 | `docs/perf/t08/` | [隔离环境和离线复核](perf/t08/README.md) | 已实测 |
 | 秒杀持续负载 | Python + `requests` | 3.13 | `docs/perf/python/scenario_a_seckill.py` | 见 `docs/perf/README.md` §3 | 持续容量待测 |
-| AI 导购 / 文案 | 同上 | `TODO` | `docs/perf/python/scenario_b_ai.py` | `TODO` | `框架已产出`，待实测 |
-| 混合检索 | 同上 | `TODO` | `docs/perf/python/scenario_c_hybrid.py` | `TODO` | `框架已产出`，待实测 |
+| AI 导购 / 文案 | 同上 | `TODO` | `docs/perf/python/scenario_b_ai.py` | `TODO` | 早期模拟导购基线，文案与持续负载待测 |
+| 混合检索 | 同上 | `TODO` | `docs/perf/python/scenario_c_hybrid.py` | `TODO` | 早期短时检索基线，T08 另用 Node 验证 |
 | 数据准备 / 核对 | SQL 脚本 + `mysql` CLI（绝对路径见 `docs/perf/README.md` §1） | `TODO` | `docs/perf/python/common/reconcile.sql` | `TODO` | `框架已产出`，待实测 |
 | 结果采集 | 标准库 `math` / `json`（**不依赖 numpy**）+ 原始 JSON 输出 | `TODO` | `docs/perf/python/common/metrics.py`、`docs/perf/python/common/http_client.py`；原始输出 `docs/perf/raw/` | `TODO` | `框架已产出`，待实测 |
 | Redis 观测 | `C:\Program Files\Redis\redis-cli.exe`（PATH 内未见）/ 管理台 | `TODO` | `docs/perf/python/common/reconcile.sql` 内只读观测命令 | `TODO` | `框架已产出`，待实测 |
 | MQ 观测 | RabbitMQ 管理台 | 3.13.7 | `docs/perf/node/local.mjs` | 每批前后获取队列快照 | 峰值待测 |
 
-> 初期工具探测时，持续负载方案选用 Python 3.13
-> （`python`）+ `requests` +
-> `ThreadPoolExecutor` + `time.perf_counter`，指标计算只用标准库；辅助工具为
-> `curl`（HTTP 冒烟 / ES 只读观测）、`redis-cli.exe`（PATH 内未见，用绝对路径）、`mysql.exe`、
-> RabbitMQ 管理台 15672。`redis-benchmark.exe` 只能作 **Redis 侧基准，不能替代 HTTP 压测**
-> （无法反映接口 RT / MQ 削峰 / 异步落库）。**JMeter / wrk / ab / hey / locust / autocannon
-> 本机未见 / 需人工提供**；Node 22 原生 `fetch` 为备选。详见 `docs/perf/README.md` §1。
+[早期基线](perf/results-2026-12-12.md)使用 Python 3.13、`requests`、`ThreadPoolExecutor` 和 `time.perf_counter`，统计过程仅依赖标准库。详见 [Python 测试说明](perf/README.md)。
 
 **压测前置检查清单**
 
@@ -147,10 +141,10 @@
 
 | 项 | 内容 |
 |---|---|
-| 入口 | `POST /ai/chat`、`POST /ai/copy`、`GET /ai/health`（`mall-ai` 8083）；C 端聚合 `POST /portal/ai/chat`（8085）；检索 `GET` / `POST /search/hybrid` |
-| 两种模式 | `mock-mode=true`（有响应、无真实 HTTP；关键词通道走 `pms_product` DB 兜底，不强依赖 ES）、`mock-mode=false` + 空凭证（必然降级） |
-| 降级链验证 | **首选 `mock-mode=true` 下即可验证**：无关关键词 / 乱码 / `<script>` 触发 `degraded=true` + `source=keyword_search`（`esCount=0` / `vectorCount=0`、兜底商品 `[MOCK] ...`、绝不标 `both`），`__provider_down__` 探针触发 Provider 侧 `chatFallback`；切 `mock-mode=false` + 空凭证是第二种（真实异常）方式，非唯一方式。HTTP 仍 200、不抛 500。**边界**：`empty_result` 在 mock-mode 下运行时不可达，仅 `mock-mode=false` 且 ES/DB 全空时可达，见 `architecture.md` §7.1 |
-| 关键对照 | **AI 全量降级时，秒杀下单成功率 / P99 是否变化** —— 验证「增强能力不拖垮交易链路」 |
+| 入口 | `POST /ai/chat`、`GET /ai/health`（8083），C 端聚合 `POST /portal/ai/chat`（8085）。后台文案通过 `POST /admin/ai/copy`（8080）转发至内部 `/ai/copy`，T06 起需服务间密钥 |
+| 两种模式 | `mock-mode=true` 时使用本地商品与模拟结果。`mock-mode=false` 时，T08 将服务地址指向可控的本机 HTTP 服务，向量结果取固定样本 |
+| 降级链验证 | 模拟模式可用无关关键词或 `__provider_down__` 验证关键词兜底。T08 另以本机 HTTP 服务模拟空回答、503 与超时，72 次故障请求均返回降级标记和商品卡。二级降级 `empty_result` 的边界见 [架构文档](architecture.md) §7.1 |
+| 待测对照 | AI 全量降级时，秒杀下单成功率和 P99 是否变化 |
 | 限流参数 | `@RateLimit(key="ai", limit=10, window=60)`，`DefaultRedisScript<Long>` 修复后**真正可达**：带固定 `X-Member-Id`（或同一 IP）60s 内第 11 次 `POST /ai/chat` 返回 `code=10003`；压测设计需考虑限流对结果的干扰并记录 |
 | 采集项 | QPS、P95、P99、错误率、`ai_call_log` 中 `fallback=1` 占比（按 `module=chat/search/copy` 分组）、8s 超时触发次数 |
 | 结果 | [T08](phase-8.md) 直接验证导购网关与检索。文案和并行下单仍待测 |
@@ -232,7 +226,7 @@ T08 直连 `/ai/chat`。前两行以 16 个客户端运行三轮，每轮 64 个
 | 模式 | 接口 | 并发数 | QPS | P95 | P99 | 错误率 | 降级率 | 8s 超时触发次数 | 下单成功率对照 | 原始输出路径 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `mock-mode=true` | `/ai/copy` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-| `mock-mode=false` 空凭证 | `/ai/copy` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
+| `mock-mode=false` 模拟上游异常 | `/ai/copy` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
 | `mock-mode=true` | `/portal/ai/chat` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
 | 外部真实服务 | `/ai/chat` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
 
@@ -332,7 +326,7 @@ WHERE fallback = 1 GROUP BY error_msg ORDER BY c DESC;
 | 类别 | 名称 |
 |---|---|
 | Redis | `mall:seckill:stock:{activityId}`、`mall:seckill:user:{activityId}:{memberId}`、`mall:seckill:idem:{token}`、`mall:ai:ratelimit:{memberId}` |
-| MQ | `mall.seckill.order.queue`、`mall.ai.log.queue`、`mall.order.close.queue`（T05）、`mall.es.sync.queue` / `mall.es.retry.queue`（T05） |
+| MQ | `mall.seckill.order.queue`、`mall.ai.log.queue`、`mall.order.delay.queue` → `mall.order.close.queue`、`mall.es.sync.queue` / `mall.es.retry.queue`（T05） |
 | DB | `seckill_activity`、`seckill_order`、`ai_call_log`、`ai_search_feedback` |
 | 日志关键字 | `延迟关单消息已确认 orderNo=`、`重复秒杀消息已忽略`、`限流组件不可用，本次请求放行`、`幂等校验不可用，拒绝请求` |
 | 管理台 | RabbitMQ `http://localhost:15672`、各模块 Swagger UI |
@@ -347,12 +341,12 @@ WHERE fallback = 1 GROUP BY error_msg ORDER BY c DESC;
 
 ## 10. 填写规范（提交前自检）
 
-- [ ] 每个数字都附有**原始输出文件路径**（JMeter 报告 / 日志 / SQL 结果），可追溯。
+- [ ] 每个结果都附有可追溯的原始输出路径，例如 Node 或 Python 采样文件、日志和 SQL 核对记录。
 - [ ] 机器规格、JVM 参数、并发梯度、数据集、压测时长均已填写。
 - [ ] `mock-mode=true` 与 `mock-mode=false` 的结果分开记录，未混算。
-- [ ] 区分 T05 功能验收与 T07 本机实测，未测项保留 `TODO`。
-- [ ] 没有把 `116` 个测试通过数、功能演示的示例值（`sessionId` / sku / `esCount` / `vectorCount`）写成压测结果。
+- [ ] 分别记录 T07、T07.1 与 T08 的实际负载、样本与适用范围，未测项保留 `TODO`。
+- [ ] 单独列出功能回归测试数量，演示示例值不计入压测结果。
 - [ ] §1.2 的**目标值**没有被误写成实测值。
 - [ ] 优化前后对比确认了环境、并发梯度、数据集一致。
-- [ ] 填写后同步更新  [`portfolio.md`](./portfolio.md) 的相关占位。
+- [ ] 已同步[技术文档索引](portfolio.md)中的结果及限制。
 - [ ] 全文无编造数字、无编造凭证、无「未实现却声称已实现」的表述。

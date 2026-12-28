@@ -409,8 +409,8 @@ INSERT INTO `oms_cart_item` VALUES (109, 40, 221, 11, 1, 2999.00, 'http://macro-
 INSERT INTO `oms_cart_item` VALUES (110, 41, 225, 11, 1, 2099.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量', '【品质好物】天玑8100，2K直屏，5500mAh大电量【Note12Pro火热抢购中】 ', '202211040041001', 'member', '2023-05-11 15:35:21', NULL, 1, 19, '小米', '100035246702', '[{\"key\":\"颜色\",\"value\":\"墨羽\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
 INSERT INTO `oms_cart_item` VALUES (111, 40, 221, 11, 1, 2999.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充', '天玑9000+处理器、5160mAh大电量、2KAmoled超视感屏【点击购买小米11Ultra，戳】 ', '202211040040001', 'member', '2023-05-11 15:36:57', NULL, 1, 19, '小米', '100027789721', '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
 INSERT INTO `oms_cart_item` VALUES (112, 39, 217, 11, 1, 5999.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_001.jpg', '小米 Xiaomi Book Pro 14 2022 锐龙版 2.8K超清大师屏 高端轻薄笔记本电脑', '【双十一大促来袭】指定型号至高优惠1000，以旧换新至高补贴1000元，晒单赢好礼', '202210280039001', 'member', '2023-05-11 15:37:04', NULL, 1, 54, '小米', '100023207945', '[{\"key\":\"颜色\",\"value\":\"新小米Pro 14英寸 2.8K屏\"},{\"key\":\"版本\",\"value\":\"R7 16G 512\"}]');
-INSERT INTO `oms_cart_item` VALUES (113, 40, 221, 11, 1, 2999.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充', '天玑9000+处理器、5160mAh大电量、2KAmoled超视感屏【点击购买小米11Ultra，戳】 ', '202211040040001', 'member', '2023-05-11 15:37:57', NULL, 0, 19, '小米', '100027789721', '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `oms_cart_item` VALUES (114, 41, 225, 11, 1, 2099.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量', '【品质好物】天玑8100，2K直屏，5500mAh大电量【Note12Pro火热抢购中】 ', '202211040041001', 'member', '2023-05-11 15:38:03', NULL, 0, 19, '小米', '100035246702', '[{\"key\":\"颜色\",\"value\":\"墨羽\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
+INSERT INTO `oms_cart_item` VALUES (113, 40, 221, 11, 1, 2999.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充', '天玑9000+处理器、5160mAh大电量、2KAmoled超视感屏【点击购买小米11Ultra，戳】 ', '202211040040001', 'member', '2023-05-11 15:37:57', NULL, 1, 19, '小米', '100027789721', '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
+INSERT INTO `oms_cart_item` VALUES (114, 41, 225, 11, 1, 2099.00, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量', '【品质好物】天玑8100，2K直屏，5500mAh大电量【Note12Pro火热抢购中】 ', '202211040041001', 'member', '2023-05-11 15:38:03', NULL, 1, 19, '小米', '100035246702', '[{\"key\":\"颜色\",\"value\":\"墨羽\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
 
 -- ----------------------------
 -- Table structure for oms_company_address
@@ -902,18 +902,18 @@ CREATE TABLE `pms_brand`  (
 -- ----------------------------
 -- Records of pms_brand
 -- ----------------------------
-INSERT INTO `pms_brand` VALUES (1, '万和', 'W', 0, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5b07ca8aN4e127d2f.jpg', 'http://img13.360buyimg.com/cms/jfs/t1/121860/35/2430/187800/5ec4e294E22f3ffcc/1e233b65b94ba192.jpg', '万和成立于1993年8月，总部位于广东顺德国家级高新技术开发区内，是国内生产规模最大的燃气具专业制造企业，也是中国燃气具发展战略的首倡者和推动者、中国五金制品协会燃气用具分会第三届理事长单位。');
-INSERT INTO `pms_brand` VALUES (2, '三星', 'S', 100, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/57201b47N7bf15715.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_banner_01.png', '三星集团（英文：SAMSUNG、韩文：삼성）是韩国最大的跨国企业集团，三星集团包括众多的国际下属企业，旗下子公司有：三星电子、三星物产、三星人寿保险等，业务涉及电子、金融、机械、化学等众多领域。');
-INSERT INTO `pms_brand` VALUES (3, '华为', 'H', 100, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5abf6f26N31658aa2.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/huawei_banner_01.png', '荣耀品牌成立于2013年,是华为旗下手机双品牌之一。荣耀以“创新、品质、服务”为核心战略,为全球年轻人提供潮酷的全场景智能化体验,打造年轻人向往的先锋文化和潮流生活方式');
-INSERT INTO `pms_brand` VALUES (4, '格力', 'G', 30, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg (3).jpg', NULL, 'Victoria\'s Secret的故事');
-INSERT INTO `pms_brand` VALUES (5, '方太', 'F', 20, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg (4).jpg', NULL, 'Victoria\'s Secret的故事');
-INSERT INTO `pms_brand` VALUES (6, '小米', 'M', 500, 1, 1, 100, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5565f5a2N0b8169ae.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/xiaomi_banner_01.png', '小米公司正式成立于2010年4月，是一家专注于高端智能手机、互联网电视自主研发的创新型科技企业。主要由前谷歌、微软、摩托、金山等知名公司的顶尖人才组建。');
-INSERT INTO `pms_brand` VALUES (21, 'OPPO', 'O', 0, 1, 1, 88, 500, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg(6).jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_banner_01.png', 'OPPO于2008年推出第一款“笑脸手机”，由此开启探索和引领至美科技之旅。今天，OPPO凭借以Find和R系列手机为核心的智能终端产品，以及OPPO+等互联网服务，让全球消费者尽享至美科技。');
-INSERT INTO `pms_brand` VALUES (49, '七匹狼', 'S', 200, 1, 1, 77, 400, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190525/qipilang.png', NULL, 'BOOB的故事');
-INSERT INTO `pms_brand` VALUES (50, '海澜之家', 'H', 200, 1, 1, 66, 300, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a5c69b9N5d6c5696.jpg', 'http://img10.360buyimg.com/cms/jfs/t1/133148/4/1605/470028/5edaf5ccEd7a687a9/e0a007631361ff75.jpg', '“海澜之家”（英文缩写：HLA）是海澜之家股份有限公司旗下的服装品牌，总部位于中国江苏省无锡市江阴市，主要采用连锁零售的模式，销售男性服装、配饰与相关产品。');
-INSERT INTO `pms_brand` VALUES (51, '苹果', 'A', 200, 1, 1, 55, 200, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/49b30bb0377030d1.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/apple_banner_01.png', '苹果公司(Apple Inc. )是美国的一家高科技公司。 由史蒂夫·乔布斯、斯蒂夫·沃兹尼亚克和罗·韦恩(Ron Wayne)等人于1976年4月1日创立,并命名为美国苹果电脑公司(Apple Computer Inc. ),2007年1月9日更名为苹果公司,总部位于加利福尼亚州的...');
-INSERT INTO `pms_brand` VALUES (58, 'NIKE', 'N', 0, 1, 0, 33, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/timg (51).jpg', '', 'NIKE的故事');
-INSERT INTO `pms_brand` VALUES (59, '测试品牌', 'C', 0, 0, 0, NULL, NULL, 'http://localhost:9000/mall/20220609/Snipaste_2022-06-08_14-35-53.png', 'http://localhost:9000/mall/20220609/biji_05.jpg', '12345');
+INSERT INTO `pms_brand` VALUES (1, '万和', 'W', 0, 1, 1, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5b07ca8aN4e127d2f.jpg', 'http://img13.360buyimg.com/cms/jfs/t1/121860/35/2430/187800/5ec4e294E22f3ffcc/1e233b65b94ba192.jpg', '万和成立于1993年8月，总部位于广东顺德国家级高新技术开发区内，是国内生产规模最大的燃气具专业制造企业，也是中国燃气具发展战略的首倡者和推动者、中国五金制品协会燃气用具分会第三届理事长单位。');
+INSERT INTO `pms_brand` VALUES (2, '三星', 'S', 100, 1, 1, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/57201b47N7bf15715.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_banner_01.png', '三星集团（英文：SAMSUNG、韩文：삼성）是韩国最大的跨国企业集团，三星集团包括众多的国际下属企业，旗下子公司有：三星电子、三星物产、三星人寿保险等，业务涉及电子、金融、机械、化学等众多领域。');
+INSERT INTO `pms_brand` VALUES (3, '华为', 'H', 100, 1, 1, 11, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5abf6f26N31658aa2.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/huawei_banner_01.png', '荣耀品牌成立于2013年,是华为旗下手机双品牌之一。荣耀以“创新、品质、服务”为核心战略,为全球年轻人提供潮酷的全场景智能化体验,打造年轻人向往的先锋文化和潮流生活方式');
+INSERT INTO `pms_brand` VALUES (4, '格力', 'G', 30, 1, 1, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg (3).jpg', NULL, 'Victoria\'s Secret的故事');
+INSERT INTO `pms_brand` VALUES (5, '方太', 'F', 20, 1, 1, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg (4).jpg', NULL, 'Victoria\'s Secret的故事');
+INSERT INTO `pms_brand` VALUES (6, '小米', 'M', 500, 1, 1, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5565f5a2N0b8169ae.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/xiaomi_banner_01.png', '小米公司正式成立于2010年4月，是一家专注于高端智能手机、互联网电视自主研发的创新型科技企业。主要由前谷歌、微软、摩托、金山等知名公司的顶尖人才组建。');
+INSERT INTO `pms_brand` VALUES (21, 'OPPO', 'O', 0, 1, 1, 0, 500, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/timg(6).jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_banner_01.png', 'OPPO于2008年推出第一款“笑脸手机”，由此开启探索和引领至美科技之旅。今天，OPPO凭借以Find和R系列手机为核心的智能终端产品，以及OPPO+等互联网服务，让全球消费者尽享至美科技。');
+INSERT INTO `pms_brand` VALUES (49, '七匹狼', 'S', 200, 1, 1, 0, 400, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190525/qipilang.png', NULL, 'BOOB的故事');
+INSERT INTO `pms_brand` VALUES (50, '海澜之家', 'H', 200, 1, 1, 0, 300, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a5c69b9N5d6c5696.jpg', 'http://img10.360buyimg.com/cms/jfs/t1/133148/4/1605/470028/5edaf5ccEd7a687a9/e0a007631361ff75.jpg', '“海澜之家”（英文缩写：HLA）是海澜之家股份有限公司旗下的服装品牌，总部位于中国江苏省无锡市江阴市，主要采用连锁零售的模式，销售男性服装、配饰与相关产品。');
+INSERT INTO `pms_brand` VALUES (51, '苹果', 'A', 200, 1, 1, 27, 200, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/49b30bb0377030d1.jpg', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/apple_banner_01.png', '苹果公司(Apple Inc. )是美国的一家高科技公司。 由史蒂夫·乔布斯、斯蒂夫·沃兹尼亚克和罗·韦恩(Ron Wayne)等人于1976年4月1日创立,并命名为美国苹果电脑公司(Apple Computer Inc. ),2007年1月9日更名为苹果公司,总部位于加利福尼亚州的...');
+INSERT INTO `pms_brand` VALUES (58, 'NIKE', 'N', 0, 1, 0, 0, 100, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/timg (51).jpg', '', 'NIKE的故事');
+INSERT INTO `pms_brand` VALUES (59, '测试品牌', 'C', 0, 0, 0, 0, NULL, 'http://localhost:9000/mall/20220609/Snipaste_2022-06-08_14-35-53.png', 'http://localhost:9000/mall/20220609/biji_05.jpg', '12345');
 
 -- ----------------------------
 -- Table structure for pms_comment
@@ -997,86 +997,6 @@ CREATE TABLE `pms_member_price`  (
 -- ----------------------------
 -- Records of pms_member_price
 -- ----------------------------
-INSERT INTO `pms_member_price` VALUES (26, 7, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (27, 8, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (28, 9, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (29, 10, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (30, 11, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (31, 12, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (32, 13, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (33, 14, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (37, 18, 1, 500.00, NULL);
-INSERT INTO `pms_member_price` VALUES (44, 7, 2, 480.00, NULL);
-INSERT INTO `pms_member_price` VALUES (45, 7, 3, 450.00, NULL);
-INSERT INTO `pms_member_price` VALUES (52, 22, 1, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (53, 22, 2, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (54, 22, 3, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (58, 24, 1, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (59, 24, 2, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (60, 24, 3, NULL, NULL);
-INSERT INTO `pms_member_price` VALUES (112, 23, 1, 88.00, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (113, 23, 2, 88.00, '白金会员');
-INSERT INTO `pms_member_price` VALUES (114, 23, 3, 66.00, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (246, 36, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (247, 36, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (248, 36, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (249, 35, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (250, 35, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (251, 35, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (258, 30, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (259, 30, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (260, 30, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (261, 31, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (262, 31, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (263, 31, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (264, 32, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (265, 32, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (266, 32, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (270, 33, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (271, 33, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (272, 33, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (273, 34, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (274, 34, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (275, 34, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (285, 27, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (286, 27, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (287, 27, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (294, 28, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (295, 28, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (296, 28, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (297, 29, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (298, 29, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (299, 29, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (315, 37, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (316, 37, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (317, 37, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (381, 38, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (382, 38, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (383, 38, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (384, 39, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (385, 39, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (386, 39, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (387, 41, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (388, 41, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (389, 41, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (390, 42, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (391, 42, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (392, 42, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (393, 43, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (394, 43, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (395, 43, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (396, 44, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (397, 44, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (398, 44, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (399, 45, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (400, 45, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (401, 45, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (402, 40, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (403, 40, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (404, 40, 3, NULL, '钻石会员');
-INSERT INTO `pms_member_price` VALUES (423, 26, 1, NULL, '黄金会员');
-INSERT INTO `pms_member_price` VALUES (424, 26, 2, NULL, '白金会员');
-INSERT INTO `pms_member_price` VALUES (425, 26, 3, NULL, '钻石会员');
 
 -- ----------------------------
 -- Table structure for pms_product
@@ -1131,44 +1051,44 @@ CREATE TABLE `pms_product`  (
 -- ----------------------------
 -- Records of pms_product
 -- ----------------------------
-INSERT INTO `pms_product` VALUES (1, 49, 7, 0, 0, '银色星芒刺绣网纱底裤', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 1, 1, 1, 1, 100, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, NULL, NULL, 0, '七匹狼', '外套');
-INSERT INTO `pms_product` VALUES (2, 49, 7, 0, 0, '银色星芒刺绣网纱底裤2', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86578', 1, 1, 1, 1, 1, 1, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤2', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '<p>银色星芒刺绣网纱底裤</p>', '<p>银色星芒刺绣网纱底裤</p>', NULL, NULL, NULL, 0, '七匹狼', '外套');
-INSERT INTO `pms_product` VALUES (3, 1, 7, 0, 0, '银色星芒刺绣网纱底裤3', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86579', 1, 1, 1, 1, 1, 1, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤3', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, NULL, NULL, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (4, 1, 7, 0, 0, '银色星芒刺绣网纱底裤4', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86580', 1, 1, 1, 1, 1, 1, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤4', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, NULL, NULL, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (5, 1, 7, 0, 0, '银色星芒刺绣网纱底裤5', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86581', 1, 0, 1, 1, 1, 1, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤5', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, NULL, NULL, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (6, 1, 7, 0, 0, '银色星芒刺绣网纱底裤6', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86582', 1, 1, 1, 1, 1, 1, 0, 100.00, NULL, 0, 100, NULL, '111', '111', 120.00, 100, 20, '件', 1000.00, 0, NULL, '银色星芒刺绣网纱底裤6', '银色星芒刺绣网纱底裤', NULL, '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', '银色星芒刺绣网纱底裤', NULL, NULL, NULL, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (7, 1, 7, 0, 1, '女式超柔软拉毛运动开衫', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 0, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (8, 1, 7, 0, 1, '女式超柔软拉毛运动开衫1', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 0, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (9, 1, 7, 0, 1, '女式超柔软拉毛运动开衫1', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 0, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (10, 1, 7, 0, 1, '女式超柔软拉毛运动开衫1', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 0, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (11, 1, 7, 0, 1, '女式超柔软拉毛运动开衫1', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 1, 0, 1, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (12, 1, 7, 0, 1, '女式超柔软拉毛运动开衫2', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 1, 0, 1, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (13, 1, 7, 0, 1, '女式超柔软拉毛运动开衫3', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 1, 0, 1, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (14, 1, 7, 0, 1, '女式超柔软拉毛运动开衫3', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 1, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (18, 1, 7, 0, 1, '女式超柔软拉毛运动开衫3', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180522/web.png', 'No86577', 1, 0, 0, 1, 0, 0, 0, 249.00, 0.00, 0, 100, 0, '匠心剪裁，垂感质地', '匠心剪裁，垂感质地', 299.00, 100, 0, '件', 0.00, 0, 'string', '女式超柔软拉毛运动开衫', 'string', 'string', 'string', 'string', 'string', 'string', '2018-04-26 10:41:03', '2018-04-26 10:41:03', 0, 0, '万和', '外套');
-INSERT INTO `pms_product` VALUES (22, 6, 7, 0, 1, 'test', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/1522738681.jpg', '', 1, 1, 0, 0, 0, 0, 0, 0.00, NULL, 0, 0, 0, 'test', '', 0.00, 100, 0, '', 0.00, 1, '1,2', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '小米', '外套');
-INSERT INTO `pms_product` VALUES (23, 6, 19, 0, 1, '毛衫测试', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/1522738681.jpg', 'NO.1098', 1, 1, 1, 1, 0, 0, 0, 99.00, NULL, 99, 99, 1000, '毛衫测试11', 'xxx', 109.00, 100, 0, '件', 1000.00, 1, '1,2,3', '毛衫测试', '毛衫测试', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/1522738681.jpg,http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/1522738681.jpg', '毛衫测试', '毛衫测试', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/155x54.bmp\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/APP登录bg1080.jpg\" width=\"500\" height=\"500\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180604/APP登录界面.jpg\" width=\"500\" height=\"500\" /></p>', '', NULL, NULL, 0, 2, '小米', '手机数码');
-INSERT INTO `pms_product` VALUES (24, 6, 7, 0, NULL, 'xxx', '', '', 1, 0, 0, 0, 0, 0, 0, 0.00, NULL, 0, 0, 0, 'xxx', '', 0.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '小米', '外套');
-INSERT INTO `pms_product` VALUES (26, 3, 19, 0, 3, '华为 HUAWEI P20 ', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ac1bf58Ndefaac16.jpg', '6946605', 0, 1, 1, 1, 0, 100, 100, 3788.00, 3659.00, 3788, 3788, 0, 'AI智慧全面屏 6GB +64GB 亮黑色 全网通版 移动联通电信4G手机 双卡双待手机 双卡双待', '', 4288.00, 1000, 0, '件', 0.00, 1, '2,3,1', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ab46a3cN616bdc41.jpg,http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ac1bf5fN2522b9dc.jpg', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ad44f1cNf51f3bb0.jpg\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ad44fa8Nfcf71c10.jpg\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ad44fa9N40e78ee0.jpg\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ad457f4N1c94bdda.jpg\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5ad457f5Nd30de41d.jpg\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180607/5b10fb0eN0eb053fb.jpg\" /></p>', '<p><img src=\"//img20.360buyimg.com/vc/jfs/t1/81293/35/5822/369414/5d3fe77cE619c5487/6e775a52850feea5.jpg!q70.dpg.webp\" alt=\"\" width=\"750\" height=\"776\" /></p>\n<p><img src=\"//img20.360buyimg.com/vc/jfs/t1/45300/25/11592/3658871/5d85ef66E92a8a911/083e47d8f662c582.jpg!q70.dpg.webp\" alt=\"\" width=\"596\" height=\"16383\" /></p>', '2023-01-10 15:49:38', '2023-01-31 00:00:00', 0, 1, '华为', '手机通讯');
-INSERT INTO `pms_product` VALUES (27, 6, 19, 0, 3, '小米8 全面屏游戏智能手机 6GB+64GB 黑色 全网通4G 双卡双待', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/xiaomi.jpg', '7437788', 0, 1, 1, 1, 0, 0, 99, 2699.00, NULL, 2699, 2699, 0, '骁龙845处理器，红外人脸解锁，AI变焦双摄，AI语音助手小米6X低至1299，点击抢购', '小米8 全面屏游戏智能手机 6GB+64GB 黑色 全网通4G 双卡双待', 2699.00, 100, 0, '', 0.00, 0, '1', '', '', '', '', '', '<p style=\"text-align: center;\"><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/95935/9/19330/159477/5e9ecc13E5b8db8ae/8e954021a0835fb7.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/99224/22/19596/137593/5e9ecc13E34ef2113/2b362b90d8378ee1.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/93131/25/19321/107691/5e9ecc13E41e8addf/202a5f84d9129878.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/101843/19/19533/66831/5e9ecc13Ecb7f9d53/4fdd807266583c1e.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/99629/36/19016/59882/5e9ecc13E1f5beef5/1e5af3528f366e70.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/72343/29/8945/84548/5d6e5c67Ea07b1125/702791816b90eb3d.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/65403/35/9017/129532/5d6e5c68E3f2d0546/9ec771eb6e04a75a.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/58261/33/9380/106603/5d6e5c68E05a99177/2b5b9e29eed05b08.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/51968/40/9688/113552/5d6e5c68E5052b312/8969d83124cb78a4.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/75491/9/9101/146883/5d6e5c68E3db89775/c1aa57e78ded4e44.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/75063/11/9107/127874/5d6e5c68E0b1dfc61/10dd6000ce213375.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/47452/25/9579/108279/5d6e5c68Ea9002f3b/865b5d32ffd9da75.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/82146/26/9077/87075/5d6e5c68Ef63bccc8/556de5665a35a3f2.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/82804/21/9019/124404/5d6e5c69E06a8f575/0f861f8c4636c546.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/46044/10/9734/107686/5d6e5c69Edd5e66c7/a8c7b9324e271dbd.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/40729/32/13755/45997/5d6e5c69Eafee3664/6a3457a4efdb79c5.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/76254/34/9039/96195/5d6e5c69E3c71c809/49033c0b7024c208.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/79825/20/9065/90864/5d6e5c69E1e62ef89/a4d3ce383425a666.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/49939/21/9618/106207/5d6e5c6aEf7b1d4fd/0f5e963c66be3d0c.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/64035/7/9001/115159/5d6e5c6aE6919dfdf/39dfe4840157ad81.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/53389/3/9616/99637/5d6e5c6aEa33b9f35/b8f6aa26e72616a3.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/63219/6/9026/81576/5d6e5c6aEa9c74b49/b4fa364437531012.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/42146/27/13902/80437/5d6e5c6bE30c31ce9/475d4d54c7334313.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/45317/28/9596/78175/5d6e5c6bEce31e4b7/5675858b6933565c.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/60080/1/9112/138722/5d6e5c6bEefd9fc62/7ece7460a36d2fcc.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/51525/13/9549/36018/5d6e5c73Ebbccae6c/99bc2770dccc042b.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/61948/20/9088/72918/5d6e5c73Eab7aef5c/6f21e2f85cf478fa.jpg!q70.dpg.webp\" /></p>', '<p style=\"text-align: center;\"><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/95935/9/19330/159477/5e9ecc13E5b8db8ae/8e954021a0835fb7.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/99224/22/19596/137593/5e9ecc13E34ef2113/2b362b90d8378ee1.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/93131/25/19321/107691/5e9ecc13E41e8addf/202a5f84d9129878.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/101843/19/19533/66831/5e9ecc13Ecb7f9d53/4fdd807266583c1e.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWareDetail/jfs/t1/99629/36/19016/59882/5e9ecc13E1f5beef5/1e5af3528f366e70.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/72343/29/8945/84548/5d6e5c67Ea07b1125/702791816b90eb3d.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/65403/35/9017/129532/5d6e5c68E3f2d0546/9ec771eb6e04a75a.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/58261/33/9380/106603/5d6e5c68E05a99177/2b5b9e29eed05b08.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/51968/40/9688/113552/5d6e5c68E5052b312/8969d83124cb78a4.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/75491/9/9101/146883/5d6e5c68E3db89775/c1aa57e78ded4e44.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/75063/11/9107/127874/5d6e5c68E0b1dfc61/10dd6000ce213375.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/47452/25/9579/108279/5d6e5c68Ea9002f3b/865b5d32ffd9da75.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/82146/26/9077/87075/5d6e5c68Ef63bccc8/556de5665a35a3f2.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/82804/21/9019/124404/5d6e5c69E06a8f575/0f861f8c4636c546.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/46044/10/9734/107686/5d6e5c69Edd5e66c7/a8c7b9324e271dbd.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/40729/32/13755/45997/5d6e5c69Eafee3664/6a3457a4efdb79c5.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/76254/34/9039/96195/5d6e5c69E3c71c809/49033c0b7024c208.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/79825/20/9065/90864/5d6e5c69E1e62ef89/a4d3ce383425a666.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/49939/21/9618/106207/5d6e5c6aEf7b1d4fd/0f5e963c66be3d0c.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/64035/7/9001/115159/5d6e5c6aE6919dfdf/39dfe4840157ad81.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/53389/3/9616/99637/5d6e5c6aEa33b9f35/b8f6aa26e72616a3.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/63219/6/9026/81576/5d6e5c6aEa9c74b49/b4fa364437531012.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/42146/27/13902/80437/5d6e5c6bE30c31ce9/475d4d54c7334313.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/45317/28/9596/78175/5d6e5c6bEce31e4b7/5675858b6933565c.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/60080/1/9112/138722/5d6e5c6bEefd9fc62/7ece7460a36d2fcc.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/51525/13/9549/36018/5d6e5c73Ebbccae6c/99bc2770dccc042b.jpg!q70.dpg.webp\" /><img src=\"//img30.360buyimg.com/popWaterMark/jfs/t1/61948/20/9088/72918/5d6e5c73Eab7aef5c/6f21e2f85cf478fa.jpg!q70.dpg.webp\" /></p>', NULL, NULL, 0, 3, '小米', '手机通讯');
-INSERT INTO `pms_product` VALUES (28, 6, 19, 0, 3, '小米 红米5A 全网通版 3GB+32GB 香槟金 移动联通电信4G手机 双卡双待', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5a9d248cN071f4959.jpg', '7437789', 0, 1, 1, 1, 0, 0, 98, 649.00, NULL, 649, 649, 0, '8天超长待机，137g轻巧机身，高通骁龙处理器小米6X低至1299，点击抢购', '', 649.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '<div><img src=\"//img12.360buyimg.com/imgzone/jfs/t1/67362/12/14546/708984/5dc28512Eefdd817d/c82503af0da6c038.gif\" /><img src=\"//img13.360buyimg.com/imgzone/jfs/t1/61488/17/14551/995918/5dc28512E821c228d/41e52005ea5b1f36.gif\" /><img src=\"//img14.360buyimg.com/imgzone/jfs/t1/72961/36/14769/305883/5dc28512E65d77261/3df6be29e3d489d1.gif\" />\n<p>&nbsp;</p>\n</div>', NULL, NULL, 0, 4, '小米', '手机通讯');
-INSERT INTO `pms_product` VALUES (29, 51, 19, 0, 3, 'Apple iPhone 8 Plus 64GB 红色特别版 移动联通电信4G手机', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5acc5248N6a5f81cd.jpg', '7437799', 0, 1, 1, 1, 0, 0, 97, 5499.00, 4799.00, 5499, 5499, 0, '【限时限量抢购】Apple产品年中狂欢节，好物尽享，美在智慧！速来 >> 勾选[保障服务][原厂保2年]，获得AppleCare+全方位服务计划，原厂延保售后无忧。', '', 5499.00, 100, 0, '', 0.00, 0, '1,2,3', '', '', '', '', '', '', '<div><img src=\"//img10.360buyimg.com/cms/jfs/t1/20020/38/9725/228440/5c7f9208Eeaf4bf87/13a713066f71791d.jpg!q70.dpg.webp\" /> <img src=\"//img12.360buyimg.com/cms/jfs/t1/12128/39/9607/265349/5c7f9209Ecff29b88/08620ba570705634.jpg!q70.dpg.webp\" /> <img src=\"//img14.360buyimg.com/cms/jfs/t1/22731/40/9578/345163/5c7f9209E9ba056e5/a8a557060b84447e.jpg!q70.dpg.webp\" /> <img src=\"//img14.360buyimg.com/cms/jfs/t1/29506/38/9439/299492/5c7f9209E0e51eb29/15dedd95416f3c68.jpg!q70.dpg.webp\" /> <img src=\"//img14.360buyimg.com/cms/jfs/t1/26766/28/9574/257101/5c7f9209Eaca1b317/c7caa047b1566cf1.jpg!q70.dpg.webp\" /> <img src=\"//img13.360buyimg.com/cms/jfs/t1/11059/8/10473/286531/5c7f9208E05da0120/9034ad8799ad9553.jpg!q70.dpg.webp\" /> <img src=\"//img14.360buyimg.com/cms/jfs/t1/25641/2/9557/268826/5c7f9208Efbf0dc50/399580629e05e733.jpg!q70.dpg.webp\" /> <img src=\"//img13.360buyimg.com/cms/jfs/t1/28964/25/9527/305902/5c7f9208E275ffb9c/8464934d67e69b7a.jpg!q70.dpg.webp\" /></div>', '2020-05-04 15:12:54', '2020-05-30 00:00:00', 0, 1, '苹果', '手机通讯');
-INSERT INTO `pms_product` VALUES (30, 50, 8, 0, 1, 'HLA海澜之家简约动物印花短袖T恤', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5ad83a4fN6ff67ecd.jpg!cc_350x449.jpg', 'HNTBJ2E042A', 0, 1, 1, 1, 0, 0, 0, 98.00, NULL, 0, 0, 0, '2018夏季新品微弹舒适新款短T男生 6月6日-6月20日，满300减30，参与互动赢百元礼券，立即分享赢大奖', '', 98.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '海澜之家', 'T恤');
-INSERT INTO `pms_product` VALUES (31, 50, 8, 0, 1, 'HLA海澜之家蓝灰花纹圆领针织布短袖T恤', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5ac98b64N70acd82f.jpg!cc_350x449.jpg', 'HNTBJ2E080A', 0, 1, 0, 0, 0, 0, 0, 98.00, NULL, 0, 0, 0, '2018夏季新品短袖T恤男HNTBJ2E080A 蓝灰花纹80 175/92A/L80A 蓝灰花纹80 175/92A/L', '', 98.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '海澜之家', 'T恤');
-INSERT INTO `pms_product` VALUES (32, 50, 8, 0, 1, 'HLA海澜之家短袖T恤男基础款', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5a51eb88Na4797877.jpg', 'HNTBJ2E153A', 0, 1, 0, 0, 0, 0, 0, 68.00, NULL, 0, 0, 0, 'HLA海澜之家短袖T恤男基础款简约圆领HNTBJ2E153A藏青(F3)175/92A(50)', '', 68.00, 100, 0, '', 0.00, 0, '1,2', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '海澜之家', 'T恤');
-INSERT INTO `pms_product` VALUES (33, 6, 35, 0, 12, '小米（MI）小米电视4A ', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5b02804dN66004d73.jpg', '4609652', 0, 1, 0, 0, 0, 0, 0, 2499.00, NULL, 0, 0, 0, '小米（MI）小米电视4A 55英寸 L55M5-AZ/L55M5-AD 2GB+8GB HDR 4K超高清 人工智能网络液晶平板电视', '', 2499.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '小米', '电视');
-INSERT INTO `pms_product` VALUES (34, 6, 35, 0, 12, '小米（MI）小米电视4A 65英寸', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5b028530N51eee7d4.jpg', '4609660', 0, 1, 0, 0, 0, 0, 0, 3999.00, NULL, 0, 0, 0, ' L65M5-AZ/L65M5-AD 2GB+8GB HDR 4K超高清 人工智能网络液晶平板电视', '', 3999.00, 100, 0, '', 0.00, 0, '1,2', '', '', '', '', '', '', '', NULL, NULL, 0, 0, '小米', '电视');
-INSERT INTO `pms_product` VALUES (35, 58, 29, 0, 11, '耐克NIKE 男子 休闲鞋 ROSHE RUN 运动鞋 511881-010黑色41码', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5b235bb9Nf606460b.jpg', '6799342', 0, 1, 0, 0, 0, 0, 0, 369.00, NULL, 0, 0, 0, '耐克NIKE 男子 休闲鞋 ROSHE RUN 运动鞋 511881-010黑色41码', '', 369.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, 'NIKE', '男鞋');
-INSERT INTO `pms_product` VALUES (36, 58, 29, 0, 11, '耐克NIKE 男子 气垫 休闲鞋 AIR MAX 90 ESSENTIAL 运动鞋 AJ1285-101白色41码', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20180615/5b19403eN9f0b3cb8.jpg', '6799345', 0, 1, 1, 1, 0, 0, 0, 499.00, NULL, 0, 0, 0, '耐克NIKE 男子 气垫 休闲鞋 AIR MAX 90 ESSENTIAL 运动鞋 AJ1285-101白色41码', '', 499.00, 100, 0, '', 0.00, 0, '', '', '', '', '', '', '', '', NULL, NULL, 0, 0, 'NIKE', '男鞋');
-INSERT INTO `pms_product` VALUES (37, 51, 19, 0, 3, 'Apple iPhone 14 (A2884) 128GB 支持移动联通电信5G 双卡双待手机', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_001.jpg', '100038005189', 0, 1, 0, 0, 0, 200, 0, 5999.00, NULL, 0, 0, 0, '【11.11大爱超大爱】指定iPhone14产品限时限量领券立减601元！！！部分iPhone产品现货抢购确认收货即送原厂手机壳10元优惠券！！！猛戳 ', '', 5999.00, 1000, 0, '', 208.00, 0, '1,2,3', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_002.jpg,http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_003.jpg,http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_004.jpg', '', '', '', '<div style=\"margin: 0 auto;\"><img style=\"max-width: 390px;\" src=\"//img13.360buyimg.com/cms/jfs/t1/58071/39/19839/119559/63190110Edac0cea7/b62a84f1b8775fef.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img20.360buyimg.com/cms/jfs/t1/138903/36/29400/86115/63190110E0a98c819/d2efbef39eeb2995.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img30.360buyimg.com/cms/jfs/t1/176347/20/28995/115695/63190110Ef5d766f9/aee3d2d866522f66.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img14.360buyimg.com/cms/jfs/t1/120515/39/28721/142961/63190110Eec31e31a/3486d6a065a18ddc.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img13.360buyimg.com/cms/jfs/t1/30161/12/17674/81508/63190110E1385cf61/f05a2a43f4d304ff.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img14.360buyimg.com/cms/jfs/t1/100037/16/31071/62177/6319010fE871efe01/b01a6f981c268e38.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img14.360buyimg.com/cms/jfs/t1/90843/33/25852/74752/63190110E373559f4/74b6b52a3fb08c66.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img14.360buyimg.com/cms/jfs/t1/181914/22/28400/126094/63190110Edefb838c/802a16e758be2b1d.jpg!q70.dpg.webp\" /></div>', NULL, NULL, 0, 0, '苹果', '手机通讯');
-INSERT INTO `pms_product` VALUES (38, 51, 53, 0, 3, 'Apple iPad 10.9英寸平板电脑 2022年款', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_001.jpg', '100044025833', 0, 1, 0, 0, 0, 0, 0, 3599.00, NULL, 0, 0, 0, '【11.11大爱超大爱】iPad9代限量抢购，价格优惠，更享以旧换新至高补贴325元！！快来抢购吧！！ ', '', 3599.00, 1000, 0, '', 0.00, 0, '1,2,3', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_002.jpg', '', '', '', '<div style=\"margin: 0 auto;\"><img style=\"max-width: 390px;\" src=\"//img12.360buyimg.com/cms/jfs/t1/75040/28/21026/295081/634ed154E981e4d10/2ceef91d6f2b2273.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img13.360buyimg.com/cms/jfs/t1/191028/1/28802/401291/634ed15eEb234dc40/5ab89f83531e1023.jpg!q70.dpg.webp\" /> <img style=\"max-width: 390px;\" src=\"//img14.360buyimg.com/cms/jfs/t1/32758/24/18599/330590/634ed15eEc3db173c/c52953dc8008a576.jpg!q70.dpg.webp\" /></div>', NULL, NULL, 0, 0, '苹果', '平板电脑');
-INSERT INTO `pms_product` VALUES (39, 6, 54, 0, 13, '小米 Xiaomi Book Pro 14 2022 锐龙版 2.8K超清大师屏 高端轻薄笔记本电脑', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_001.jpg', '100023207945', 0, 1, 0, 1, 0, 0, 0, 5599.00, NULL, 0, 0, 0, '【双十一大促来袭】指定型号至高优惠1000，以旧换新至高补贴1000元，晒单赢好礼', '', 5599.00, 500, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_002.jpg', '', '', '', '<div class=\"ssd-module-mobile-wrap\">\n<div class=\"ssd-module M16667778180631\" data-id=\"M16667778180631\"><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_05.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_snipaste_06.png\" /></div>\n<div class=\"ssd-module M16667778180631\" data-id=\"M16667778180631\">&nbsp;</div>\n<div class=\"ssd-module M16534569204241\" data-id=\"M16534569204241\">&nbsp;</div>\n<div class=\"ssd-module M16667778416884\" data-id=\"M16667778416884\">\n<div class=\"ssd-widget-text W16667778440496\">&nbsp;</div>\n</div>\n<div class=\"ssd-module M165303211067557\" data-id=\"M165303211067557\">&nbsp;</div>\n<div class=\"ssd-module M16530320459861\" data-id=\"M16530320459861\">&nbsp;</div>\n<div class=\"ssd-module M16530320460062\" data-id=\"M16530320460062\">&nbsp;</div>\n<div class=\"ssd-module M16530320460153\" data-id=\"M16530320460153\">&nbsp;</div>\n<div class=\"ssd-module M16530320460366\" data-id=\"M16530320460366\">&nbsp;</div>\n<div class=\"ssd-module M16530320460477\" data-id=\"M16530320460477\">&nbsp;</div>\n<div class=\"ssd-module M16530320460578\" data-id=\"M16530320460578\">&nbsp;</div>\n<div class=\"ssd-module M16530320460699\" data-id=\"M16530320460699\">&nbsp;</div>\n<div class=\"ssd-module M165303204608110\" data-id=\"M165303204608110\">&nbsp;</div>\n<div class=\"ssd-module M165303204609511\" data-id=\"M165303204609511\">&nbsp;</div>\n<div class=\"ssd-module M165303204611213\" data-id=\"M165303204611213\">&nbsp;</div>\n<div class=\"ssd-module M165303204612714\" data-id=\"M165303204612714\">&nbsp;</div>\n<div class=\"ssd-module M165303204614115\" data-id=\"M165303204614115\">&nbsp;</div>\n<div class=\"ssd-module M165303204615516\" data-id=\"M165303204615516\">&nbsp;</div>\n<div class=\"ssd-module M165303204617417\" data-id=\"M165303204617417\">&nbsp;</div>\n<div class=\"ssd-module M165303204618818\" data-id=\"M165303204618818\">&nbsp;</div>\n<div class=\"ssd-module M165303204620219\" data-id=\"M165303204620219\">&nbsp;</div>\n<div class=\"ssd-module M165303204621620\" data-id=\"M165303204621620\">&nbsp;</div>\n<div class=\"ssd-module M165303204622921\" data-id=\"M165303204622921\">&nbsp;</div>\n<div class=\"ssd-module M165303204624522\" data-id=\"M165303204624522\">&nbsp;</div>\n<div class=\"ssd-module M165303204626024\" data-id=\"M165303204626024\">&nbsp;</div>\n<div class=\"ssd-module M165303204627525\" data-id=\"M165303204627525\">&nbsp;</div>\n<div class=\"ssd-module M165303204629127\" data-id=\"M165303204629127\">&nbsp;</div>\n<div class=\"ssd-module M165303204632330\" data-id=\"M165303204632330\">&nbsp;</div>\n<div class=\"ssd-module M165303204634031\" data-id=\"M165303204634031\">&nbsp;</div>\n<div class=\"ssd-module M165303204635832\" data-id=\"M165303204635832\">&nbsp;</div>\n<div class=\"ssd-module M165303204637533\" data-id=\"M165303204637533\">&nbsp;</div>\n<div class=\"ssd-module M165303204639334\" data-id=\"M165303204639334\">&nbsp;</div>\n<div class=\"ssd-module M165303204642235\" data-id=\"M165303204642235\">&nbsp;</div>\n<div class=\"ssd-module M165303204647936\" data-id=\"M165303204647936\">&nbsp;</div>\n<div class=\"ssd-module M165303204651037\" data-id=\"M165303204651037\">&nbsp;</div>\n<div class=\"ssd-module M165303204653838\" data-id=\"M165303204653838\">&nbsp;</div>\n<div class=\"ssd-module M165303204656239\" data-id=\"M165303204656239\">&nbsp;</div>\n<div class=\"ssd-module M165303204659141\" data-id=\"M165303204659141\">&nbsp;</div>\n<div class=\"ssd-module M165303204661943\" data-id=\"M165303204661943\">&nbsp;</div>\n<div class=\"ssd-module M165303204665844\" data-id=\"M165303204665844\">&nbsp;</div>\n<div class=\"ssd-module M165303204668045\" data-id=\"M165303204668045\">&nbsp;</div>\n<div class=\"ssd-module M165303204670146\" data-id=\"M165303204670146\">&nbsp;</div>\n<div class=\"ssd-module M165303204672147\" data-id=\"M165303204672147\">&nbsp;</div>\n<div class=\"ssd-module M165303204674348\" data-id=\"M165303204674348\">&nbsp;</div>\n<div class=\"ssd-module M165303204676749\" data-id=\"M165303204676749\">&nbsp;</div>\n<div class=\"ssd-module M165303204681352\" data-id=\"M165303204681352\">&nbsp;</div>\n<div class=\"ssd-module M165303204683553\" data-id=\"M165303204683553\">&nbsp;</div>\n<div class=\"ssd-module M165303204685855\" data-id=\"M165303204685855\">&nbsp;</div>\n<div class=\"ssd-module M165303204688356\" data-id=\"M165303204688356\">&nbsp;</div>\n</div>', NULL, NULL, 0, 0, '小米', '笔记本');
-INSERT INTO `pms_product` VALUES (40, 6, 19, 0, 3, '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', '100027789721', 0, 1, 0, 1, 0, 0, 0, 2999.00, NULL, 0, 0, 0, '天玑9000+处理器、5160mAh大电量、2KAmoled超视感屏【点击购买小米11Ultra，戳】 ', '', 2999.00, 500, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_02.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_snipaste_05.png\" /></p>', NULL, NULL, 0, 4, '小米', '手机通讯');
-INSERT INTO `pms_product` VALUES (41, 6, 19, 0, 3, 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', '100035246702', 0, 1, 0, 0, 0, 0, 0, 2099.00, NULL, 0, 0, 0, '【品质好物】天玑8100，2K直屏，5500mAh大电量【Note12Pro火热抢购中】 ', '', 2099.00, 1000, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_02.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_snipaste_05.png\" /></p>', NULL, NULL, 0, 0, '小米', '手机通讯');
-INSERT INTO `pms_product` VALUES (42, 3, 19, 0, 3, 'HUAWEI Mate 50 直屏旗舰 超光变XMAGE影像 北斗卫星消息', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_01.jpg', '100035295081', 0, 1, 0, 0, 0, 0, 0, 4999.00, NULL, 0, 0, 0, '【华为Mate50新品上市】内置66W华为充电套装，超光变XMAGE影像,北斗卫星消息，鸿蒙操作系统3.0！立即抢购！华为新品可持续计划，猛戳》 ', '', 4999.00, 1000, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_02.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_snipaste_05.png\" /></p>', NULL, NULL, 0, 0, '华为', '手机通讯');
-INSERT INTO `pms_product` VALUES (43, 1, 39, 0, 14, '万和（Vanward)燃气热水器天然气家用四重防冻直流变频节能全新升级增压水伺服恒温高抗风', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_13L_01.png', '10044060351752', 0, 1, 0, 0, 0, 0, 0, 1799.00, NULL, 0, 0, 0, '【家电11.11享低价，抢到手价不高于1199】【发布种草秀享好礼！同价11.11买贵补差】爆款超一级能效零冷水】 ', '', 1799.00, 1000, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_16L_01.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_water_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_water_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_water_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_water_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_water_snipaste_05.png\" /></p>', NULL, NULL, 0, 0, '万和', '厨卫大电');
-INSERT INTO `pms_product` VALUES (44, 2, 55, 0, 15, '三星（SAMSUNG）500GB SSD固态硬盘 M.2接口(NVMe协议)', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_02.jpg', '100018768480', 0, 1, 0, 0, 0, 0, 0, 369.00, NULL, 0, 0, 0, '【满血无缓存！进店抽百元E卡，部分型号白条三期免息】兼具速度与可靠性！读速高达3500MB/s，全功率模式！点击 ', '', 369.00, 1000, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_01.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_snipaste_03.png\" /></p>', NULL, NULL, 0, 0, '三星', '硬盘');
-INSERT INTO `pms_product` VALUES (45, 21, 19, 0, 3, 'OPPO Reno8 8GB+128GB 鸢尾紫 新配色上市 80W超级闪充 5000万水光人像三摄', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_01.jpg', '10052147850350', 0, 1, 0, 0, 0, 0, 0, 2299.00, 999.00, 0, 0, 0, '【11.11提前购机享价保，好货不用等，系统申请一键价保补差!】【Reno8Pro爆款优惠】 ', '', 2299.00, 1000, 0, '', 0.00, 0, '', '', '', 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_02.jpg', '', '', '', '<p><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_snipaste_01.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_snipaste_02.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_snipaste_03.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_snipaste_04.png\" /><img class=\"wscnph\" src=\"http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_snipaste_05.png\" /></p>', '2022-11-09 16:15:50', '2022-11-25 00:00:00', 0, 4, 'OPPO', '手机通讯');
+INSERT INTO `pms_product` VALUES (37, 51, 19, 0, 3, 'Apple iPhone 17e 256GB 智能手机', '/static/catalog/37.webp', 'JM260037', 0, 1, 1, 1, 1, 100, 0, 4499, NULL, 0, 0, 0, '6.1英寸 · A19 芯片 · 4800 万像素融合式摄像头', '6.1英寸 · A19 芯片 · 4800 万像素融合式摄像头', 4499, 60, 2, '台', NULL, 0, '', '智能手机 苹果 Apple iPhone 17e 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPhone 17e 256GB 智能手机', '6.1英寸 · A19 芯片 · 4800 万像素融合式摄像头', '<h3>Apple iPhone 17e 256GB 智能手机</h3><p>6.1英寸 · A19 芯片 · 4800 万像素融合式摄像头</p><p>容量 · 256G</p><p>配色 · 浅粉色 / 白色 / 黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPhone 17e 256GB 智能手机</h3><p>6.1英寸 · A19 芯片 · 4800 万像素融合式摄像头</p><p>容量 · 256G</p><p>配色 · 浅粉色 / 白色 / 黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '手机通讯');
+INSERT INTO `pms_product` VALUES (29, 51, 19, 0, 3, 'Apple iPhone 17 256GB 智能手机', '/static/catalog/29.webp', 'JM260029', 0, 1, 1, 1, 1, 99, 0, 5999, NULL, 0, 0, 0, '6.3英寸 · A19 芯片 · ProMotion 自适应刷新率', '6.3英寸 · A19 芯片 · ProMotion 自适应刷新率', 5999, 100, 2, '台', NULL, 0, '', '智能手机 苹果 Apple iPhone 17 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPhone 17 256GB 智能手机', '6.3英寸 · A19 芯片 · ProMotion 自适应刷新率', '<h3>Apple iPhone 17 256GB 智能手机</h3><p>6.3英寸 · A19 芯片 · ProMotion 自适应刷新率</p><p>容量 · 256G</p><p>配色 · 青雾蓝色 / 薰衣草紫色 / 鼠尾草绿色 / 黑色 / 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPhone 17 256GB 智能手机</h3><p>6.3英寸 · A19 芯片 · ProMotion 自适应刷新率</p><p>容量 · 256G</p><p>配色 · 青雾蓝色 / 薰衣草紫色 / 鼠尾草绿色 / 黑色 / 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '手机通讯');
+INSERT INTO `pms_product` VALUES (27, 51, 19, 0, 3, 'Apple iPhone 17 Pro 256GB 智能手机', '/static/catalog/27.webp', 'JM260027', 0, 1, 1, 1, 1, 98, 0, 8999, NULL, 0, 0, 0, '6.3英寸 · A19 Pro 芯片 · 4800 万像素三摄系统', '6.3英寸 · A19 Pro 芯片 · 4800 万像素三摄系统', 8999, 60, 2, '台', NULL, 0, '', '智能手机 苹果 Apple iPhone 17 Pro 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPhone 17 Pro 256GB 智能手机', '6.3英寸 · A19 Pro 芯片 · 4800 万像素三摄系统', '<h3>Apple iPhone 17 Pro 256GB 智能手机</h3><p>6.3英寸 · A19 Pro 芯片 · 4800 万像素三摄系统</p><p>容量 · 256G</p><p>配色 · 星宇橙色 / 深蓝色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPhone 17 Pro 256GB 智能手机</h3><p>6.3英寸 · A19 Pro 芯片 · 4800 万像素三摄系统</p><p>容量 · 256G</p><p>配色 · 星宇橙色 / 深蓝色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '手机通讯');
+INSERT INTO `pms_product` VALUES (28, 51, 19, 0, 3, 'Apple iPhone 17 Pro Max 256GB 智能手机', '/static/catalog/28.webp', 'JM260028', 0, 1, 1, 1, 1, 97, 0, 9999, NULL, 0, 0, 0, '6.9英寸 · A19 Pro 芯片 · 大屏影像旗舰', '6.9英寸 · A19 Pro 芯片 · 大屏影像旗舰', 9999, 60, 2, '台', NULL, 0, '', '智能手机 苹果 Apple iPhone 17 Pro Max 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPhone 17 Pro Max 256GB 智能手机', '6.9英寸 · A19 Pro 芯片 · 大屏影像旗舰', '<h3>Apple iPhone 17 Pro Max 256GB 智能手机</h3><p>6.9英寸 · A19 Pro 芯片 · 大屏影像旗舰</p><p>容量 · 256G</p><p>配色 · 深蓝色 / 银色 / 星宇橙色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPhone 17 Pro Max 256GB 智能手机</h3><p>6.9英寸 · A19 Pro 芯片 · 大屏影像旗舰</p><p>容量 · 256G</p><p>配色 · 深蓝色 / 银色 / 星宇橙色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '手机通讯');
+INSERT INTO `pms_product` VALUES (40, 51, 19, 0, 3, 'Apple iPhone Air 256GB 智能手机', '/static/catalog/40.webp', 'JM260040', 0, 1, 1, 1, 1, 96, 0, 7999, NULL, 0, 0, 0, '6.5英寸 · A19 Pro 芯片 · 轻薄钛金属设计', '6.5英寸 · A19 Pro 芯片 · 轻薄钛金属设计', 7999, 80, 2, '台', NULL, 0, '', '智能手机 苹果 Apple iPhone Air 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPhone Air 256GB 智能手机', '6.5英寸 · A19 Pro 芯片 · 轻薄钛金属设计', '<h3>Apple iPhone Air 256GB 智能手机</h3><p>6.5英寸 · A19 Pro 芯片 · 轻薄钛金属设计</p><p>容量 · 256G</p><p>配色 · 天蓝色 / 浅金色 / 云白色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPhone Air 256GB 智能手机</h3><p>6.5英寸 · A19 Pro 芯片 · 轻薄钛金属设计</p><p>容量 · 256G</p><p>配色 · 天蓝色 / 浅金色 / 云白色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '手机通讯');
+INSERT INTO `pms_product` VALUES (26, 3, 19, 0, 3, '华为 HUAWEI Pura 90 Pro Max 256GB 智能手机', '/static/catalog/26.webp', 'JM260026', 0, 1, 1, 1, 1, 95, 0, 6499, NULL, 0, 0, 0, '6.9英寸 · 2 亿像素长焦 · 适合远景拍摄', '6.9英寸 · 2 亿像素长焦 · 适合远景拍摄', 6499, 100, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 90 Pro Max 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 90 Pro Max 256GB 智能手机', '6.9英寸 · 2 亿像素长焦 · 适合远景拍摄', '<h3>华为 HUAWEI Pura 90 Pro Max 256GB 智能手机</h3><p>6.9英寸 · 2 亿像素长焦 · 适合远景拍摄</p><p>容量 · 256G</p><p>配色 · 橘子海 / 霞光紫 / 翡翠湖 / 曜石黑 / 晨曦金</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 90 Pro Max 256GB 智能手机</h3><p>6.9英寸 · 2 亿像素长焦 · 适合远景拍摄</p><p>容量 · 256G</p><p>配色 · 橘子海 / 霞光紫 / 翡翠湖 / 曜石黑 / 晨曦金</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (41, 3, 19, 0, 3, '华为 HUAWEI Pura 90 Pro 256GB 智能手机', '/static/catalog/41.webp', 'JM260041', 0, 1, 1, 1, 1, 94, 0, 5499, NULL, 0, 0, 0, '6.6英寸 · 微距长焦 · 红枫影像 2.0', '6.6英寸 · 微距长焦 · 红枫影像 2.0', 5499, 80, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 90 Pro 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 90 Pro 256GB 智能手机', '6.6英寸 · 微距长焦 · 红枫影像 2.0', '<h3>华为 HUAWEI Pura 90 Pro 256GB 智能手机</h3><p>6.6英寸 · 微距长焦 · 红枫影像 2.0</p><p>容量 · 256G</p><p>配色 · 粉红芭乐 / 橘子汽水 / 椰青白 / 桑果黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 90 Pro 256GB 智能手机</h3><p>6.6英寸 · 微距长焦 · 红枫影像 2.0</p><p>容量 · 256G</p><p>配色 · 粉红芭乐 / 橘子汽水 / 椰青白 / 桑果黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (42, 3, 19, 0, 3, '华为 HUAWEI Pura 90 256GB 智能手机', '/static/catalog/42.webp', 'JM260042', 0, 1, 1, 1, 1, 93, 0, 5199, NULL, 0, 0, 0, '6.8英寸 · 轻薄机身 · 红枫原色影像', '6.8英寸 · 轻薄机身 · 红枫原色影像', 5199, 60, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 90 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 90 256GB 智能手机', '6.8英寸 · 轻薄机身 · 红枫原色影像', '<h3>华为 HUAWEI Pura 90 256GB 智能手机</h3><p>6.8英寸 · 轻薄机身 · 红枫原色影像</p><p>容量 · 256G</p><p>配色 · 罗兰紫 / 雪域白 / 丝绒黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 90 256GB 智能手机</h3><p>6.8英寸 · 轻薄机身 · 红枫原色影像</p><p>容量 · 256G</p><p>配色 · 罗兰紫 / 雪域白 / 丝绒黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (45, 3, 19, 0, 3, '华为 HUAWEI nova 16z 256GB 智能手机', '/static/catalog/45.webp', 'JM260045', 0, 1, 1, 1, 1, 92, 0, 2699, NULL, 0, 0, 0, '6.7英寸 · 100 W 有线快充 · 红枫原色镜头', '6.7英寸 · 100 W 有线快充 · 红枫原色镜头', 2699, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI nova 16z 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI nova 16z 256GB 智能手机', '6.7英寸 · 100 W 有线快充 · 红枫原色镜头', '<h3>华为 HUAWEI nova 16z 256GB 智能手机</h3><p>6.7英寸 · 100 W 有线快充 · 红枫原色镜头</p><p>容量 · 256G</p><p>配色 · 天际白 / 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI nova 16z 256GB 智能手机</h3><p>6.7英寸 · 100 W 有线快充 · 红枫原色镜头</p><p>容量 · 256G</p><p>配色 · 天际白 / 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (24, 3, 19, 0, 3, '华为 HUAWEI nova 16 SE 128GB 智能手机', '/static/catalog/24.webp', 'JM260024', 0, 1, 1, 1, 1, 91, 0, 2899, NULL, 0, 0, 0, '6.84英寸 · 8500 mAh 电池 · 5000 万像素主摄', '6.84英寸 · 8500 mAh 电池 · 5000 万像素主摄', 2899, 20, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI nova 16 SE 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI nova 16 SE 128GB 智能手机', '6.84英寸 · 8500 mAh 电池 · 5000 万像素主摄', '<h3>华为 HUAWEI nova 16 SE 128GB 智能手机</h3><p>6.84英寸 · 8500 mAh 电池 · 5000 万像素主摄</p><p>容量 · 128G</p><p>配色 · 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI nova 16 SE 128GB 智能手机</h3><p>6.84英寸 · 8500 mAh 电池 · 5000 万像素主摄</p><p>容量 · 128G</p><p>配色 · 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (23, 3, 19, 0, 3, '华为 HUAWEI 畅享 90 128GB 智能手机', '/static/catalog/23.webp', 'JM260023', 0, 1, 1, 1, 1, 90, 0, 1599, NULL, 0, 0, 0, '6.67英寸 · 麒麟 8 系芯片 · 支持 Wi-Fi 7', '6.67英寸 · 麒麟 8 系芯片 · 支持 Wi-Fi 7', 1599, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI 畅享 90 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI 畅享 90 128GB 智能手机', '6.67英寸 · 麒麟 8 系芯片 · 支持 Wi-Fi 7', '<h3>华为 HUAWEI 畅享 90 128GB 智能手机</h3><p>6.67英寸 · 麒麟 8 系芯片 · 支持 Wi-Fi 7</p><p>容量 · 128G</p><p>配色 · 羽沙白 / 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI 畅享 90 128GB 智能手机</h3><p>6.67英寸 · 麒麟 8 系芯片 · 支持 Wi-Fi 7</p><p>容量 · 128G</p><p>配色 · 羽沙白 / 星空黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (22, 3, 19, 0, 3, '华为 HUAWEI 畅享 90 Plus 128GB 智能手机', '/static/catalog/22.webp', 'JM260022', 0, 1, 1, 1, 1, 89, 0, 1499, NULL, 0, 0, 0, '6.67英寸 · 支持 Wi-Fi 7 · 麒麟 8 系芯片', '6.67英寸 · 支持 Wi-Fi 7 · 麒麟 8 系芯片', 1499, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI 畅享 90 Plus 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI 畅享 90 Plus 128GB 智能手机', '6.67英寸 · 支持 Wi-Fi 7 · 麒麟 8 系芯片', '<h3>华为 HUAWEI 畅享 90 Plus 128GB 智能手机</h3><p>6.67英寸 · 支持 Wi-Fi 7 · 麒麟 8 系芯片</p><p>容量 · 128G</p><p>配色 · 星空黑 / 羽沙白</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI 畅享 90 Plus 128GB 智能手机</h3><p>6.67英寸 · 支持 Wi-Fi 7 · 麒麟 8 系芯片</p><p>容量 · 128G</p><p>配色 · 星空黑 / 羽沙白</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (18, 3, 19, 0, 3, '华为 HUAWEI Mate X7 256GB 智能手机', '/static/catalog/18.webp', 'JM260018', 0, 1, 1, 1, 1, 88, 0, 11999, NULL, 0, 0, 0, '8 英寸内屏 / 6.49英寸 · 折叠双屏 · 第二代红枫原色摄像头', '8 英寸内屏 / 6.49英寸 · 折叠双屏 · 第二代红枫原色摄像头', 11999, 100, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Mate X7 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Mate X7 256GB 智能手机', '8 英寸内屏 / 6.49英寸 · 折叠双屏 · 第二代红枫原色摄像头', '<h3>华为 HUAWEI Mate X7 256GB 智能手机</h3><p>8 英寸内屏 / 6.49英寸 · 折叠双屏 · 第二代红枫原色摄像头</p><p>容量 · 256G</p><p>配色 · 云锦蓝 / 云锦白 / 幻影紫 / 寰宇红 / 曜石黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Mate X7 256GB 智能手机</h3><p>8 英寸内屏 / 6.49英寸 · 折叠双屏 · 第二代红枫原色摄像头</p><p>容量 · 256G</p><p>配色 · 云锦蓝 / 云锦白 / 幻影紫 / 寰宇红 / 曜石黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (14, 3, 19, 0, 3, '华为 HUAWEI Pura 80 Ultra 512GB 智能手机', '/static/catalog/14.webp', 'JM260014', 0, 1, 1, 1, 1, 87, 0, 9999, NULL, 0, 0, 0, '6.8英寸 · 一英寸主摄 · 双长焦影像系统', '6.8英寸 · 一英寸主摄 · 双长焦影像系统', 9999, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 80 Ultra 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 80 Ultra 512GB 智能手机', '6.8英寸 · 一英寸主摄 · 双长焦影像系统', '<h3>华为 HUAWEI Pura 80 Ultra 512GB 智能手机</h3><p>6.8英寸 · 一英寸主摄 · 双长焦影像系统</p><p>容量 · 512G</p><p>配色 · 鎏光金 / 鎏光黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 80 Ultra 512GB 智能手机</h3><p>6.8英寸 · 一英寸主摄 · 双长焦影像系统</p><p>容量 · 512G</p><p>配色 · 鎏光金 / 鎏光黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (13, 3, 19, 0, 3, '华为 HUAWEI Pura 80 Pro 256GB 智能手机', '/static/catalog/13.webp', 'JM260013', 0, 1, 1, 1, 1, 86, 0, 6999, NULL, 0, 0, 0, '6.8英寸 · 一英寸主摄 · AI 辅助构图', '6.8英寸 · 一英寸主摄 · AI 辅助构图', 6999, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 80 Pro 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 80 Pro 256GB 智能手机', '6.8英寸 · 一英寸主摄 · AI 辅助构图', '<h3>华为 HUAWEI Pura 80 Pro 256GB 智能手机</h3><p>6.8英寸 · 一英寸主摄 · AI 辅助构图</p><p>容量 · 256G</p><p>配色 · 釉黑 / 釉白</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 80 Pro 256GB 智能手机</h3><p>6.8英寸 · 一英寸主摄 · AI 辅助构图</p><p>容量 · 256G</p><p>配色 · 釉黑 / 釉白</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (12, 3, 19, 0, 3, '华为 HUAWEI Pura 80 256GB 智能手机', '/static/catalog/12.webp', 'JM260012', 0, 1, 1, 1, 1, 85, 0, 5199, NULL, 0, 0, 0, '6.6英寸 · 红枫原色影像 · 直屏设计', '6.6英寸 · 红枫原色影像 · 直屏设计', 5199, 40, 2, '台', NULL, 0, '', '智能手机 华为 华为 HUAWEI Pura 80 手机通讯 手机 拍照', '演示商品 · 示意图及模拟库存 · 商城参考价', '', '华为 HUAWEI Pura 80 256GB 智能手机', '6.6英寸 · 红枫原色影像 · 直屏设计', '<h3>华为 HUAWEI Pura 80 256GB 智能手机</h3><p>6.6英寸 · 红枫原色影像 · 直屏设计</p><p>容量 · 256G</p><p>配色 · 丝绒白 / 丝绒黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', '<h3>华为 HUAWEI Pura 80 256GB 智能手机</h3><p>6.6英寸 · 红枫原色影像 · 直屏设计</p><p>容量 · 256G</p><p>配色 · 丝绒白 / 丝绒黑</p><p>演示商品 · 示意图及模拟库存 · 商城参考价</p>', NULL, NULL, 0, 0, '华为', '手机通讯');
+INSERT INTO `pms_product` VALUES (38, 51, 53, 0, 16, 'Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑', '/static/catalog/38.webp', 'JM260038', 0, 1, 1, 1, 1, 84, 0, 2999, NULL, 0, 0, 0, '11英寸 · 搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。', '11英寸 · 搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。', 2999, 80, 2, '台', NULL, 0, '', '平板电脑 苹果 Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑', '11英寸 · 搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。', '<h3>Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑</h3><p>11英寸 · 搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 粉色 / 黄色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑</h3><p>11英寸 · 搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 粉色 / 黄色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '平板电脑');
+INSERT INTO `pms_product` VALUES (11, 51, 53, 0, 16, 'Apple iPad Air 11英寸 M4 Wi-Fi 版 平板电脑', '/static/catalog/11.webp', 'JM260011', 0, 1, 1, 1, 1, 83, 0, 4799, NULL, 0, 0, 0, '11英寸 · M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。', '11英寸 · M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。', 4799, 80, 2, '台', NULL, 0, '', '平板电脑 苹果 Apple iPad Air 11英寸 M4 Wi-Fi 版 平板电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPad Air 11英寸 M4 Wi-Fi 版 平板电脑', '11英寸 · M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。', '<h3>Apple iPad Air 11英寸 M4 Wi-Fi 版 平板电脑</h3><p>11英寸 · M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 紫色 / 星光色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPad Air 11英寸 M4 Wi-Fi 版 平板电脑</h3><p>11英寸 · M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 紫色 / 星光色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '平板电脑');
+INSERT INTO `pms_product` VALUES (10, 51, 53, 0, 16, 'Apple iPad Air 13英寸 M4 Wi-Fi 版 平板电脑', '/static/catalog/10.webp', 'JM260010', 0, 1, 1, 1, 1, 82, 0, 6499, NULL, 0, 0, 0, '13英寸 · 13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。', '13英寸 · 13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。', 6499, 80, 2, '台', NULL, 0, '', '平板电脑 苹果 Apple iPad Air 13英寸 M4 Wi-Fi 版 平板电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPad Air 13英寸 M4 Wi-Fi 版 平板电脑', '13英寸 · 13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。', '<h3>Apple iPad Air 13英寸 M4 Wi-Fi 版 平板电脑</h3><p>13英寸 · 13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 紫色 / 星光色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPad Air 13英寸 M4 Wi-Fi 版 平板电脑</h3><p>13英寸 · 13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。</p><p>版本 · 128G</p><p>配色 · 蓝色 / 紫色 / 星光色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '平板电脑');
+INSERT INTO `pms_product` VALUES (9, 51, 53, 0, 16, 'Apple iPad Pro 11英寸 M5 Wi-Fi 版 平板电脑', '/static/catalog/9.webp', 'JM260009', 0, 1, 1, 1, 1, 81, 0, 8999, NULL, 0, 0, 0, '11英寸 · 11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。', '11英寸 · 11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。', 8999, 40, 2, '台', NULL, 0, '', '平板电脑 苹果 Apple iPad Pro 11英寸 M5 Wi-Fi 版 平板电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPad Pro 11英寸 M5 Wi-Fi 版 平板电脑', '11英寸 · 11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。', '<h3>Apple iPad Pro 11英寸 M5 Wi-Fi 版 平板电脑</h3><p>11英寸 · 11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。</p><p>版本 · 256G</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPad Pro 11英寸 M5 Wi-Fi 版 平板电脑</h3><p>11英寸 · 11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。</p><p>版本 · 256G</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '平板电脑');
+INSERT INTO `pms_product` VALUES (8, 51, 53, 0, 16, 'Apple iPad Pro 13英寸 M5 Wi-Fi 版 平板电脑', '/static/catalog/8.webp', 'JM260008', 0, 1, 1, 1, 1, 80, 0, 11499, NULL, 0, 0, 0, '13英寸 · 13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。', '13英寸 · 13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。', 11499, 40, 2, '台', NULL, 0, '', '平板电脑 苹果 Apple iPad Pro 13英寸 M5 Wi-Fi 版 平板电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iPad Pro 13英寸 M5 Wi-Fi 版 平板电脑', '13英寸 · 13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。', '<h3>Apple iPad Pro 13英寸 M5 Wi-Fi 版 平板电脑</h3><p>13英寸 · 13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。</p><p>版本 · 256G</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iPad Pro 13英寸 M5 Wi-Fi 版 平板电脑</h3><p>13英寸 · 13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。</p><p>版本 · 256G</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '平板电脑');
+INSERT INTO `pms_product` VALUES (39, 51, 54, 0, 16, 'Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑', '/static/catalog/39.webp', 'JM260039', 0, 1, 1, 1, 1, 79, 0, 4599, NULL, 0, 0, 0, '13英寸 · 约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。', '13英寸 · 约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。', 4599, 80, 2, '台', NULL, 0, '', '笔记本电脑 苹果 Apple MacBook Neo 13英寸 A18 Pro 笔记本', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑', '13英寸 · 约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。', '<h3>Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑</h3><p>13英寸 · 约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。</p><p>版本 · 256G</p><p>配色 · 桃粉色 / 靛蓝色 / 银色 / 柑橘黄色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑</h3><p>13英寸 · 约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。</p><p>版本 · 256G</p><p>配色 · 桃粉色 / 靛蓝色 / 银色 / 柑橘黄色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '笔记本');
+INSERT INTO `pms_product` VALUES (7, 51, 54, 0, 16, 'Apple MacBook Air 13英寸 M5 笔记本电脑', '/static/catalog/7.webp', 'JM260007', 0, 1, 1, 1, 1, 78, 0, 8499, NULL, 0, 0, 0, '13英寸 · M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。', '13英寸 · M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。', 8499, 80, 2, '台', NULL, 0, '', '笔记本电脑 苹果 Apple MacBook Air 13英寸 M5 笔记本', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple MacBook Air 13英寸 M5 笔记本电脑', '13英寸 · M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。', '<h3>Apple MacBook Air 13英寸 M5 笔记本电脑</h3><p>13英寸 · M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。</p><p>版本 · 512G</p><p>配色 · 天蓝色 / 午夜色 / 星光色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple MacBook Air 13英寸 M5 笔记本电脑</h3><p>13英寸 · M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。</p><p>版本 · 512G</p><p>配色 · 天蓝色 / 午夜色 / 星光色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '笔记本');
+INSERT INTO `pms_product` VALUES (6, 51, 54, 0, 16, 'Apple MacBook Air 15英寸 M5 笔记本电脑', '/static/catalog/6.webp', 'JM260006', 0, 1, 1, 1, 1, 77, 0, 9999, NULL, 0, 0, 0, '15英寸 · 15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。', '15英寸 · 15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。', 9999, 80, 2, '台', NULL, 0, '', '笔记本电脑 苹果 Apple MacBook Air 15英寸 M5 笔记本', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple MacBook Air 15英寸 M5 笔记本电脑', '15英寸 · 15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。', '<h3>Apple MacBook Air 15英寸 M5 笔记本电脑</h3><p>15英寸 · 15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。</p><p>版本 · 512G</p><p>配色 · 天蓝色 / 午夜色 / 星光色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple MacBook Air 15英寸 M5 笔记本电脑</h3><p>15英寸 · 15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。</p><p>版本 · 512G</p><p>配色 · 天蓝色 / 午夜色 / 星光色 / 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '笔记本');
+INSERT INTO `pms_product` VALUES (5, 51, 54, 0, 16, 'Apple MacBook Pro 14英寸 M5 Pro 笔记本电脑', '/static/catalog/5.webp', 'JM260005', 0, 1, 1, 1, 1, 76, 0, 17999, NULL, 0, 0, 0, '14英寸 · M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。', '14英寸 · M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。', 17999, 40, 2, '台', NULL, 0, '', '笔记本电脑 苹果 Apple MacBook Pro 14英寸 M5 Pro 笔记本', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple MacBook Pro 14英寸 M5 Pro 笔记本电脑', '14英寸 · M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。', '<h3>Apple MacBook Pro 14英寸 M5 Pro 笔记本电脑</h3><p>14英寸 · M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。</p><p>版本 · 1T</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple MacBook Pro 14英寸 M5 Pro 笔记本电脑</h3><p>14英寸 · M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。</p><p>版本 · 1T</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '笔记本');
+INSERT INTO `pms_product` VALUES (4, 51, 54, 0, 16, 'Apple MacBook Pro 16英寸 M5 Pro 笔记本电脑', '/static/catalog/4.webp', 'JM260004', 0, 1, 1, 1, 1, 75, 0, 21999, NULL, 0, 0, 0, '16英寸 · 16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。', '16英寸 · 16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。', 21999, 40, 2, '台', NULL, 0, '', '笔记本电脑 苹果 Apple MacBook Pro 16英寸 M5 Pro 笔记本', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple MacBook Pro 16英寸 M5 Pro 笔记本电脑', '16英寸 · 16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。', '<h3>Apple MacBook Pro 16英寸 M5 Pro 笔记本电脑</h3><p>16英寸 · 16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。</p><p>版本 · 1T</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple MacBook Pro 16英寸 M5 Pro 笔记本电脑</h3><p>16英寸 · 16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。</p><p>版本 · 1T</p><p>配色 · 银色 / 深空黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '笔记本');
+INSERT INTO `pms_product` VALUES (33, 51, 56, 0, 16, 'Apple iMac 24英寸 M6 一体机 电脑', '/static/catalog/33.webp', 'JM260033', 0, 1, 1, 1, 1, 74, 0, 12499, NULL, 0, 0, 0, '24英寸 · M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。', '24英寸 · M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。', 12499, 60, 2, '台', NULL, 0, '', '电脑 苹果 Apple iMac 24英寸 M6 一体机 台式电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple iMac 24英寸 M6 一体机 电脑', '24英寸 · M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。', '<h3>Apple iMac 24英寸 M6 一体机 电脑</h3><p>24英寸 · M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。</p><p>版本 · 256G</p><p>配色 · 绿色 / 蓝色 / 粉色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple iMac 24英寸 M6 一体机 电脑</h3><p>24英寸 · M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。</p><p>版本 · 256G</p><p>配色 · 绿色 / 蓝色 / 粉色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '台式电脑');
+INSERT INTO `pms_product` VALUES (34, 51, 56, 0, 16, 'Apple Mac mini M6 台式主机 电脑', '/static/catalog/34.webp', 'JM260034', 0, 1, 1, 1, 1, 73, 0, 6999, NULL, 0, 0, 0, '需外接显示器 · M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。', '需外接显示器 · M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。', 6999, 20, 2, '台', NULL, 0, '', '电脑 苹果 Apple Mac mini M6 台式主机 台式电脑', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple Mac mini M6 台式主机 电脑', '需外接显示器 · M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。', '<h3>Apple Mac mini M6 台式主机 电脑</h3><p>需外接显示器 · M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。</p><p>版本 · 256G</p><p>配色 · 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple Mac mini M6 台式主机 电脑</h3><p>需外接显示器 · M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。</p><p>版本 · 256G</p><p>配色 · 银色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '台式电脑');
+INSERT INTO `pms_product` VALUES (35, 51, 32, 0, 16, 'AirPods 5 无线耳机', '/static/catalog/35.webp', 'JM260035', 0, 1, 1, 1, 1, 72, 0, 999, NULL, 0, 0, 0, '无耳塞式设计，支持主动降噪和自适应均衡。', '无耳塞式设计，支持主动降噪和自适应均衡。', 999, 20, 2, '件', NULL, 0, '', '无线耳机 苹果 AirPods 5 影音娱乐', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirPods 5 无线耳机', '无耳塞式设计，支持主动降噪和自适应均衡。', '<h3>AirPods 5 无线耳机</h3><p>无耳塞式设计，支持主动降噪和自适应均衡。</p><p>版本 · USB-C 充电盒</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirPods 5 无线耳机</h3><p>无耳塞式设计，支持主动降噪和自适应均衡。</p><p>版本 · USB-C 充电盒</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '影音娱乐');
+INSERT INTO `pms_product` VALUES (36, 51, 32, 0, 16, 'AirPods 5 配无线充电盒 无线耳机', '/static/catalog/36.webp', 'JM260036', 0, 1, 1, 1, 1, 71, 0, 1149, NULL, 0, 0, 0, '轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。', '轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。', 1149, 20, 2, '件', NULL, 0, '', '无线耳机 苹果 AirPods 5 配无线充电盒 影音娱乐', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirPods 5 配无线充电盒 无线耳机', '轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。', '<h3>AirPods 5 配无线充电盒 无线耳机</h3><p>轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。</p><p>版本 · 无线充电盒</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirPods 5 配无线充电盒 无线耳机</h3><p>轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。</p><p>版本 · 无线充电盒</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '影音娱乐');
+INSERT INTO `pms_product` VALUES (44, 51, 32, 0, 16, 'AirPods Pro 3 无线耳机', '/static/catalog/44.webp', 'JM260044', 0, 1, 1, 1, 1, 70, 0, 1899, NULL, 0, 0, 0, '入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。', '入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。', 1899, 20, 2, '件', NULL, 0, '', '无线耳机 苹果 AirPods Pro 3 影音娱乐', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirPods Pro 3 无线耳机', '入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。', '<h3>AirPods Pro 3 无线耳机</h3><p>入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。</p><p>版本 · 标准版</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirPods Pro 3 无线耳机</h3><p>入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。</p><p>版本 · 标准版</p><p>配色 · 白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '影音娱乐');
+INSERT INTO `pms_product` VALUES (43, 51, 32, 0, 16, 'AirPods Max 2 头戴式耳机', '/static/catalog/43.webp', 'JM260043', 0, 1, 1, 1, 1, 69, 0, 3999, NULL, 0, 0, 0, '包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。', '包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。', 3999, 100, 2, '件', NULL, 0, '', '头戴式耳机 苹果 AirPods Max 2 影音娱乐', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirPods Max 2 头戴式耳机', '包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。', '<h3>AirPods Max 2 头戴式耳机</h3><p>包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。</p><p>版本 · 标准版</p><p>配色 · 午夜色 / 星光色 / 橙色 / 紫色 / 蓝色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirPods Max 2 头戴式耳机</h3><p>包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。</p><p>版本 · 标准版</p><p>配色 · 午夜色 / 星光色 / 橙色 / 紫色 / 蓝色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '影音娱乐');
+INSERT INTO `pms_product` VALUES (32, 51, 34, 0, 16, 'Apple Watch Series 12 智能手表', '/static/catalog/32.webp', 'JM260032', 0, 1, 1, 1, 1, 68, 0, 2999, NULL, 0, 0, 0, '铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。', '铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。', 2999, 80, 2, '件', NULL, 0, '', '智能手表 苹果 Apple Watch Series 12 智能设备', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple Watch Series 12 智能手表', '铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。', '<h3>Apple Watch Series 12 智能手表</h3><p>铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。</p><p>版本 · 42 毫米 GPS</p><p>配色 · 深古铜色 / 黑色 / 浅金色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple Watch Series 12 智能手表</h3><p>铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。</p><p>版本 · 42 毫米 GPS</p><p>配色 · 深古铜色 / 黑色 / 浅金色 / 深空灰色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '智能设备');
+INSERT INTO `pms_product` VALUES (31, 51, 34, 0, 16, 'Apple Watch Ultra 4 智能手表', '/static/catalog/31.webp', 'JM260031', 0, 1, 1, 1, 1, 67, 0, 6499, NULL, 0, 0, 0, '钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。', '钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。', 6499, 40, 2, '件', NULL, 0, '', '智能手表 苹果 Apple Watch Ultra 4 智能设备', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple Watch Ultra 4 智能手表', '钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。', '<h3>Apple Watch Ultra 4 智能手表</h3><p>钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。</p><p>版本 · 49 毫米 GPS + 蜂窝网络</p><p>配色 · 原色 / 黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple Watch Ultra 4 智能手表</h3><p>钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。</p><p>版本 · 49 毫米 GPS + 蜂窝网络</p><p>配色 · 原色 / 黑色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '智能设备');
+INSERT INTO `pms_product` VALUES (30, 51, 34, 0, 16, 'Apple Watch SE 3 智能手表', '/static/catalog/30.webp', 'JM260030', 0, 1, 1, 1, 1, 66, 0, 1999, NULL, 0, 0, 0, '铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。', '铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。', 1999, 40, 2, '件', NULL, 0, '', '智能手表 苹果 Apple Watch SE 3 智能设备', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'Apple Watch SE 3 智能手表', '铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。', '<h3>Apple Watch SE 3 智能手表</h3><p>铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。</p><p>版本 · 40 毫米 GPS</p><p>配色 · 午夜色 / 星光色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>Apple Watch SE 3 智能手表</h3><p>铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。</p><p>版本 · 40 毫米 GPS</p><p>配色 · 午夜色 / 星光色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '智能设备');
+INSERT INTO `pms_product` VALUES (3, 51, 32, 0, 16, 'HomePod mini 2 智能音箱', '/static/catalog/3.webp', 'JM260003', 0, 1, 1, 1, 1, 65, 0, 1099, NULL, 0, 0, 0, '内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。', '内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。', 1099, 100, 2, '件', NULL, 0, '', '智能音箱 苹果 HomePod mini 2 影音娱乐', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'HomePod mini 2 智能音箱', '内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。', '<h3>HomePod mini 2 智能音箱</h3><p>内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。</p><p>版本 · 标准版</p><p>配色 · 粉色 / 绿色 / 蓝色 / 白色 / 午夜色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>HomePod mini 2 智能音箱</h3><p>内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。</p><p>版本 · 标准版</p><p>配色 · 粉色 / 绿色 / 蓝色 / 白色 / 午夜色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '影音娱乐');
+INSERT INTO `pms_product` VALUES (2, 51, 33, 0, 16, 'AirTag 第二代 单件装 定位器', '/static/catalog/2.webp', 'JM260002', 0, 1, 1, 1, 1, 64, 0, 249, NULL, 0, 0, 0, '配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。', '配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。', 249, 20, 2, '件', NULL, 0, '', '定位器 苹果 AirTag 第二代 单件装 数码配件', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirTag 第二代 单件装 定位器', '配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。', '<h3>AirTag 第二代 单件装 定位器</h3><p>配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。</p><p>版本 · 单件装</p><p>配色 · 银白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirTag 第二代 单件装 定位器</h3><p>配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。</p><p>版本 · 单件装</p><p>配色 · 银白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '数码配件');
+INSERT INTO `pms_product` VALUES (1, 51, 33, 0, 16, 'AirTag 第二代 四件装 定位器', '/static/catalog/1.webp', 'JM260001', 0, 1, 1, 1, 1, 63, 0, 849, NULL, 0, 0, 0, '四枚可分别绑定不同物品，查找时可让内置扬声器响铃。', '四枚可分别绑定不同物品，查找时可让内置扬声器响铃。', 849, 20, 2, '件', NULL, 0, '', '定位器 苹果 AirTag 第二代 四件装 数码配件', '演示商品 · 示意图及模拟库存 · 发布参考价', '', 'AirTag 第二代 四件装 定位器', '四枚可分别绑定不同物品，查找时可让内置扬声器响铃。', '<h3>AirTag 第二代 四件装 定位器</h3><p>四枚可分别绑定不同物品，查找时可让内置扬声器响铃。</p><p>版本 · 四件装</p><p>配色 · 银白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', '<h3>AirTag 第二代 四件装 定位器</h3><p>四枚可分别绑定不同物品，查找时可让内置扬声器响铃。</p><p>版本 · 四件装</p><p>配色 · 银白色</p><p>演示商品 · 示意图及模拟库存 · 发布参考价</p>', NULL, NULL, 0, 0, '苹果', '数码配件');
 
 -- ----------------------------
 -- Table structure for pms_product_attribute
@@ -1193,6 +1113,9 @@ CREATE TABLE `pms_product_attribute`  (
 -- ----------------------------
 -- Records of pms_product_attribute
 -- ----------------------------
+INSERT INTO `pms_product_attribute` VALUES (74, 16, '颜色', 0, 0, '', 100, 0, 0, 0, 1, 0);
+INSERT INTO `pms_product_attribute` VALUES (75, 16, '版本', 0, 0, '', 90, 0, 0, 0, 1, 0);
+INSERT INTO `pms_product_attribute` VALUES (76, 16, '主要特点', 0, 0, '', 0, 0, 0, 0, 0, 1);
 INSERT INTO `pms_product_attribute` VALUES (1, 1, '尺寸', 2, 1, 'M,X,XL,2XL,3XL,4XL', 0, 0, 0, 0, 0, 0);
 INSERT INTO `pms_product_attribute` VALUES (7, 1, '颜色', 2, 1, '黑色,红色,白色,粉色', 100, 0, 0, 0, 1, 0);
 INSERT INTO `pms_product_attribute` VALUES (13, 0, '上市年份', 1, 1, '2013年,2014年,2015年,2016年,2017年', 0, 0, 0, 0, 0, 1);
@@ -1262,6 +1185,7 @@ CREATE TABLE `pms_product_attribute_category`  (
 -- ----------------------------
 -- Records of pms_product_attribute_category
 -- ----------------------------
+INSERT INTO `pms_product_attribute_category` VALUES (16, '数码设备与配件', 2, 1);
 INSERT INTO `pms_product_attribute_category` VALUES (1, '服装-T恤', 2, 5);
 INSERT INTO `pms_product_attribute_category` VALUES (2, '服装-裤装', 2, 4);
 INSERT INTO `pms_product_attribute_category` VALUES (3, '手机数码-手机通讯', 2, 4);
@@ -1290,136 +1214,120 @@ CREATE TABLE `pms_product_attribute_value`  (
 -- ----------------------------
 -- Records of pms_product_attribute_value
 -- ----------------------------
-INSERT INTO `pms_product_attribute_value` VALUES (1, 9, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (2, 10, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (3, 11, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (4, 12, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (5, 13, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (6, 14, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (7, 18, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (8, 7, 1, 'X');
-INSERT INTO `pms_product_attribute_value` VALUES (9, 7, 1, 'XL');
-INSERT INTO `pms_product_attribute_value` VALUES (10, 7, 1, 'XXL');
-INSERT INTO `pms_product_attribute_value` VALUES (11, 22, 7, 'x,xx');
-INSERT INTO `pms_product_attribute_value` VALUES (12, 22, 24, 'no110');
-INSERT INTO `pms_product_attribute_value` VALUES (13, 22, 25, '春季');
-INSERT INTO `pms_product_attribute_value` VALUES (14, 22, 37, '青年');
-INSERT INTO `pms_product_attribute_value` VALUES (15, 22, 38, '2018年春');
-INSERT INTO `pms_product_attribute_value` VALUES (16, 22, 39, '长袖');
-INSERT INTO `pms_product_attribute_value` VALUES (124, 23, 7, '米白色,浅黄色');
-INSERT INTO `pms_product_attribute_value` VALUES (125, 23, 24, 'no1098');
-INSERT INTO `pms_product_attribute_value` VALUES (126, 23, 25, '春季');
-INSERT INTO `pms_product_attribute_value` VALUES (127, 23, 37, '青年');
-INSERT INTO `pms_product_attribute_value` VALUES (128, 23, 38, '2018年春');
-INSERT INTO `pms_product_attribute_value` VALUES (129, 23, 39, '长袖');
-INSERT INTO `pms_product_attribute_value` VALUES (130, 1, 13, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (131, 1, 14, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (132, 1, 15, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (133, 1, 16, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (134, 1, 17, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (135, 1, 18, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (136, 1, 19, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (137, 1, 20, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (138, 1, 21, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (139, 2, 13, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (140, 2, 14, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (141, 2, 15, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (142, 2, 16, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (143, 2, 17, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (144, 2, 18, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (145, 2, 19, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (146, 2, 20, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (147, 2, 21, NULL);
-INSERT INTO `pms_product_attribute_value` VALUES (243, 30, 7, '蓝色,白色');
-INSERT INTO `pms_product_attribute_value` VALUES (244, 30, 24, 'HNTBJ2E042A');
-INSERT INTO `pms_product_attribute_value` VALUES (245, 30, 25, '夏季');
-INSERT INTO `pms_product_attribute_value` VALUES (246, 30, 37, '青年');
-INSERT INTO `pms_product_attribute_value` VALUES (247, 30, 38, '2018年夏');
-INSERT INTO `pms_product_attribute_value` VALUES (248, 30, 39, '短袖');
-INSERT INTO `pms_product_attribute_value` VALUES (249, 31, 7, '浅灰色,深灰色');
-INSERT INTO `pms_product_attribute_value` VALUES (250, 31, 24, 'HNTBJ2E080A');
-INSERT INTO `pms_product_attribute_value` VALUES (251, 31, 25, '夏季');
-INSERT INTO `pms_product_attribute_value` VALUES (252, 31, 37, '青年');
-INSERT INTO `pms_product_attribute_value` VALUES (253, 31, 38, '2018年夏');
-INSERT INTO `pms_product_attribute_value` VALUES (254, 31, 39, '短袖');
-INSERT INTO `pms_product_attribute_value` VALUES (255, 32, 7, '黑色,白色');
-INSERT INTO `pms_product_attribute_value` VALUES (256, 32, 24, 'HNTBJ2E153A');
-INSERT INTO `pms_product_attribute_value` VALUES (257, 32, 25, '夏季');
-INSERT INTO `pms_product_attribute_value` VALUES (258, 32, 37, '青年');
-INSERT INTO `pms_product_attribute_value` VALUES (259, 32, 38, '2018年夏');
-INSERT INTO `pms_product_attribute_value` VALUES (260, 32, 39, '短袖');
-INSERT INTO `pms_product_attribute_value` VALUES (265, 33, 54, '4609652');
-INSERT INTO `pms_product_attribute_value` VALUES (266, 33, 55, '28.6kg');
-INSERT INTO `pms_product_attribute_value` VALUES (267, 33, 56, '中国大陆');
-INSERT INTO `pms_product_attribute_value` VALUES (268, 33, 57, '大屏');
-INSERT INTO `pms_product_attribute_value` VALUES (269, 34, 54, '4609660');
-INSERT INTO `pms_product_attribute_value` VALUES (270, 34, 55, '30.8kg');
-INSERT INTO `pms_product_attribute_value` VALUES (271, 34, 56, '中国大陆');
-INSERT INTO `pms_product_attribute_value` VALUES (272, 34, 57, '4K超清');
-INSERT INTO `pms_product_attribute_value` VALUES (288, 27, 43, '黑色,蓝色');
-INSERT INTO `pms_product_attribute_value` VALUES (289, 27, 45, '5.8');
-INSERT INTO `pms_product_attribute_value` VALUES (290, 27, 46, '4G');
-INSERT INTO `pms_product_attribute_value` VALUES (291, 27, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (292, 27, 48, '3000ml');
-INSERT INTO `pms_product_attribute_value` VALUES (303, 28, 43, '金色,银色');
-INSERT INTO `pms_product_attribute_value` VALUES (304, 28, 45, '5.0');
-INSERT INTO `pms_product_attribute_value` VALUES (305, 28, 46, '4G');
-INSERT INTO `pms_product_attribute_value` VALUES (306, 28, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (307, 28, 48, '2800ml');
-INSERT INTO `pms_product_attribute_value` VALUES (308, 29, 43, '金色,银色');
-INSERT INTO `pms_product_attribute_value` VALUES (309, 29, 45, '4.7');
-INSERT INTO `pms_product_attribute_value` VALUES (310, 29, 46, '4G');
-INSERT INTO `pms_product_attribute_value` VALUES (311, 29, 47, 'IOS');
-INSERT INTO `pms_product_attribute_value` VALUES (312, 29, 48, '1960ml');
-INSERT INTO `pms_product_attribute_value` VALUES (338, 37, 43, '午夜色,星光色,紫色,蓝色');
-INSERT INTO `pms_product_attribute_value` VALUES (339, 37, 45, '6.1英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (340, 37, 46, '5G');
-INSERT INTO `pms_product_attribute_value` VALUES (341, 37, 47, 'IOS');
-INSERT INTO `pms_product_attribute_value` VALUES (342, 37, 48, '3000毫安');
-INSERT INTO `pms_product_attribute_value` VALUES (443, 38, 43, '银色,蓝色');
-INSERT INTO `pms_product_attribute_value` VALUES (444, 38, 45, '10.9英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (445, 38, 46, 'WLAN');
-INSERT INTO `pms_product_attribute_value` VALUES (446, 38, 47, 'IOS');
-INSERT INTO `pms_product_attribute_value` VALUES (447, 38, 48, '6000毫安');
-INSERT INTO `pms_product_attribute_value` VALUES (448, 39, 58, '新小米Pro 14英寸 2.8K屏,新Redmi Pro 15英寸 3.2K屏');
-INSERT INTO `pms_product_attribute_value` VALUES (449, 39, 60, '15.6英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (450, 39, 61, '3200*2000');
-INSERT INTO `pms_product_attribute_value` VALUES (451, 39, 62, 'R5 6600H');
-INSERT INTO `pms_product_attribute_value` VALUES (452, 41, 43, '墨羽,银迹');
-INSERT INTO `pms_product_attribute_value` VALUES (453, 41, 45, '6.67英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (454, 41, 46, '5G');
-INSERT INTO `pms_product_attribute_value` VALUES (455, 41, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (456, 41, 48, '5500mAh');
-INSERT INTO `pms_product_attribute_value` VALUES (457, 42, 43, '曜金黑,冰霜银');
-INSERT INTO `pms_product_attribute_value` VALUES (458, 42, 45, '6.7英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (459, 42, 46, '5G');
-INSERT INTO `pms_product_attribute_value` VALUES (460, 42, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (461, 42, 48, '4460mAh');
-INSERT INTO `pms_product_attribute_value` VALUES (462, 43, 63, 'JSQ25-565W13【13升】【恒温旗舰款】,JSQ30-565W16【16升】【恒温旗舰款】');
-INSERT INTO `pms_product_attribute_value` VALUES (463, 43, 64, '2021-05');
-INSERT INTO `pms_product_attribute_value` VALUES (464, 43, 65, '15.5kg');
-INSERT INTO `pms_product_attribute_value` VALUES (465, 43, 66, '30w');
-INSERT INTO `pms_product_attribute_value` VALUES (466, 44, 67, '新品980｜NVMe PCIe3.0*4,980 PRO｜NVMe PCIe 4.0');
-INSERT INTO `pms_product_attribute_value` VALUES (467, 44, 69, '980');
-INSERT INTO `pms_product_attribute_value` VALUES (468, 44, 70, 'MZ-V8V500BW');
-INSERT INTO `pms_product_attribute_value` VALUES (469, 44, 71, 'TLC');
-INSERT INTO `pms_product_attribute_value` VALUES (470, 44, 72, '3100MB/s');
-INSERT INTO `pms_product_attribute_value` VALUES (471, 44, 73, '2600MB/s');
-INSERT INTO `pms_product_attribute_value` VALUES (472, 45, 43, '鸢尾紫,晴空蓝');
-INSERT INTO `pms_product_attribute_value` VALUES (473, 45, 45, '6.43英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (474, 45, 46, '5G');
-INSERT INTO `pms_product_attribute_value` VALUES (475, 45, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (476, 45, 48, '4500mAh');
-INSERT INTO `pms_product_attribute_value` VALUES (477, 40, 43, '黑色,蓝色');
-INSERT INTO `pms_product_attribute_value` VALUES (478, 40, 45, '6.73英寸');
-INSERT INTO `pms_product_attribute_value` VALUES (479, 40, 46, '5G');
-INSERT INTO `pms_product_attribute_value` VALUES (480, 40, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (481, 40, 48, '5160mAh');
-INSERT INTO `pms_product_attribute_value` VALUES (512, 26, 43, '金色,银色');
-INSERT INTO `pms_product_attribute_value` VALUES (513, 26, 45, '5.0');
-INSERT INTO `pms_product_attribute_value` VALUES (514, 26, 46, '4G');
-INSERT INTO `pms_product_attribute_value` VALUES (515, 26, 47, 'Android');
-INSERT INTO `pms_product_attribute_value` VALUES (516, 26, 48, '3000');
+INSERT INTO `pms_product_attribute_value` VALUES (600, 37, 43, '浅粉色,白色,黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (601, 37, 45, '6.1英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (602, 37, 47, 'iOS');
+INSERT INTO `pms_product_attribute_value` VALUES (603, 29, 43, '青雾蓝色,薰衣草紫色,鼠尾草绿色,黑色,白色');
+INSERT INTO `pms_product_attribute_value` VALUES (604, 29, 45, '6.3英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (605, 29, 47, 'iOS');
+INSERT INTO `pms_product_attribute_value` VALUES (606, 27, 43, '星宇橙色,深蓝色,银色');
+INSERT INTO `pms_product_attribute_value` VALUES (607, 27, 45, '6.3英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (608, 27, 47, 'iOS');
+INSERT INTO `pms_product_attribute_value` VALUES (609, 28, 43, '深蓝色,银色,星宇橙色');
+INSERT INTO `pms_product_attribute_value` VALUES (610, 28, 45, '6.9英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (611, 28, 47, 'iOS');
+INSERT INTO `pms_product_attribute_value` VALUES (612, 40, 43, '天蓝色,浅金色,云白色,深空黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (613, 40, 45, '6.5英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (614, 40, 47, 'iOS');
+INSERT INTO `pms_product_attribute_value` VALUES (615, 26, 43, '橘子海,霞光紫,翡翠湖,曜石黑,晨曦金');
+INSERT INTO `pms_product_attribute_value` VALUES (616, 26, 45, '6.9英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (617, 26, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (618, 41, 43, '粉红芭乐,橘子汽水,椰青白,桑果黑');
+INSERT INTO `pms_product_attribute_value` VALUES (619, 41, 45, '6.6英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (620, 41, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (621, 42, 43, '罗兰紫,雪域白,丝绒黑');
+INSERT INTO `pms_product_attribute_value` VALUES (622, 42, 45, '6.8英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (623, 42, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (624, 45, 43, '天际白,星空黑');
+INSERT INTO `pms_product_attribute_value` VALUES (625, 45, 45, '6.7英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (626, 45, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (627, 24, 43, '星空黑');
+INSERT INTO `pms_product_attribute_value` VALUES (628, 24, 45, '6.84英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (629, 24, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (630, 23, 43, '羽沙白,星空黑');
+INSERT INTO `pms_product_attribute_value` VALUES (631, 23, 45, '6.67英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (632, 23, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (633, 22, 43, '星空黑,羽沙白');
+INSERT INTO `pms_product_attribute_value` VALUES (634, 22, 45, '6.67英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (635, 22, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (636, 18, 43, '云锦蓝,云锦白,幻影紫,寰宇红,曜石黑');
+INSERT INTO `pms_product_attribute_value` VALUES (637, 18, 45, '8 英寸内屏 / 6.49英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (638, 18, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (639, 14, 43, '鎏光金,鎏光黑');
+INSERT INTO `pms_product_attribute_value` VALUES (640, 14, 45, '6.8英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (641, 14, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (642, 13, 43, '釉黑,釉白');
+INSERT INTO `pms_product_attribute_value` VALUES (643, 13, 45, '6.8英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (644, 13, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (645, 12, 43, '丝绒白,丝绒黑');
+INSERT INTO `pms_product_attribute_value` VALUES (646, 12, 45, '6.6英寸');
+INSERT INTO `pms_product_attribute_value` VALUES (647, 12, 47, 'HarmonyOS');
+INSERT INTO `pms_product_attribute_value` VALUES (648, 38, 74, '蓝色,粉色,黄色,银色');
+INSERT INTO `pms_product_attribute_value` VALUES (649, 38, 75, '128G');
+INSERT INTO `pms_product_attribute_value` VALUES (650, 38, 76, '搭载 A16 芯片和 11 英寸 Liquid 视网膜屏，支持原彩显示和触控 ID。');
+INSERT INTO `pms_product_attribute_value` VALUES (651, 11, 74, '蓝色,紫色,星光色,深空灰色');
+INSERT INTO `pms_product_attribute_value` VALUES (652, 11, 75, '128G');
+INSERT INTO `pms_product_attribute_value` VALUES (653, 11, 76, 'M4 芯片配备 12GB 统一内存，支持 Wi-Fi 7 和 Apple Pencil Pro。');
+INSERT INTO `pms_product_attribute_value` VALUES (654, 10, 74, '蓝色,紫色,星光色,深空灰色');
+INSERT INTO `pms_product_attribute_value` VALUES (655, 10, 75, '128G');
+INSERT INTO `pms_product_attribute_value` VALUES (656, 10, 76, '13 英寸屏幕方便并排看资料和记笔记，M4 芯片配备 12GB 统一内存。');
+INSERT INTO `pms_product_attribute_value` VALUES (657, 9, 74, '银色,深空黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (658, 9, 75, '256G');
+INSERT INTO `pms_product_attribute_value` VALUES (659, 9, 76, '11 英寸超精视网膜 XDR 屏配合 M5 芯片，256GB 机型配有 12GB 统一内存。');
+INSERT INTO `pms_product_attribute_value` VALUES (660, 8, 74, '银色,深空黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (661, 8, 75, '256G');
+INSERT INTO `pms_product_attribute_value` VALUES (662, 8, 76, '13 英寸超精视网膜 XDR 屏支持 Apple Pencil Pro，内置 M5 和 N1 芯片。');
+INSERT INTO `pms_product_attribute_value` VALUES (663, 39, 74, '桃粉色,靛蓝色,银色,柑橘黄色');
+INSERT INTO `pms_product_attribute_value` VALUES (664, 39, 75, '256G');
+INSERT INTO `pms_product_attribute_value` VALUES (665, 39, 76, '约 1.2 千克的铝合金机身内置 A18 Pro 芯片，配备 13 英寸 Liquid 视网膜屏。');
+INSERT INTO `pms_product_attribute_value` VALUES (666, 7, 74, '天蓝色,午夜色,星光色,银色');
+INSERT INTO `pms_product_attribute_value` VALUES (667, 7, 75, '512G');
+INSERT INTO `pms_product_attribute_value` VALUES (668, 7, 76, 'M5 芯片搭配 512GB 固态硬盘，支持 Wi-Fi 7，配有两个雷雳 4 接口。');
+INSERT INTO `pms_product_attribute_value` VALUES (669, 6, 74, '天蓝色,午夜色,星光色,银色');
+INSERT INTO `pms_product_attribute_value` VALUES (670, 6, 75, '512G');
+INSERT INTO `pms_product_attribute_value` VALUES (671, 6, 76, '15 英寸 Liquid 视网膜屏搭配 1200 万像素摄像头，最多可接两台显示器。');
+INSERT INTO `pms_product_attribute_value` VALUES (672, 5, 74, '银色,深空黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (673, 5, 75, '1T');
+INSERT INTO `pms_product_attribute_value` VALUES (674, 5, 76, 'M5 Pro 搭配 1TB 固态硬盘，三个雷雳 5 接口和 SDXC 卡槽方便导入拍摄素材。');
+INSERT INTO `pms_product_attribute_value` VALUES (675, 4, 74, '银色,深空黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (676, 4, 75, '1T');
+INSERT INTO `pms_product_attribute_value` VALUES (677, 4, 76, '16 英寸 Liquid 视网膜 XDR 屏搭配六扬声器，支持通过 HDMI 输出最高 8K 画面。');
+INSERT INTO `pms_product_attribute_value` VALUES (678, 33, 74, '绿色,蓝色,粉色');
+INSERT INTO `pms_product_attribute_value` VALUES (679, 33, 75, '256G');
+INSERT INTO `pms_product_attribute_value` VALUES (680, 33, 76, 'M6 芯片配有 10 核中央处理器和 10 核图形处理器，内置 24 英寸 4.5K 视网膜屏。');
+INSERT INTO `pms_product_attribute_value` VALUES (681, 34, 74, '银色');
+INSERT INTO `pms_product_attribute_value` VALUES (682, 34, 75, '256G');
+INSERT INTO `pms_product_attribute_value` VALUES (683, 34, 76, 'M6 芯片搭配 16GB 统一内存，背面配有三个雷雳 4 接口、HDMI 和以太网接口。');
+INSERT INTO `pms_product_attribute_value` VALUES (684, 35, 74, '白色');
+INSERT INTO `pms_product_attribute_value` VALUES (685, 35, 75, 'USB-C 充电盒');
+INSERT INTO `pms_product_attribute_value` VALUES (686, 35, 76, '无耳塞式设计，支持主动降噪和自适应均衡。');
+INSERT INTO `pms_product_attribute_value` VALUES (687, 36, 74, '白色');
+INSERT INTO `pms_product_attribute_value` VALUES (688, 36, 75, '无线充电盒');
+INSERT INTO `pms_product_attribute_value` VALUES (689, 36, 76, '轻扫耳机柄即可调节音量，充电盒支持 Qi 和 USB-C 充电。');
+INSERT INTO `pms_product_attribute_value` VALUES (690, 44, 74, '白色');
+INSERT INTO `pms_product_attribute_value` VALUES (691, 44, 75, '标准版');
+INSERT INTO `pms_product_attribute_value` VALUES (692, 44, 76, '入耳式降噪耳机，开启主动降噪后单次听歌最长可达 8 小时。');
+INSERT INTO `pms_product_attribute_value` VALUES (693, 43, 74, '午夜色,星光色,橙色,紫色,蓝色');
+INSERT INTO `pms_product_attribute_value` VALUES (694, 43, 75, '标准版');
+INSERT INTO `pms_product_attribute_value` VALUES (695, 43, 76, '包耳式耳机搭载 H2 芯片，连接 USB-C 线可播放 24 位 48 kHz 无损音频。');
+INSERT INTO `pms_product_attribute_value` VALUES (696, 32, 74, '深古铜色,黑色,浅金色,深空灰色');
+INSERT INTO `pms_product_attribute_value` VALUES (697, 32, 75, '42 毫米 GPS');
+INSERT INTO `pms_product_attribute_value` VALUES (698, 32, 76, '铝金属表壳搭配第二代超瓷晶面板，日常续航最长可达 24 小时。');
+INSERT INTO `pms_product_attribute_value` VALUES (699, 31, 74, '原色,黑色');
+INSERT INTO `pms_product_attribute_value` VALUES (700, 31, 75, '49 毫米 GPS + 蜂窝网络');
+INSERT INTO `pms_product_attribute_value` VALUES (701, 31, 76, '钛金属表壳搭配 S11 芯片，内置 GPS，可记录户外训练路线。');
+INSERT INTO `pms_product_attribute_value` VALUES (702, 30, 74, '午夜色,星光色');
+INSERT INTO `pms_product_attribute_value` VALUES (703, 30, 75, '40 毫米 GPS');
+INSERT INTO `pms_product_attribute_value` VALUES (704, 30, 76, '铝金属表壳搭配全天候视网膜显示屏，日常续航最长可达 18 小时。');
+INSERT INTO `pms_product_attribute_value` VALUES (705, 3, 74, '粉色,绿色,蓝色,白色,午夜色');
+INSERT INTO `pms_product_attribute_value` VALUES (706, 3, 75, '标准版');
+INSERT INTO `pms_product_attribute_value` VALUES (707, 3, 76, '内置 S10 芯片，支持 360 度音频，两台可配成立体声组合。');
+INSERT INTO `pms_product_attribute_value` VALUES (708, 2, 74, '银白色');
+INSERT INTO `pms_product_attribute_value` VALUES (709, 2, 75, '单件装');
+INSERT INTO `pms_product_attribute_value` VALUES (710, 2, 76, '配备第二代超宽带芯片，可通过查找 App 定位钥匙或背包。');
+INSERT INTO `pms_product_attribute_value` VALUES (711, 1, 74, '银白色');
+INSERT INTO `pms_product_attribute_value` VALUES (712, 1, 75, '四件装');
+INSERT INTO `pms_product_attribute_value` VALUES (713, 1, 76, '四枚可分别绑定不同物品，查找时可让内置扬声器响铃。');
 
 -- ----------------------------
 -- Table structure for pms_product_category
@@ -1444,25 +1352,26 @@ CREATE TABLE `pms_product_category`  (
 -- ----------------------------
 -- Records of pms_product_category
 -- ----------------------------
-INSERT INTO `pms_product_category` VALUES (1, 0, '服装', 0, 100, '件', 1, 1, 1, NULL, '服装', '服装分类');
-INSERT INTO `pms_product_category` VALUES (2, 0, '手机数码', 0, 100, '件', 1, 1, 1, NULL, '手机数码', '手机数码');
-INSERT INTO `pms_product_category` VALUES (3, 0, '家用电器', 0, 100, '件', 1, 1, 1, NULL, '家用电器', '家用电器');
-INSERT INTO `pms_product_category` VALUES (4, 0, '家具家装', 0, 100, '件', 1, 1, 1, NULL, '家具家装', '家具家装');
-INSERT INTO `pms_product_category` VALUES (5, 0, '汽车用品', 0, 100, '件', 1, 1, 1, NULL, '汽车用品', '汽车用品');
-INSERT INTO `pms_product_category` VALUES (7, 1, '外套', 1, 100, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac4780cN6087feb5.jpg', '外套', '外套');
-INSERT INTO `pms_product_category` VALUES (8, 1, 'T恤', 1, 100, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47ffaN8a7b2e14.png', 'T恤', 'T恤');
-INSERT INTO `pms_product_category` VALUES (9, 1, '休闲裤', 1, 100, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47845N7374a31d.jpg', '休闲裤', '休闲裤');
-INSERT INTO `pms_product_category` VALUES (10, 1, '牛仔裤', 1, 100, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47841Nff658599.jpg', '牛仔裤', '牛仔裤');
-INSERT INTO `pms_product_category` VALUES (11, 1, '衬衫', 1, 100, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac48007Nb30b2118.jpg', '衬衫', '衬衫分类');
-INSERT INTO `pms_product_category` VALUES (13, 12, '家电子分类1', 1, 1, 'string', 0, 1, 0, 'string', 'string', 'string');
-INSERT INTO `pms_product_category` VALUES (14, 12, '家电子分类2', 1, 1, 'string', 0, 1, 0, 'string', 'string', 'string');
-INSERT INTO `pms_product_category` VALUES (19, 2, '手机通讯', 1, 0, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac48d27N3f5bb821.jpg', '手机通讯', '手机通讯');
+INSERT INTO `pms_product_category` VALUES (56, 52, '台式电脑', 1, 2, '台', 1, 1, 1, '/static/catalog/33.webp', '台式电脑', '台式主机和一体机');
+INSERT INTO `pms_product_category` VALUES (1, 0, '服装', 0, 0, '件', 1, 1, 1, NULL, '服装', '服装分类');
+INSERT INTO `pms_product_category` VALUES (2, 0, '手机数码', 0, 0, '件', 1, 1, 1, NULL, '手机数码', '手机数码');
+INSERT INTO `pms_product_category` VALUES (3, 0, '家用电器', 0, 0, '件', 1, 1, 1, NULL, '家用电器', '家用电器');
+INSERT INTO `pms_product_category` VALUES (4, 0, '家具家装', 0, 0, '件', 1, 1, 1, NULL, '家具家装', '家具家装');
+INSERT INTO `pms_product_category` VALUES (5, 0, '汽车用品', 0, 0, '件', 1, 1, 1, NULL, '汽车用品', '汽车用品');
+INSERT INTO `pms_product_category` VALUES (7, 1, '外套', 1, 0, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac4780cN6087feb5.jpg', '外套', '外套');
+INSERT INTO `pms_product_category` VALUES (8, 1, 'T恤', 1, 0, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47ffaN8a7b2e14.png', 'T恤', 'T恤');
+INSERT INTO `pms_product_category` VALUES (9, 1, '休闲裤', 1, 0, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47845N7374a31d.jpg', '休闲裤', '休闲裤');
+INSERT INTO `pms_product_category` VALUES (10, 1, '牛仔裤', 1, 0, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac47841Nff658599.jpg', '牛仔裤', '牛仔裤');
+INSERT INTO `pms_product_category` VALUES (11, 1, '衬衫', 1, 0, '件', 1, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac48007Nb30b2118.jpg', '衬衫', '衬衫分类');
+INSERT INTO `pms_product_category` VALUES (13, 12, '家电子分类1', 1, 0, 'string', 0, 1, 0, 'string', 'string', 'string');
+INSERT INTO `pms_product_category` VALUES (14, 12, '家电子分类2', 1, 0, 'string', 0, 1, 0, 'string', 'string', 'string');
+INSERT INTO `pms_product_category` VALUES (19, 2, '手机通讯', 1, 16, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac48d27N3f5bb821.jpg', '手机通讯', '手机通讯');
 INSERT INTO `pms_product_category` VALUES (29, 1, '男鞋', 1, 0, '', 0, 0, 0, '', '', '');
 INSERT INTO `pms_product_category` VALUES (30, 2, '手机配件', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5ac48672N11cf61fe.jpg', '手机配件', '手机配件');
 INSERT INTO `pms_product_category` VALUES (31, 2, '摄影摄像', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5a1679f2Nc2f659b6.jpg', '', '');
-INSERT INTO `pms_product_category` VALUES (32, 2, '影音娱乐', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5a167859N01d8198b.jpg', '', '');
-INSERT INTO `pms_product_category` VALUES (33, 2, '数码配件', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5a1676e9N1ba70a81.jpg', '', '');
-INSERT INTO `pms_product_category` VALUES (34, 2, '智能设备', 1, 0, '', 0, 0, 0, '', '', '');
+INSERT INTO `pms_product_category` VALUES (32, 2, '影音娱乐', 1, 5, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5a167859N01d8198b.jpg', '', '');
+INSERT INTO `pms_product_category` VALUES (33, 2, '数码配件', 1, 2, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190519/5a1676e9N1ba70a81.jpg', '', '');
+INSERT INTO `pms_product_category` VALUES (34, 2, '智能设备', 1, 3, '', 0, 0, 0, '', '', '');
 INSERT INTO `pms_product_category` VALUES (35, 3, '电视', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a17f71eN25360979.jpg', '', '');
 INSERT INTO `pms_product_category` VALUES (36, 3, '空调', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a17f6f6Ndfe746aa.jpg', '', '');
 INSERT INTO `pms_product_category` VALUES (37, 3, '洗衣机', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a17f6eaN9ec936de.jpg', '', '');
@@ -1481,8 +1390,8 @@ INSERT INTO `pms_product_category` VALUES (49, 5, '车载电器', 1, 0, '', 0, 1
 INSERT INTO `pms_product_category` VALUES (50, 5, '维修保养', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a1fb8baNbe801af8.jpg', '', '');
 INSERT INTO `pms_product_category` VALUES (51, 5, '汽车装饰', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20200607/5a28ae20N34461e66.jpg', '', '');
 INSERT INTO `pms_product_category` VALUES (52, 0, '电脑办公', 0, 0, '件', 1, 1, 1, '', '电脑办公', '电脑办公');
-INSERT INTO `pms_product_category` VALUES (53, 52, '平板电脑', 1, 0, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/pad_category_01.jpg', '平板电脑', '平板电脑');
-INSERT INTO `pms_product_category` VALUES (54, 52, '笔记本', 1, 0, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/computer_category_01.jpg', '笔记本', '笔记本');
+INSERT INTO `pms_product_category` VALUES (53, 52, '平板电脑', 1, 5, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/pad_category_01.jpg', '平板电脑', '平板电脑');
+INSERT INTO `pms_product_category` VALUES (54, 52, '笔记本', 1, 5, '件', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/computer_category_01.jpg', '笔记本', '笔记本');
 INSERT INTO `pms_product_category` VALUES (55, 52, '硬盘', 1, 0, '', 0, 1, 0, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/ssd_category_01.jpg', '硬盘', '');
 
 -- ----------------------------
@@ -1520,42 +1429,6 @@ CREATE TABLE `pms_product_full_reduction`  (
 -- ----------------------------
 -- Records of pms_product_full_reduction
 -- ----------------------------
-INSERT INTO `pms_product_full_reduction` VALUES (1, 7, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (2, 8, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (3, 9, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (4, 10, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (5, 11, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (6, 12, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (7, 13, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (8, 14, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (9, 18, 100.00, 20.00);
-INSERT INTO `pms_product_full_reduction` VALUES (10, 7, 200.00, 50.00);
-INSERT INTO `pms_product_full_reduction` VALUES (11, 7, 300.00, 100.00);
-INSERT INTO `pms_product_full_reduction` VALUES (14, 22, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (16, 24, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (34, 23, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (78, 36, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (79, 35, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (83, 30, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (84, 31, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (85, 32, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (87, 33, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (88, 34, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (93, 27, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (96, 28, 500.00, 50.00);
-INSERT INTO `pms_product_full_reduction` VALUES (97, 28, 1000.00, 120.00);
-INSERT INTO `pms_product_full_reduction` VALUES (98, 29, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (104, 37, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (126, 38, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (127, 39, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (128, 41, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (129, 42, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (130, 43, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (131, 44, 0.00, 0.00);
-INSERT INTO `pms_product_full_reduction` VALUES (132, 45, 2000.00, 100.00);
-INSERT INTO `pms_product_full_reduction` VALUES (133, 40, 2000.00, 200.00);
-INSERT INTO `pms_product_full_reduction` VALUES (146, 26, 3000.00, 300.00);
-INSERT INTO `pms_product_full_reduction` VALUES (147, 26, 5000.00, 500.00);
 
 -- ----------------------------
 -- Table structure for pms_product_ladder
@@ -1573,41 +1446,6 @@ CREATE TABLE `pms_product_ladder`  (
 -- ----------------------------
 -- Records of pms_product_ladder
 -- ----------------------------
-INSERT INTO `pms_product_ladder` VALUES (1, 7, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (2, 8, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (3, 9, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (4, 10, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (5, 11, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (6, 12, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (7, 13, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (8, 14, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (12, 18, 3, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (14, 7, 4, 0.60, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (15, 7, 5, 0.50, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (18, 22, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (20, 24, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (38, 23, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (83, 36, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (84, 35, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (88, 30, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (89, 31, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (90, 32, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (92, 33, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (93, 34, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (99, 27, 2, 0.80, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (100, 27, 3, 0.75, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (103, 28, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (104, 29, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (110, 37, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (133, 38, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (134, 39, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (135, 41, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (136, 42, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (137, 43, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (138, 44, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (139, 45, 1, 0.70, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (140, 40, 0, 0.00, 0.00);
-INSERT INTO `pms_product_ladder` VALUES (147, 26, 0, 0.00, 0.00);
 
 -- ----------------------------
 -- Table structure for pms_product_operate_log
@@ -1675,102 +1513,115 @@ CREATE TABLE `pms_sku_stock`  (
 -- ----------------------------
 -- Records of pms_sku_stock
 -- ----------------------------
-INSERT INTO `pms_sku_stock` VALUES (98, 27, '201808270027001', 2699.00, 86, NULL, NULL, NULL, NULL, -24, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (99, 27, '201808270027002', 2999.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (100, 27, '201808270027003', 2699.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (101, 27, '201808270027004', 2999.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (102, 28, '201808270028001', 649.00, 99, NULL, NULL, NULL, NULL, -8, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (103, 28, '201808270028002', 699.00, 99, NULL, NULL, NULL, NULL, -8, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (104, 28, '201808270028003', 649.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (105, 28, '201808270028004', 699.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (106, 29, '201808270029001', 5499.00, 99, NULL, NULL, NULL, 4999.00, -8, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (107, 29, '201808270029002', 6299.00, 100, NULL, NULL, NULL, 5799.00, 0, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (108, 29, '201808270029003', 5499.00, 100, NULL, NULL, NULL, 4999.00, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (109, 29, '201808270029004', 6299.00, 100, NULL, NULL, NULL, 5799.00, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (110, 26, '201806070026001', 3788.00, 487, NULL, NULL, NULL, 3699.00, 0, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (111, 26, '201806070026002', 3999.00, 499, NULL, NULL, NULL, 3899.00, 0, '[{\"key\":\"颜色\",\"value\":\"金色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (112, 26, '201806070026003', 3788.00, 500, NULL, NULL, NULL, 3699.00, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (113, 26, '201806070026004', 3999.00, 500, NULL, NULL, NULL, 3899.00, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (163, 36, '202002210036001', 100.00, 100, 25, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (164, 36, '202002210036002', 120.00, 98, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (165, 36, '202002210036003', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (166, 36, '202002210036004', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (167, 36, '202002210036005', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (168, 36, '202002210036006', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (169, 36, '202002210036007', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (170, 36, '202002210036008', 100.00, 100, 20, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (171, 35, '202002250035001', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (172, 35, '202002250035002', 240.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (173, 35, '202002250035003', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (174, 35, '202002250035004', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"红色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (175, 35, '202002250035005', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (176, 35, '202002250035006', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"38\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (177, 35, '202002250035007', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"夏季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (178, 35, '202002250035008', 200.00, 100, 50, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"39\"},{\"key\":\"风格\",\"value\":\"秋季\"}]');
-INSERT INTO `pms_sku_stock` VALUES (179, 30, '202004190030001', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (180, 30, '202004190030002', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"XL\"}]');
-INSERT INTO `pms_sku_stock` VALUES (181, 30, '202004190030003', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"尺寸\",\"value\":\"M\"}]');
-INSERT INTO `pms_sku_stock` VALUES (182, 30, '202004190030004', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"白色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (183, 30, '202004190030005', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"白色\"},{\"key\":\"尺寸\",\"value\":\"XL\"}]');
-INSERT INTO `pms_sku_stock` VALUES (184, 30, '202004190030006', 88.00, 100, NULL, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"白色\"},{\"key\":\"尺寸\",\"value\":\"M\"}]');
-INSERT INTO `pms_sku_stock` VALUES (185, 31, '202004190031001', 88.00, 80, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"浅灰色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (186, 31, '202004190031002', 88.00, 80, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"浅灰色\"},{\"key\":\"尺寸\",\"value\":\"XL\"}]');
-INSERT INTO `pms_sku_stock` VALUES (187, 31, '202004190031003', 88.00, 80, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"深灰色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (188, 31, '202004190031004', 88.00, 80, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"深灰色\"},{\"key\":\"尺寸\",\"value\":\"XL\"}]');
-INSERT INTO `pms_sku_stock` VALUES (189, 32, '202004190032001', 99.00, 100, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (190, 32, '202004190032002', 99.00, 100, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"尺寸\",\"value\":\"M\"}]');
-INSERT INTO `pms_sku_stock` VALUES (191, 32, '202004190032003', 99.00, 100, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"白色\"},{\"key\":\"尺寸\",\"value\":\"X\"}]');
-INSERT INTO `pms_sku_stock` VALUES (192, 32, '202004190032004', 99.00, 100, 10, NULL, NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"白色\"},{\"key\":\"尺寸\",\"value\":\"M\"}]');
-INSERT INTO `pms_sku_stock` VALUES (193, 33, '202004190033001', 2499.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"50英寸\"},{\"key\":\"内存\",\"value\":\"8G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (194, 33, '202004190033002', 2499.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"50英寸\"},{\"key\":\"内存\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (195, 33, '202004190033003', 2499.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"65英寸\"},{\"key\":\"内存\",\"value\":\"8G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (196, 33, '202004190033004', 2499.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"65英寸\"},{\"key\":\"内存\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (197, 34, '202004190034001', 3999.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"65英寸\"},{\"key\":\"内存\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (198, 34, '202004190034002', 3999.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"65英寸\"},{\"key\":\"内存\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (199, 34, '202004190034003', 3999.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"70英寸\"},{\"key\":\"内存\",\"value\":\"16G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (200, 34, '202004190034004', 3999.00, 500, 10, NULL, NULL, NULL, 0, '[{\"key\":\"尺寸\",\"value\":\"70英寸\"},{\"key\":\"内存\",\"value\":\"32G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (201, 37, '202210280037001', 5999.00, 195, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_001.jpg', NULL, NULL, 1, '[{\"key\":\"颜色\",\"value\":\"午夜色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (202, 37, '202210280037002', 6899.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"午夜色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (203, 37, '202210280037003', 8699.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"午夜色\"},{\"key\":\"容量\",\"value\":\"512G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (204, 37, '202210280037004', 5999.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"星光色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (205, 37, '202210280037005', 6899.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"星光色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (206, 37, '202210280037006', 8699.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"星光色\"},{\"key\":\"容量\",\"value\":\"512G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (207, 37, '202210280037007', 5999.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_003.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"紫色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (208, 37, '202210280037008', 6899.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_003.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"紫色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (209, 37, '202210280037009', 8699.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_003.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"紫色\"},{\"key\":\"容量\",\"value\":\"512G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (210, 37, '202210280037010', 5999.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_004.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (211, 37, '202210280037011', 6899.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_004.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (212, 37, '202210280037012', 8699.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/iphone14_004.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"512G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (213, 38, '202210280038001', 3599.00, 198, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (214, 38, '202210280038002', 4799.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (215, 38, '202210280038003', 3599.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"64G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (216, 38, '202210280038004', 4799.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/ipad_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (217, 39, '202210280039001', 5999.00, 499, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新小米Pro 14英寸 2.8K屏\"},{\"key\":\"版本\",\"value\":\"R7 16G 512\"}]');
-INSERT INTO `pms_sku_stock` VALUES (218, 39, '202210280039002', 5599.00, 500, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_001.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新小米Pro 14英寸 2.8K屏\"},{\"key\":\"版本\",\"value\":\"R5 16G 512\"}]');
-INSERT INTO `pms_sku_stock` VALUES (219, 39, '202210280039003', 5499.00, 500, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新Redmi Pro 15英寸 3.2K屏\"},{\"key\":\"版本\",\"value\":\"R7 16G 512\"}]');
-INSERT INTO `pms_sku_stock` VALUES (220, 39, '202210280039004', 4999.00, 500, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221028/xiaomi_computer_002.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新Redmi Pro 15英寸 3.2K屏\"},{\"key\":\"版本\",\"value\":\"R5 16G 512\"}]');
-INSERT INTO `pms_sku_stock` VALUES (221, 40, '202211040040001', 2999.00, 91, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (222, 40, '202211040040002', 3499.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"黑色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (223, 40, '202211040040003', 2999.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (224, 40, '202211040040004', 3499.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/xiaomi_12_pro_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"蓝色\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (225, 41, '202211040041001', 2099.00, 195, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"墨羽\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (226, 41, '202211040041002', 2299.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"墨羽\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (227, 41, '202211040041003', 2099.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银迹\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (228, 41, '202211040041004', 2299.00, 200, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/redmi_k50_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"银迹\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (229, 42, '202211040042001', 4999.00, 99, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"曜金黑\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (230, 42, '202211040042002', 5499.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"曜金黑\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (231, 42, '202211040042003', 4999.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"冰霜银\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (232, 42, '202211040042004', 5499.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/huawei_mate50_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"冰霜银\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (233, 43, '202211040043001', 1649.00, 500, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_13L_01.png', NULL, NULL, 0, '[{\"key\":\"系列\",\"value\":\"JSQ25-565W13【13升】【恒温旗舰款】\"}]');
-INSERT INTO `pms_sku_stock` VALUES (234, 43, '202211040043002', 1799.00, 500, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221104/wanhe_13L_01.png', NULL, NULL, 0, '[{\"key\":\"系列\",\"value\":\"JSQ30-565W16【16升】【恒温旗舰款】\"}]');
-INSERT INTO `pms_sku_stock` VALUES (235, 44, '202211080044001', 369.00, 99, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新品980｜NVMe PCIe3.0*4\"},{\"key\":\"版本\",\"value\":\"512GB\"}]');
-INSERT INTO `pms_sku_stock` VALUES (236, 44, '202211080044002', 649.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"新品980｜NVMe PCIe3.0*4\"},{\"key\":\"版本\",\"value\":\"1TB\"}]');
-INSERT INTO `pms_sku_stock` VALUES (237, 44, '202211080044003', 549.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"980 PRO｜NVMe PCIe 4.0\"},{\"key\":\"版本\",\"value\":\"512GB\"}]');
-INSERT INTO `pms_sku_stock` VALUES (238, 44, '202211080044004', 899.00, 100, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_ssd_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"980 PRO｜NVMe PCIe 4.0\"},{\"key\":\"版本\",\"value\":\"1TB\"}]');
-INSERT INTO `pms_sku_stock` VALUES (239, 45, '202211080045001', 2299.00, 250, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"鸢尾紫\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (240, 45, '202211080045002', 2499.00, 250, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_01.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"鸢尾紫\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (241, 45, '202211080045003', 2299.00, 250, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"晴空蓝\"},{\"key\":\"容量\",\"value\":\"128G\"}]');
-INSERT INTO `pms_sku_stock` VALUES (242, 45, '202211080045004', 2499.00, 250, NULL, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_r8_02.jpg', NULL, NULL, 0, '[{\"key\":\"颜色\",\"value\":\"晴空蓝\"},{\"key\":\"容量\",\"value\":\"256G\"}]');
+-- 历史订单锁定的一件库存，仅用于旧订单支付或取消，和新品分离。
+INSERT INTO `pms_sku_stock` VALUES (201, NULL, '202210280037001', 5999.00, 1, 0, NULL, 0, NULL, 1, '[]');
+INSERT INTO `pms_sku_stock` VALUES (3001, 37, 'JM26SKU3001', 4499, 20, 2, '/static/catalog/37.webp', 0, NULL, 0, '[{"key":"颜色","value":"浅粉色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3002, 37, 'JM26SKU3002', 4499, 20, 2, '/static/catalog/37.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3003, 37, 'JM26SKU3003', 4499, 20, 2, '/static/catalog/37.webp', 0, NULL, 0, '[{"key":"颜色","value":"黑色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3004, 29, 'JM26SKU3004', 5999, 20, 2, '/static/catalog/29.webp', 0, NULL, 0, '[{"key":"颜色","value":"青雾蓝色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3005, 29, 'JM26SKU3005', 5999, 20, 2, '/static/catalog/29.webp', 0, NULL, 0, '[{"key":"颜色","value":"薰衣草紫色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3006, 29, 'JM26SKU3006', 5999, 20, 2, '/static/catalog/29.webp', 0, NULL, 0, '[{"key":"颜色","value":"鼠尾草绿色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3007, 29, 'JM26SKU3007', 5999, 20, 2, '/static/catalog/29.webp', 0, NULL, 0, '[{"key":"颜色","value":"黑色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3008, 29, 'JM26SKU3008', 5999, 20, 2, '/static/catalog/29.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3009, 27, 'JM26SKU3009', 8999, 20, 2, '/static/catalog/27.webp', 0, NULL, 0, '[{"key":"颜色","value":"星宇橙色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3010, 27, 'JM26SKU3010', 8999, 20, 2, '/static/catalog/27.webp', 0, NULL, 0, '[{"key":"颜色","value":"深蓝色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3011, 27, 'JM26SKU3011', 8999, 20, 2, '/static/catalog/27.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3012, 28, 'JM26SKU3012', 9999, 20, 2, '/static/catalog/28.webp', 0, NULL, 0, '[{"key":"颜色","value":"深蓝色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3013, 28, 'JM26SKU3013', 9999, 20, 2, '/static/catalog/28.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3014, 28, 'JM26SKU3014', 9999, 20, 2, '/static/catalog/28.webp', 0, NULL, 0, '[{"key":"颜色","value":"星宇橙色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3015, 40, 'JM26SKU3015', 7999, 20, 2, '/static/catalog/40.webp', 0, NULL, 0, '[{"key":"颜色","value":"天蓝色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3016, 40, 'JM26SKU3016', 7999, 20, 2, '/static/catalog/40.webp', 0, NULL, 0, '[{"key":"颜色","value":"浅金色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3017, 40, 'JM26SKU3017', 7999, 20, 2, '/static/catalog/40.webp', 0, NULL, 0, '[{"key":"颜色","value":"云白色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3018, 40, 'JM26SKU3018', 7999, 20, 2, '/static/catalog/40.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空黑色"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3019, 26, 'JM26SKU3019', 6499, 20, 2, '/static/catalog/26.webp', 0, NULL, 0, '[{"key":"颜色","value":"橘子海"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3020, 26, 'JM26SKU3020', 6499, 20, 2, '/static/catalog/26.webp', 0, NULL, 0, '[{"key":"颜色","value":"霞光紫"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3021, 26, 'JM26SKU3021', 6499, 20, 2, '/static/catalog/26.webp', 0, NULL, 0, '[{"key":"颜色","value":"翡翠湖"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3022, 26, 'JM26SKU3022', 6499, 20, 2, '/static/catalog/26.webp', 0, NULL, 0, '[{"key":"颜色","value":"曜石黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3023, 26, 'JM26SKU3023', 6499, 20, 2, '/static/catalog/26.webp', 0, NULL, 0, '[{"key":"颜色","value":"晨曦金"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3024, 41, 'JM26SKU3024', 5499, 20, 2, '/static/catalog/41.webp', 0, NULL, 0, '[{"key":"颜色","value":"粉红芭乐"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3025, 41, 'JM26SKU3025', 5499, 20, 2, '/static/catalog/41.webp', 0, NULL, 0, '[{"key":"颜色","value":"橘子汽水"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3026, 41, 'JM26SKU3026', 5499, 20, 2, '/static/catalog/41.webp', 0, NULL, 0, '[{"key":"颜色","value":"椰青白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3027, 41, 'JM26SKU3027', 5499, 20, 2, '/static/catalog/41.webp', 0, NULL, 0, '[{"key":"颜色","value":"桑果黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3028, 42, 'JM26SKU3028', 5199, 20, 2, '/static/catalog/42.webp', 0, NULL, 0, '[{"key":"颜色","value":"罗兰紫"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3029, 42, 'JM26SKU3029', 5199, 20, 2, '/static/catalog/42.webp', 0, NULL, 0, '[{"key":"颜色","value":"雪域白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3030, 42, 'JM26SKU3030', 5199, 20, 2, '/static/catalog/42.webp', 0, NULL, 0, '[{"key":"颜色","value":"丝绒黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3031, 45, 'JM26SKU3031', 2699, 20, 2, '/static/catalog/45.webp', 0, NULL, 0, '[{"key":"颜色","value":"天际白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3032, 45, 'JM26SKU3032', 2699, 20, 2, '/static/catalog/45.webp', 0, NULL, 0, '[{"key":"颜色","value":"星空黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3033, 24, 'JM26SKU3033', 2899, 20, 2, '/static/catalog/24.webp', 0, NULL, 0, '[{"key":"颜色","value":"星空黑"},{"key":"容量","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3034, 23, 'JM26SKU3034', 1599, 20, 2, '/static/catalog/23.webp', 0, NULL, 0, '[{"key":"颜色","value":"羽沙白"},{"key":"容量","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3035, 23, 'JM26SKU3035', 1599, 20, 2, '/static/catalog/23.webp', 0, NULL, 0, '[{"key":"颜色","value":"星空黑"},{"key":"容量","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3036, 22, 'JM26SKU3036', 1499, 20, 2, '/static/catalog/22.webp', 0, NULL, 0, '[{"key":"颜色","value":"星空黑"},{"key":"容量","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3037, 22, 'JM26SKU3037', 1499, 20, 2, '/static/catalog/22.webp', 0, NULL, 0, '[{"key":"颜色","value":"羽沙白"},{"key":"容量","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3038, 18, 'JM26SKU3038', 11999, 20, 2, '/static/catalog/18.webp', 0, NULL, 0, '[{"key":"颜色","value":"云锦蓝"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3039, 18, 'JM26SKU3039', 11999, 20, 2, '/static/catalog/18.webp', 0, NULL, 0, '[{"key":"颜色","value":"云锦白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3040, 18, 'JM26SKU3040', 11999, 20, 2, '/static/catalog/18.webp', 0, NULL, 0, '[{"key":"颜色","value":"幻影紫"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3041, 18, 'JM26SKU3041', 11999, 20, 2, '/static/catalog/18.webp', 0, NULL, 0, '[{"key":"颜色","value":"寰宇红"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3042, 18, 'JM26SKU3042', 11999, 20, 2, '/static/catalog/18.webp', 0, NULL, 0, '[{"key":"颜色","value":"曜石黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3043, 14, 'JM26SKU3043', 9999, 20, 2, '/static/catalog/14.webp', 0, NULL, 0, '[{"key":"颜色","value":"鎏光金"},{"key":"容量","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3044, 14, 'JM26SKU3044', 9999, 20, 2, '/static/catalog/14.webp', 0, NULL, 0, '[{"key":"颜色","value":"鎏光黑"},{"key":"容量","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3045, 13, 'JM26SKU3045', 6999, 20, 2, '/static/catalog/13.webp', 0, NULL, 0, '[{"key":"颜色","value":"釉黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3046, 13, 'JM26SKU3046', 6999, 20, 2, '/static/catalog/13.webp', 0, NULL, 0, '[{"key":"颜色","value":"釉白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3047, 12, 'JM26SKU3047', 5199, 20, 2, '/static/catalog/12.webp', 0, NULL, 0, '[{"key":"颜色","value":"丝绒白"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3048, 12, 'JM26SKU3048', 5199, 20, 2, '/static/catalog/12.webp', 0, NULL, 0, '[{"key":"颜色","value":"丝绒黑"},{"key":"容量","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3049, 38, 'JM26SKU3049', 2999, 20, 2, '/static/catalog/38.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3050, 38, 'JM26SKU3050', 2999, 20, 2, '/static/catalog/38.webp', 0, NULL, 0, '[{"key":"颜色","value":"粉色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3051, 38, 'JM26SKU3051', 2999, 20, 2, '/static/catalog/38.webp', 0, NULL, 0, '[{"key":"颜色","value":"黄色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3052, 38, 'JM26SKU3052', 2999, 20, 2, '/static/catalog/38.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3053, 11, 'JM26SKU3053', 4799, 20, 2, '/static/catalog/11.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3054, 11, 'JM26SKU3054', 4799, 20, 2, '/static/catalog/11.webp', 0, NULL, 0, '[{"key":"颜色","value":"紫色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3055, 11, 'JM26SKU3055', 4799, 20, 2, '/static/catalog/11.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3056, 11, 'JM26SKU3056', 4799, 20, 2, '/static/catalog/11.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空灰色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3057, 10, 'JM26SKU3057', 6499, 20, 2, '/static/catalog/10.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3058, 10, 'JM26SKU3058', 6499, 20, 2, '/static/catalog/10.webp', 0, NULL, 0, '[{"key":"颜色","value":"紫色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3059, 10, 'JM26SKU3059', 6499, 20, 2, '/static/catalog/10.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3060, 10, 'JM26SKU3060', 6499, 20, 2, '/static/catalog/10.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空灰色"},{"key":"版本","value":"128G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3061, 9, 'JM26SKU3061', 8999, 20, 2, '/static/catalog/9.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3062, 9, 'JM26SKU3062', 8999, 20, 2, '/static/catalog/9.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空黑色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3063, 8, 'JM26SKU3063', 11499, 20, 2, '/static/catalog/8.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3064, 8, 'JM26SKU3064', 11499, 20, 2, '/static/catalog/8.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空黑色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3065, 39, 'JM26SKU3065', 4599, 20, 2, '/static/catalog/39.webp', 0, NULL, 0, '[{"key":"颜色","value":"桃粉色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3066, 39, 'JM26SKU3066', 4599, 20, 2, '/static/catalog/39.webp', 0, NULL, 0, '[{"key":"颜色","value":"靛蓝色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3067, 39, 'JM26SKU3067', 4599, 20, 2, '/static/catalog/39.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3068, 39, 'JM26SKU3068', 4599, 20, 2, '/static/catalog/39.webp', 0, NULL, 0, '[{"key":"颜色","value":"柑橘黄色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3069, 7, 'JM26SKU3069', 8499, 20, 2, '/static/catalog/7.webp', 0, NULL, 0, '[{"key":"颜色","value":"天蓝色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3070, 7, 'JM26SKU3070', 8499, 20, 2, '/static/catalog/7.webp', 0, NULL, 0, '[{"key":"颜色","value":"午夜色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3071, 7, 'JM26SKU3071', 8499, 20, 2, '/static/catalog/7.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3072, 7, 'JM26SKU3072', 8499, 20, 2, '/static/catalog/7.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3073, 6, 'JM26SKU3073', 9999, 20, 2, '/static/catalog/6.webp', 0, NULL, 0, '[{"key":"颜色","value":"天蓝色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3074, 6, 'JM26SKU3074', 9999, 20, 2, '/static/catalog/6.webp', 0, NULL, 0, '[{"key":"颜色","value":"午夜色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3075, 6, 'JM26SKU3075', 9999, 20, 2, '/static/catalog/6.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3076, 6, 'JM26SKU3076', 9999, 20, 2, '/static/catalog/6.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"512G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3077, 5, 'JM26SKU3077', 17999, 20, 2, '/static/catalog/5.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"1T"}]');
+INSERT INTO `pms_sku_stock` VALUES (3078, 5, 'JM26SKU3078', 17999, 20, 2, '/static/catalog/5.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空黑色"},{"key":"版本","value":"1T"}]');
+INSERT INTO `pms_sku_stock` VALUES (3079, 4, 'JM26SKU3079', 21999, 20, 2, '/static/catalog/4.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"1T"}]');
+INSERT INTO `pms_sku_stock` VALUES (3080, 4, 'JM26SKU3080', 21999, 20, 2, '/static/catalog/4.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空黑色"},{"key":"版本","value":"1T"}]');
+INSERT INTO `pms_sku_stock` VALUES (3081, 33, 'JM26SKU3081', 12499, 20, 2, '/static/catalog/33.webp', 0, NULL, 0, '[{"key":"颜色","value":"绿色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3082, 33, 'JM26SKU3082', 12499, 20, 2, '/static/catalog/33.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3083, 33, 'JM26SKU3083', 12499, 20, 2, '/static/catalog/33.webp', 0, NULL, 0, '[{"key":"颜色","value":"粉色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3084, 34, 'JM26SKU3084', 6999, 20, 2, '/static/catalog/34.webp', 0, NULL, 0, '[{"key":"颜色","value":"银色"},{"key":"版本","value":"256G"}]');
+INSERT INTO `pms_sku_stock` VALUES (3085, 35, 'JM26SKU3085', 999, 20, 2, '/static/catalog/35.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"版本","value":"USB-C 充电盒"}]');
+INSERT INTO `pms_sku_stock` VALUES (3086, 36, 'JM26SKU3086', 1149, 20, 2, '/static/catalog/36.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"版本","value":"无线充电盒"}]');
+INSERT INTO `pms_sku_stock` VALUES (3087, 44, 'JM26SKU3087', 1899, 20, 2, '/static/catalog/44.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3088, 43, 'JM26SKU3088', 3999, 20, 2, '/static/catalog/43.webp', 0, NULL, 0, '[{"key":"颜色","value":"午夜色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3089, 43, 'JM26SKU3089', 3999, 20, 2, '/static/catalog/43.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3090, 43, 'JM26SKU3090', 3999, 20, 2, '/static/catalog/43.webp', 0, NULL, 0, '[{"key":"颜色","value":"橙色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3091, 43, 'JM26SKU3091', 3999, 20, 2, '/static/catalog/43.webp', 0, NULL, 0, '[{"key":"颜色","value":"紫色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3092, 43, 'JM26SKU3092', 3999, 20, 2, '/static/catalog/43.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3093, 32, 'JM26SKU3093', 2999, 20, 2, '/static/catalog/32.webp', 0, NULL, 0, '[{"key":"颜色","value":"深古铜色"},{"key":"版本","value":"42 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3094, 32, 'JM26SKU3094', 2999, 20, 2, '/static/catalog/32.webp', 0, NULL, 0, '[{"key":"颜色","value":"黑色"},{"key":"版本","value":"42 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3095, 32, 'JM26SKU3095', 2999, 20, 2, '/static/catalog/32.webp', 0, NULL, 0, '[{"key":"颜色","value":"浅金色"},{"key":"版本","value":"42 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3096, 32, 'JM26SKU3096', 2999, 20, 2, '/static/catalog/32.webp', 0, NULL, 0, '[{"key":"颜色","value":"深空灰色"},{"key":"版本","value":"42 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3097, 31, 'JM26SKU3097', 6499, 20, 2, '/static/catalog/31.webp', 0, NULL, 0, '[{"key":"颜色","value":"原色"},{"key":"版本","value":"49 毫米 GPS + 蜂窝网络"}]');
+INSERT INTO `pms_sku_stock` VALUES (3098, 31, 'JM26SKU3098', 6499, 20, 2, '/static/catalog/31.webp', 0, NULL, 0, '[{"key":"颜色","value":"黑色"},{"key":"版本","value":"49 毫米 GPS + 蜂窝网络"}]');
+INSERT INTO `pms_sku_stock` VALUES (3099, 30, 'JM26SKU3099', 1999, 20, 2, '/static/catalog/30.webp', 0, NULL, 0, '[{"key":"颜色","value":"午夜色"},{"key":"版本","value":"40 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3100, 30, 'JM26SKU3100', 1999, 20, 2, '/static/catalog/30.webp', 0, NULL, 0, '[{"key":"颜色","value":"星光色"},{"key":"版本","value":"40 毫米 GPS"}]');
+INSERT INTO `pms_sku_stock` VALUES (3101, 3, 'JM26SKU3101', 1099, 20, 2, '/static/catalog/3.webp', 0, NULL, 0, '[{"key":"颜色","value":"粉色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3102, 3, 'JM26SKU3102', 1099, 20, 2, '/static/catalog/3.webp', 0, NULL, 0, '[{"key":"颜色","value":"绿色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3103, 3, 'JM26SKU3103', 1099, 20, 2, '/static/catalog/3.webp', 0, NULL, 0, '[{"key":"颜色","value":"蓝色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3104, 3, 'JM26SKU3104', 1099, 20, 2, '/static/catalog/3.webp', 0, NULL, 0, '[{"key":"颜色","value":"白色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3105, 3, 'JM26SKU3105', 1099, 20, 2, '/static/catalog/3.webp', 0, NULL, 0, '[{"key":"颜色","value":"午夜色"},{"key":"版本","value":"标准版"}]');
+INSERT INTO `pms_sku_stock` VALUES (3106, 2, 'JM26SKU3106', 249, 20, 2, '/static/catalog/2.webp', 0, NULL, 0, '[{"key":"颜色","value":"银白色"},{"key":"版本","value":"单件装"}]');
+INSERT INTO `pms_sku_stock` VALUES (3107, 1, 'JM26SKU3107', 849, 20, 2, '/static/catalog/1.webp', 0, NULL, 0, '[{"key":"颜色","value":"银白色"},{"key":"版本","value":"四件装"}]');
 
 -- ----------------------------
 -- Table structure for sms_coupon
@@ -1882,10 +1733,10 @@ CREATE TABLE `sms_coupon_product_relation`  (
 -- ----------------------------
 -- Records of sms_coupon_product_relation
 -- ----------------------------
-INSERT INTO `sms_coupon_product_relation` VALUES (18, 29, 37, 'Apple iPhone 14 (A2884) 128GB 支持移动联通电信5G 双卡双待手机', '100038005189');
-INSERT INTO `sms_coupon_product_relation` VALUES (19, 29, 29, 'Apple iPhone 8 Plus 64GB 红色特别版 移动联通电信4G手机', '7437799');
-INSERT INTO `sms_coupon_product_relation` VALUES (21, 30, 41, 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量 墨羽 12GB+256GB 5G智能手机 小米 红米', '100035246702');
-INSERT INTO `sms_coupon_product_relation` VALUES (22, 30, 40, '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充 12GB+256GB 黑色 5G手机', '100027789721');
+INSERT INTO `sms_coupon_product_relation` VALUES (18, 29, 37, 'Apple iPhone 17e 256GB 智能手机', 'JM260037');
+INSERT INTO `sms_coupon_product_relation` VALUES (19, 29, 29, 'Apple iPhone 17 256GB 智能手机', 'JM260029');
+INSERT INTO `sms_coupon_product_relation` VALUES (21, 30, 41, '华为 HUAWEI Pura 90 Pro 256GB 智能手机', 'JM260041');
+INSERT INTO `sms_coupon_product_relation` VALUES (22, 30, 40, 'Apple iPhone Air 256GB 智能手机', 'JM260040');
 
 -- ----------------------------
 -- Table structure for sms_flash_promotion
@@ -1944,53 +1795,53 @@ CREATE TABLE `sms_flash_promotion_product_relation`  (
 -- ----------------------------
 -- Records of sms_flash_promotion_product_relation
 -- ----------------------------
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (1, 2, 1, 26, 3000.00, 10, 1, 0);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (2, 2, 1, 27, 2000.00, 10, 1, 20);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (3, 2, 1, 28, 599.00, 19, 1, 0);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (4, 2, 1, 29, 4999.00, 10, 1, 100);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (9, 2, 2, 26, 2999.00, 100, 1, 0);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (10, 2, 2, 27, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (11, 2, 2, 28, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (12, 2, 2, 29, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (13, 2, 2, 30, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (14, 2, 3, 31, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (15, 2, 3, 32, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (16, 2, 4, 33, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (17, 2, 4, 34, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (18, 2, 5, 36, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (19, 2, 6, 33, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (20, 2, 6, 34, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (21, 14, 1, 26, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (22, 14, 1, 27, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (23, 14, 1, 28, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (24, 14, 1, 29, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (25, 14, 2, 30, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (26, 14, 2, 31, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (27, 14, 2, 32, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (28, 14, 2, 35, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (29, 14, 3, 33, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (30, 14, 3, 34, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (31, 14, 3, 36, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (32, 14, 3, 37, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (33, 14, 4, 37, 5699.00, 10, 1, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (34, 14, 4, 38, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (35, 14, 4, 39, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (36, 14, 4, 40, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (37, 14, 5, 41, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (38, 14, 5, 42, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (39, 14, 5, 43, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (40, 14, 5, 44, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (41, 14, 5, 45, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (42, 14, 6, 26, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (43, 14, 6, 27, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (44, 14, 6, 28, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (45, 14, 6, 29, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (46, 14, 6, 30, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (47, 14, 7, 31, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (48, 14, 7, 32, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (49, 14, 7, 33, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (50, 14, 7, 34, NULL, NULL, NULL, NULL);
-INSERT INTO `sms_flash_promotion_product_relation` VALUES (51, 14, 7, 35, NULL, NULL, NULL, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (1, 2, 1, 26, 6449, 3, 1, 0);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (2, 2, 1, 27, 8949, 3, 1, 20);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (3, 2, 1, 28, 9949, 3, 1, 0);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (4, 2, 1, 29, 5949, 3, 1, 100);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (9, 2, 2, 26, 6449, 3, 1, 0);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (10, 2, 2, 27, 8949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (11, 2, 2, 28, 9949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (12, 2, 2, 29, 5949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (13, 2, 2, 30, 1949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (14, 2, 3, 31, 6449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (15, 2, 3, 32, 2949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (16, 2, 4, 33, 12449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (17, 2, 4, 34, 6949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (18, 2, 5, 36, 1099, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (19, 2, 6, 33, 12449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (20, 2, 6, 34, 6949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (21, 14, 1, 26, 6449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (22, 14, 1, 27, 8949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (23, 14, 1, 28, 9949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (24, 14, 1, 29, 5949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (25, 14, 2, 30, 1949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (26, 14, 2, 31, 6449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (27, 14, 2, 32, 2949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (28, 14, 2, 35, 949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (29, 14, 3, 33, 12449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (30, 14, 3, 34, 6949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (31, 14, 3, 36, 1099, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (32, 14, 3, 37, 4449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (33, 14, 4, 37, 4449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (34, 14, 4, 38, 2949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (35, 14, 4, 39, 4549, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (36, 14, 4, 40, 7949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (37, 14, 5, 41, 5449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (38, 14, 5, 42, 5149, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (39, 14, 5, 43, 3949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (40, 14, 5, 44, 1849, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (41, 14, 5, 45, 2649, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (42, 14, 6, 26, 6449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (43, 14, 6, 27, 8949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (44, 14, 6, 28, 9949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (45, 14, 6, 29, 5949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (46, 14, 6, 30, 1949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (47, 14, 7, 31, 6449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (48, 14, 7, 32, 2949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (49, 14, 7, 33, 12449, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (50, 14, 7, 34, 6949, 3, 1, NULL);
+INSERT INTO `sms_flash_promotion_product_relation` VALUES (51, 14, 7, 35, 949, 3, 1, NULL);
 
 -- ----------------------------
 -- Table structure for sms_flash_promotion_session
@@ -2040,17 +1891,9 @@ CREATE TABLE `sms_home_advertise`  (
 -- ----------------------------
 -- Records of sms_home_advertise
 -- ----------------------------
-INSERT INTO `sms_home_advertise` VALUES (2, '夏季大热促销', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190525/ad1.jpg', '2018-11-01 14:01:37', '2018-11-15 14:01:37', 0, 0, 0, NULL, '夏季大热促销', 0);
-INSERT INTO `sms_home_advertise` VALUES (3, '夏季大热促销1', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190525/ad1.jpg', '2018-11-13 14:01:37', '2018-11-13 14:01:37', 0, 0, 0, NULL, '夏季大热促销1', 0);
-INSERT INTO `sms_home_advertise` VALUES (4, '夏季大热促销2', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20190525/ad2.jpg', '2018-11-13 14:01:37', '2018-11-13 14:01:37', 0, 0, 0, NULL, '夏季大热促销2', 0);
-INSERT INTO `sms_home_advertise` VALUES (9, '电影推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20181113/movie_ad.jpg', '2018-11-01 00:00:00', '2018-11-24 00:00:00', 0, 0, 0, 'www.baidu.com', '电影推荐广告', 100);
-INSERT INTO `sms_home_advertise` VALUES (10, '汽车促销广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20181113/car_ad.jpg', '2018-11-13 00:00:00', '2018-11-24 00:00:00', 0, 0, 0, 'xxx', NULL, 99);
-INSERT INTO `sms_home_advertise` VALUES (11, '汽车推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20181113/car_ad2.jpg', '2018-11-13 00:00:00', '2018-11-30 00:00:00', 0, 0, 0, 'xxx', NULL, 98);
-INSERT INTO `sms_home_advertise` VALUES (12, '小米推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/xiaomi_banner_01.png', '2022-11-08 17:04:03', '2023-11-08 17:04:05', 1, 0, 0, '/pages/brand/brandDetail?id=6', NULL, 0);
-INSERT INTO `sms_home_advertise` VALUES (13, '华为推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/huawei_banner_01.png', '2022-11-08 17:10:27', '2023-11-08 17:10:28', 1, 0, 0, '/pages/brand/brandDetail?id=3', NULL, 0);
-INSERT INTO `sms_home_advertise` VALUES (14, '苹果推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/apple_banner_01.png', '2022-11-08 17:12:54', '2023-11-08 17:12:55', 1, 0, 0, '/pages/brand/brandDetail?id=51', NULL, 0);
-INSERT INTO `sms_home_advertise` VALUES (15, '三星推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/sanxing_banner_01.png', '2022-11-08 17:15:38', '2023-11-08 17:15:39', 1, 0, 0, '/pages/brand/brandDetail?id=2', NULL, 0);
-INSERT INTO `sms_home_advertise` VALUES (16, 'OPPO推荐广告', 1, 'http://macro-oss.oss-cn-shenzhen.aliyuncs.com/mall/images/20221108/oppo_banner_01.png', '2022-11-08 17:20:10', '2023-11-08 17:20:11', 1, 0, 0, '/pages/brand/brandDetail?id=21', NULL, 0);
+INSERT INTO `sms_home_advertise` VALUES (12, 'Apple iPhone 17e', 1, '/static/catalog/hero-37.webp', '2025-01-01 00:00:00', '2035-01-01 00:00:00', 1, 0, 0, '/pages/product/product?id=37', '新品示意', 3);
+INSERT INTO `sms_home_advertise` VALUES (13, '华为 HUAWEI Pura 90 Pro Max', 1, '/static/catalog/hero-26.webp', '2025-01-01 00:00:00', '2035-01-01 00:00:00', 1, 0, 0, '/pages/product/product?id=26', '新品示意', 2);
+INSERT INTO `sms_home_advertise` VALUES (14, 'Apple MacBook Neo 13英寸 A18 Pro', 1, '/static/catalog/hero-39.webp', '2025-01-01 00:00:00', '2035-01-01 00:00:00', 1, 0, 0, '/pages/product/product?id=39', '新品示意', 1);
 
 -- ----------------------------
 -- Table structure for sms_home_brand
@@ -2068,15 +1911,8 @@ CREATE TABLE `sms_home_brand`  (
 -- ----------------------------
 -- Records of sms_home_brand
 -- ----------------------------
-INSERT INTO `sms_home_brand` VALUES (6, 6, '小米', 1, 300);
-INSERT INTO `sms_home_brand` VALUES (32, 50, '海澜之家', 1, 198);
 INSERT INTO `sms_home_brand` VALUES (33, 51, '苹果', 1, 199);
-INSERT INTO `sms_home_brand` VALUES (34, 2, '三星', 1, 195);
 INSERT INTO `sms_home_brand` VALUES (35, 3, '华为', 1, 200);
-INSERT INTO `sms_home_brand` VALUES (39, 21, 'OPPO', 1, 197);
-INSERT INTO `sms_home_brand` VALUES (45, 1, '万和', 1, 0);
-INSERT INTO `sms_home_brand` VALUES (46, 5, '方太', 1, 0);
-INSERT INTO `sms_home_brand` VALUES (47, 4, '格力', 1, 0);
 
 -- ----------------------------
 -- Table structure for sms_home_new_product
@@ -2094,15 +1930,22 @@ CREATE TABLE `sms_home_new_product`  (
 -- ----------------------------
 -- Records of sms_home_new_product
 -- ----------------------------
-INSERT INTO `sms_home_new_product` VALUES (19, 37, 'Apple iPhone 14 (A2884) 128GB 支持移动联通电信5G 双卡双待手机', 1, 197);
-INSERT INTO `sms_home_new_product` VALUES (20, 38, 'Apple iPad 10.9英寸平板电脑 2022年款（64GB WLAN版/A14芯片/1200万像素/iPadOS MPQ03CH/A ）', 1, 0);
-INSERT INTO `sms_home_new_product` VALUES (21, 39, '小米 Xiaomi Book Pro 14 2022 锐龙版 2.8K超清大师屏 高端轻薄笔记本电脑(新R5-6600H标压 16G 512G win11)', 1, 198);
-INSERT INTO `sms_home_new_product` VALUES (22, 40, '小米12 Pro 天玑版 天玑9000+处理器 5000万疾速影像 2K超视感屏 120Hz高刷 67W快充 12GB+256GB 黑色 5G手机', 1, 200);
-INSERT INTO `sms_home_new_product` VALUES (23, 41, 'Redmi K50 天玑8100 2K柔性直屏 OIS光学防抖 67W快充 5500mAh大电量 墨羽 12GB+256GB 5G智能手机 小米 红米', 1, 199);
-INSERT INTO `sms_home_new_product` VALUES (24, 42, 'HUAWEI Mate 50 直屏旗舰 超光变XMAGE影像 北斗卫星消息 低电量应急模式 128GB曜金黑华为鸿蒙手机', 1, 0);
-INSERT INTO `sms_home_new_product` VALUES (25, 44, '三星（SAMSUNG）500GB SSD固态硬盘 M.2接口(NVMe协议) 980（MZ-V8V500BW）', 1, 0);
-INSERT INTO `sms_home_new_product` VALUES (26, 45, 'OPPO Reno8 8GB+128GB 鸢尾紫 新配色上市 80W超级闪充 5000万水光人像三摄 3200万前置索尼镜头 5G手机', 1, 0);
-INSERT INTO `sms_home_new_product` VALUES (27, 43, '万和（Vanward)燃气热水器天然气家用四重防冻直流变频节能全新升级增压水伺服恒温高抗风 JSQ30-565W16【16升】【恒温旗舰款】', 1, 0);
+INSERT INTO `sms_home_new_product` VALUES (100, 37, 'Apple iPhone 17e 256GB 智能手机', 1, 200);
+INSERT INTO `sms_home_new_product` VALUES (101, 26, '华为 HUAWEI Pura 90 Pro Max 256GB 智能手机', 1, 199);
+INSERT INTO `sms_home_new_product` VALUES (102, 39, 'Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑', 1, 198);
+INSERT INTO `sms_home_new_product` VALUES (103, 44, 'AirPods Pro 3 无线耳机', 1, 197);
+INSERT INTO `sms_home_new_product` VALUES (104, 32, 'Apple Watch Series 12 智能手表', 1, 196);
+INSERT INTO `sms_home_new_product` VALUES (105, 38, 'Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑', 1, 195);
+INSERT INTO `sms_home_new_product` VALUES (106, 41, '华为 HUAWEI Pura 90 Pro 256GB 智能手机', 1, 194);
+INSERT INTO `sms_home_new_product` VALUES (107, 35, 'AirPods 5 无线耳机', 1, 193);
+INSERT INTO `sms_home_new_product` VALUES (108, 29, 'Apple iPhone 17 256GB 智能手机', 1, 192);
+INSERT INTO `sms_home_new_product` VALUES (109, 42, '华为 HUAWEI Pura 90 256GB 智能手机', 1, 191);
+INSERT INTO `sms_home_new_product` VALUES (110, 27, 'Apple iPhone 17 Pro 256GB 智能手机', 1, 190);
+INSERT INTO `sms_home_new_product` VALUES (111, 7, 'Apple MacBook Air 13英寸 M5 笔记本电脑', 1, 189);
+INSERT INTO `sms_home_new_product` VALUES (112, 24, '华为 HUAWEI nova 16 SE 128GB 智能手机', 1, 188);
+INSERT INTO `sms_home_new_product` VALUES (113, 34, 'Apple Mac mini M6 台式主机 电脑', 1, 187);
+INSERT INTO `sms_home_new_product` VALUES (114, 43, 'AirPods Max 2 头戴式耳机', 1, 186);
+INSERT INTO `sms_home_new_product` VALUES (115, 30, 'Apple Watch SE 3 智能手表', 1, 185);
 
 -- ----------------------------
 -- Table structure for sms_home_recommend_product
@@ -2120,11 +1963,18 @@ CREATE TABLE `sms_home_recommend_product`  (
 -- ----------------------------
 -- Records of sms_home_recommend_product
 -- ----------------------------
-INSERT INTO `sms_home_recommend_product` VALUES (10, 38, 'Apple iPad 10.9英寸平板电脑 2022年款（64GB WLAN版/A14芯片/1200万像素/iPadOS MPQ03CH/A ）', 1, 0);
-INSERT INTO `sms_home_recommend_product` VALUES (11, 39, '小米 Xiaomi Book Pro 14 2022 锐龙版 2.8K超清大师屏 高端轻薄笔记本电脑(新R5-6600H标压 16G 512G win11)', 1, 0);
-INSERT INTO `sms_home_recommend_product` VALUES (12, 44, '三星（SAMSUNG）500GB SSD固态硬盘 M.2接口(NVMe协议) 980（MZ-V8V500BW）', 1, 0);
-INSERT INTO `sms_home_recommend_product` VALUES (13, 43, '万和（Vanward)燃气热水器天然气家用四重防冻直流变频节能全新升级增压水伺服恒温高抗风 JSQ30-565W16【16升】【恒温旗舰款】', 1, 0);
-INSERT INTO `sms_home_recommend_product` VALUES (14, 45, 'OPPO Reno8 8GB+128GB 鸢尾紫 新配色上市 80W超级闪充 5000万水光人像三摄 3200万前置索尼镜头 5G手机', 1, 0);
+INSERT INTO `sms_home_recommend_product` VALUES (100, 23, '华为 HUAWEI 畅享 90 128GB 智能手机', 1, 200);
+INSERT INTO `sms_home_recommend_product` VALUES (101, 35, 'AirPods 5 无线耳机', 1, 199);
+INSERT INTO `sms_home_recommend_product` VALUES (102, 30, 'Apple Watch SE 3 智能手表', 1, 198);
+INSERT INTO `sms_home_recommend_product` VALUES (103, 38, 'Apple iPad 11英寸 A16 Wi-Fi 版 平板电脑', 1, 197);
+INSERT INTO `sms_home_recommend_product` VALUES (104, 45, '华为 HUAWEI nova 16z 256GB 智能手机', 1, 196);
+INSERT INTO `sms_home_recommend_product` VALUES (105, 40, 'Apple iPhone Air 256GB 智能手机', 1, 195);
+INSERT INTO `sms_home_recommend_product` VALUES (106, 26, '华为 HUAWEI Pura 90 Pro Max 256GB 智能手机', 1, 194);
+INSERT INTO `sms_home_recommend_product` VALUES (107, 37, 'Apple iPhone 17e 256GB 智能手机', 1, 193);
+INSERT INTO `sms_home_recommend_product` VALUES (108, 39, 'Apple MacBook Neo 13英寸 A18 Pro 笔记本电脑', 1, 192);
+INSERT INTO `sms_home_recommend_product` VALUES (109, 33, 'Apple iMac 24英寸 M6 一体机 电脑', 1, 191);
+INSERT INTO `sms_home_recommend_product` VALUES (110, 41, '华为 HUAWEI Pura 90 Pro 256GB 智能手机', 1, 190);
+INSERT INTO `sms_home_recommend_product` VALUES (111, 27, 'Apple iPhone 17 Pro 256GB 智能手机', 1, 189);
 
 -- ----------------------------
 -- Table structure for sms_home_recommend_subject

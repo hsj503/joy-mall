@@ -5,6 +5,16 @@
   src: url('https://at.alicdn.com/t/font_1078604_w4kpxh0rafi.ttf') format('truetype');
 }
 
+/* 本地字库包含首页、详情页和购物车的通用图标。其余码位沿用完整字库。 */
+@font-face {
+  font-family: 'yticon';
+  font-weight: normal;
+  font-style: normal;
+  src: url('/static/yticon.ttf') format('truetype');
+  unicode-range: U+E600-E60D, U+E60F, U+E613, U+E617-E618, U+E61B-E61C,
+    U+E61E, U+E622, U+E624, U+E62D-E62F, U+E63C, U+E645, U+E688, U+E744, U+E7CE;
+}
+
 [class^='icon-'],
 [class*=' icon-'] {
   font-family: 'yticon' !important;

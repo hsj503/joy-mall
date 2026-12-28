@@ -7,9 +7,17 @@
  */
 import { http } from '@/utils/http'
 
-const AI_BASE_URL = String(
+const configuredBase = String(
   import.meta.env.VITE_AI_API_BASE_URL || import.meta.env.VITE_API_BASE_URL || ''
 ).replace(/\/$/, '')
+
+// H5 开发环境使用同源代理，避免跨域预检和全局拦截器拼接 portal 前缀。
+const AI_BASE_URL =
+  import.meta.env.DEV &&
+  typeof window !== 'undefined' &&
+  ['/_mall-ai', 'http://localhost:8083', 'http://127.0.0.1:8083'].includes(configuredBase)
+    ? window.location.origin + '/_mall-ai'
+    : configuredBase
 
 /** 后端 CommonResult 信封 */
 interface AiEnvelope<T> {

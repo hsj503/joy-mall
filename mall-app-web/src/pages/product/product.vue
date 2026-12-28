@@ -34,26 +34,11 @@
       <view class="price-box">
         <text class="price-tip">¥</text>
         <text class="price">{{ product.price }}</text>
-        <text class="m-price">¥{{ product.originalPrice }}</text>
+        <text v-if="product.originalPrice > product.price" class="m-price">¥{{ product.originalPrice }}</text>
       </view>
       <view class="bot-row">
         <text>销量: {{ product.sale }}</text>
         <text>库存: {{ product.stock }}</text>
-        <text>浏览量: 768</text>
-      </view>
-    </view>
-
-    <!-- 分享 -->
-    <view class="share-section" @click="handleShare">
-      <view class="share-icon">
-        <text class="yticon icon-xingxing"></text>
-        返
-      </view>
-      <text class="tit">该商品分享可领49减10红包</text>
-      <text class="yticon icon-bangzhu1"></text>
-      <view class="share-btn">
-        立即分享
-        <text class="yticon icon-you"></text>
       </view>
     </view>
 
@@ -86,37 +71,10 @@
           <text v-for="item in promotionTipList" :key="item">{{ item }}</text>
         </view>
       </view>
-      <view class="c-row b-b">
+      <view v-if="serviceList.length" class="c-row b-b">
         <text class="tit">服务</text>
         <view class="bz-list con">
           <text v-for="item in serviceList" :key="item">{{ item }} ·</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 评价 -->
-    <view class="eva-section">
-      <view class="e-header">
-        <text class="tit">评价</text>
-        <text>(86)</text>
-        <text class="tip">好评率 100%</text>
-        <text class="yticon icon-you"></text>
-      </view>
-      <view class="eva-box">
-        <image
-          class="portrait"
-          src="http://img3.imgtn.bdimg.com/it/u=1150341365,1327279810&fm=26&gp=0.jpg"
-          mode="aspectFill"
-        ></image>
-        <view class="right">
-          <text class="name">Leo yo</text>
-          <text class="con"
-            >商品收到了，79元两件，质量不错，试了一下有点瘦，但是加个外罩很漂亮，我很喜欢</text
-          >
-          <view class="bot">
-            <text class="attr">购买类型：XL 红色</text>
-            <text class="time">2019-04-01 19:21</text>
-          </view>
         </view>
       </view>
     </view>
@@ -275,7 +233,6 @@ import type {
   PmsProductLadder,
   SpecOption,
   ServiceItem,
-  ShareItem,
 } from '@/types/product'
 import type { PmsBrand } from '@/types/brand'
 import type { SmsCoupon } from '@/types/coupon'
@@ -309,14 +266,6 @@ const defaultServiceList: ServiceItem[] = [
   { id: 1, name: '无忧退货' },
   { id: 2, name: '快速退款' },
   { id: 3, name: '免费包邮' },
-]
-
-// 默认分享列表
-const defaultShareList: ShareItem[] = [
-  { type: 1, icon: '/static/temp/share_wechat.png', text: '微信好友' },
-  { type: 2, icon: '/static/temp/share_moment.png', text: '朋友圈' },
-  { type: 3, icon: '/static/temp/share_qq.png', text: 'QQ好友' },
-  { type: 4, icon: '/static/temp/share_qqzone.png', text: 'QQ空间' },
 ]
 
 // ===== 状态变量 =====
@@ -365,16 +314,13 @@ const formatCouponUseType = (useType: number): string => {
 // 收藏状态
 const favorite = ref(false)
 
-// 分享
-const shareList = ref<ShareItem[]>([])
-
 // 会员状态
 const memberStore = useMemberStore()
 
 // ===== 数据加载 =====
 
 // 加载商品详情数据
-const loadData = async (id: number) => {
+const loadData = async (id: number, selectSpec = false) => {
   if (!id) return
 
   try {
@@ -393,6 +339,7 @@ const loadData = async (id: number) => {
       initImgList()
       initServiceList()
       initSpecList(data)
+      if (selectSpec && specChildList.value.length) handleToggleSpec()
       initAttrList(data)
       initPromotionTipList(data)
       initProductDesc()
@@ -413,8 +360,7 @@ onLoad((options) => {
   statusBarHeight.value = systemInfo.statusBarHeight || 0
 
   const id = options?.id ? Number(options.id) : 0
-  shareList.value = defaultShareList
-  loadData(id)
+  loadData(id, options?.selectSpec === '1')
 })
 
 // 监听页面滚动
@@ -732,14 +678,6 @@ const handleAddCoupon = async (coupon: SmsCoupon) => {
   }
 }
 
-// 分享
-const handleShare = () => {
-  uni.showToast({
-    title: '分享功能待实现',
-    icon: 'none',
-  })
-}
-
 // 收藏/取消收藏
 const handleToggleFavorite = async () => {
   if (!memberStore.hasLogin) {
@@ -986,74 +924,6 @@ page {
   }
 }
 
-/* 分享 */
-.share-section {
-  display: flex;
-  align-items: center;
-  color: $font-color-base;
-  background: linear-gradient(to right, #fdf5f6, #fbebf6);
-  padding: 12rpx 30rpx;
-
-  .share-icon {
-    display: flex;
-    align-items: center;
-    width: 70rpx;
-    height: 30rpx;
-    line-height: 1;
-    border: 1rpx solid $uni-color-primary;
-    border-radius: 4rpx;
-    position: relative;
-    overflow: hidden;
-    font-size: 22rpx;
-    color: $uni-color-primary;
-
-    &:after {
-      content: '';
-      width: 50rpx;
-      height: 50rpx;
-      border-radius: 50%;
-      left: -20rpx;
-      top: -12rpx;
-      position: absolute;
-      background: $uni-color-primary;
-    }
-  }
-
-  .icon-xingxing {
-    position: relative;
-    z-index: 1;
-    font-size: 24rpx;
-    margin-left: 2rpx;
-    margin-right: 10rpx;
-    color: #fff;
-    line-height: 1;
-  }
-
-  .tit {
-    font-size: $font-base;
-    margin-left: 10rpx;
-  }
-
-  .icon-bangzhu1 {
-    padding: 10rpx;
-    font-size: 30rpx;
-    line-height: 1;
-  }
-
-  .share-btn {
-    flex: 1;
-    text-align: right;
-    font-size: $font-sm;
-    color: $uni-color-primary;
-  }
-
-  .icon-you {
-    font-size: $font-sm;
-    margin-left: 4rpx;
-    color: $uni-color-primary;
-  }
-}
-
 /* 商品规格列表 */
 .c-list {
   font-size: $font-sm + 2rpx;
@@ -1101,72 +971,6 @@ page {
 
   .red {
     color: $uni-color-primary;
-  }
-}
-
-/* 评价 */
-.eva-section {
-  display: flex;
-  flex-direction: column;
-  padding: 20rpx 30rpx;
-  background: #fff;
-  margin-top: 16rpx;
-
-  .e-header {
-    display: flex;
-    align-items: center;
-    height: 70rpx;
-    font-size: $font-sm + 2rpx;
-    color: $font-color-light;
-
-    .tit {
-      font-size: $font-base + 2rpx;
-      color: $font-color-dark;
-      margin-right: 4rpx;
-    }
-
-    .tip {
-      flex: 1;
-      text-align: right;
-    }
-
-    .icon-you {
-      margin-left: 10rpx;
-    }
-  }
-}
-
-.eva-box {
-  display: flex;
-  padding: 20rpx 0;
-
-  .portrait {
-    flex-shrink: 0;
-    width: 80rpx;
-    height: 80rpx;
-    border-radius: 100px;
-  }
-
-  .right {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    font-size: $font-base;
-    color: $font-color-base;
-    padding-left: 26rpx;
-
-    .con {
-      font-size: $font-base;
-      color: $font-color-dark;
-      padding: 20rpx 0;
-    }
-
-    .bot {
-      display: flex;
-      justify-content: space-between;
-      font-size: $font-sm;
-      color: $font-color-light;
-    }
   }
 }
 

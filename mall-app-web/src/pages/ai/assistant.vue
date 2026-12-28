@@ -50,13 +50,13 @@
 
     <view class="eval-section">
       <view class="eval-header">
-        <text class="eval-title">混合检索评估（ES + 向量 RRF 融合）</text>
+        <text class="eval-title">混合检索 · RRF</text>
         <button class="eval-btn" size="mini" :disabled="evaluating" @click="runHybridEval">
           {{ evaluating ? '检索中…' : '查看召回来源' }}
         </button>
       </view>
       <text v-if="evalText" class="eval-text">{{ evalText }}</text>
-      <text class="help-link" @click="goHelp">前往帮助中心 · 售后知识库 →</text>
+      <text class="help-link" @click="goHelp">前往帮助中心 →</text>
     </view>
   </view>
 </template>
@@ -139,7 +139,8 @@ onLoad((options) => {
 .assistant-page {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  min-height: 0;
   background: #f8f8f8;
 }
 .status-bar {
@@ -172,7 +173,10 @@ onLoad((options) => {
 }
 .chat-scroll {
   flex: 1;
-  height: 700rpx;
+  min-height: 0;
+  height: 0;
+  width: 100%;
+  box-sizing: border-box;
   padding: 16rpx 24rpx;
 }
 .msg-row {
@@ -186,7 +190,10 @@ onLoad((options) => {
   justify-content: flex-start;
 }
 .bubble {
-  max-width: 600rpx;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   background: #ffffff;
   border-radius: 16rpx;
   padding: 18rpx;

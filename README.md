@@ -1,60 +1,80 @@
-# JoyMall · 悦购商城
+[![JoyMall 智能导购与限时秒杀，点击查看三分钟演示](docs/demo/cover.png)](https://github.com/hsj503/joy-mall/raw/refs/heads/main/docs/demo/joymall.mp4)
 
-JoyMall 是一个全栈电商项目。用户可以在商城里搜索商品、咨询 AI 导购、参与秒杀和下单。运营人员可以在管理后台维护商品、生成商品文案、查看秒杀对账结果。
+<h1 align="center">JoyMall · 悦购商城</h1>
 
-## 代码与文档
+<p align="center">
+  <a href="https://github.com/hsj503/joy-mall/raw/refs/heads/main/docs/demo/joymall.mp4"><strong>▶ 下载 3 分钟演示</strong></a>　·　
+  <a href="scripts/README.md">本地启动</a>　·　
+  <a href="docs/catalog.md">商品图册</a>　·　
+  <a href="mall-master/docs/architecture.md">系统设计</a>　·　
+  <a href="mall-master/docs/performance-report.md">性能实测</a>
+</p>
 
-| 目录 | 技术栈 | 开发环境服务 |
+在商城输入 **iPhone 17e**，从导购推荐卡选定浅粉色、256G，加入购物车。再用同一位会员参加秒杀，观察下单后库存从 **3 件降到 2 件**，未支付订单关闭后回到 **3 件**。
+
+[![导购查找商品、选择规格加入购物车、秒杀订单自动关闭的 H5 操作回放](docs/demo/preview.gif)](mall-master/docs/demo-script.md)
+
+| 视频章节 | 在页面上看什么 | 实现入口 |
 | --- | --- | --- |
-| [商城前端](mall-app-web) | uni-app、Vue 3、TypeScript | 对接商城 API 和 AI 服务 |
-| [管理后台](mall-admin-web) | Vue 3、Element Plus、Vite | 对接后台 API |
-| [后端](mall-master) | Java 17、Spring Boot 3.5、MyBatis | 管理 8080、检索 8081、AI 8083、商城 8085 |
+| 00:00　智能导购 | 输入型号，展开关键词和向量召回结果，查看合并后的商品卡 | [导购时序](docs/diagrams/guide.svg) · [混合检索](mall-master/mall-ai/src/main/java/com/macro/mall/ai/service/impl/HybridSearchServiceImpl.java) |
+| 00:55　选规格与加购 | 核对 SKU、单价和库存，调整购物车数量，观察合计变化 | [商品详情](mall-app-web/src/pages/product/product.vue) · [购物车](mall-app-web/src/pages/cart/cart.vue) |
+| 01:50　限时秒杀 | 进入独立活动，提交后从排队中转为待支付 | [秒杀时序](docs/diagrams/seckill.svg) · [订单状态](mall-app-web/src/pages/seckill/state.ts) |
+| 02:20　超时关单 | 保持未支付，确认回补一件，刷新后仍然限购 | [活动管理](mall-admin-web/src/views/seckill/activity/index.vue) · [验证步骤](mall-master/docs/demo-script.md) |
 
-- **秒杀与对账**。Redis Lua 预扣库存，RabbitMQ 异步处理订单，数据库唯一索引限制重复购买。见 [系统架构](mall-master/docs/architecture.md) 和 [秒杀实测](mall-master/docs/phase-7.1.md)。
-- **导购与检索**。支持关键词和向量检索结果融合。开发环境默认使用模拟 AI 响应，无需外部模型密钥。见 [设计说明](mall-master/docs/design-ab.md)。
-- **性能验证**。[导购和混合检索实测](mall-master/docs/phase-8.md) 使用含 20 件商品的本机 ES 索引和模拟向量结果。预热后 16 个客户端下，关键词搜索与混合检索三轮 P95 中位数分别为 94.584 和 258.748 毫秒。72 次故障测试均返回降级商品卡。详见[性能报告](mall-master/docs/performance-report.md)和[离线复核命令](mall-master/docs/perf/t08/README.md)。
+> 画面来自本机 H5。演示使用模拟 AI 话术和向量结果，关键词从 MySQL 取商品。购物车与秒杀分别下单。活动价、库存为演示设置，关单队列采用 10 秒 TTL。
 
-## 本地运行
+## 在本机体验
 
-准备 JDK 17、Maven 3.9、Node.js 22、MySQL 8、Redis、RabbitMQ、MongoDB 和 Elasticsearch 7.17.3。文件上传可配置 MinIO。
+准备 JDK 17、Maven 3.9、Node.js 22、MySQL 8、Redis、RabbitMQ、MongoDB 和 Elasticsearch 7.17.3。先按[启动指南](scripts/README.md)配置环境变量、中间件、空数据库与开发索引。**已有数据库请跳过初始化**，基础 SQL 含删表语句。
 
-### 1. 初始化数据库
+在仓库根目录使用 Windows 上的 PowerShell 7.4+ 启动四个后端和两个前端。已有延迟队列时，`-DelayMs` 需匹配队列的 TTL。
 
-在独立的空数据库 `mall` 中依次执行 [mall.sql](mall-master/document/sql/mall.sql)、[ai_ddl.sql](mall-master/document/sql/ai_ddl.sql) 和 [seckill_ddl.sql](mall-master/document/sql/seckill_ddl.sql)。基础脚本包含删表语句，请勿对已有业务库执行。
+```powershell
+.\scripts\dev.ps1 -Action start -Build -Install -DelayMs 10000
+```
 
-### 2. 配置并启动后端
+完成首次构建后可省去 `-Build -Install`。用 `-Action status` 查看状态，`-Action stop` 停止脚本管理的应用。
 
-在启动服务的终端或 IDE 中设置以下环境变量。开发配置默认连接本机 MySQL，用户名为 `root`，可用 `SPRING_DATASOURCE_USERNAME` 覆盖。
+- **商城会员**　打开 [H5 商城](http://127.0.0.1:5173/) 或[注册页](http://127.0.0.1:5173/#/pages/public/register?mode=register)，用独立测试账号注册。开发环境的验证码显示在页面提示中。
+- **运营人员**　使用本机有活动管理权限的账号登录[运营后台](http://127.0.0.1:5174/)。创建覆盖当前时间的秒杀活动并上架预热。新版空库可选 SKU `3001`，对应浅粉色 iPhone 17e。
+- **演示数据**　[38 条商品、107 个可售 SKU](docs/catalog.md) 覆盖手机、电脑、平板、音频和穿戴配件。示意图随项目提供，官方参考价和资料来源可逐项查阅。
 
-| 环境变量 | 用途 |
+## 从原版商城到 JoyMall
+
+| 原有能力 | 本次扩展 |
 | --- | --- |
-| `MALL_DB_PASSWORD` | MySQL 登录密码 |
-| `MALL_ADMIN_JWT_SECRET` | 管理后台 JWT 签名密钥 |
-| `MALL_PORTAL_JWT_SECRET` | 商城 JWT 签名密钥 |
-| `MALL_AI_JWT_SECRET` | AI 服务 JWT 签名密钥 |
+| 商品目录、关键词搜索 | 自然语言导购、上下文追问、RRF 排名融合和召回来源展示。模型不可用时保留关键词检索路径 |
+| 规格、购物车、普通订单 | 从推荐卡直达规格面板，按所选 SKU 加购。普通购物车与限时抢购分别处理库存 |
+| 促销与活动管理 | Redis Lua 原子预扣、RabbitMQ 异步落库、数据库联合唯一索引、延迟关单与库存对账 |
+| 后台商品维护 | 商品文案生成、ES 索引同步与失败重试、活动库存看板 |
 
-为三个服务分别生成独立的随机密钥。请勿将真实凭据写入仓库。各模块的 `application-dev.yml` 包含本地中间件示例配置，部署前请替换默认账号和密码。
+[完整能力对照](mall-master/docs/readme-diff.md) · [技术导航](mall-master/docs/portfolio.md) · [本轮验证记录](mall-master/docs/phase-9.md)
 
-在仓库根目录构建后端。
+## 系统架构
 
-```sh
-cd mall-master
-mvn package -DskipTests "-Ddocker.skip=true"
-```
+[![商城、运营后台、四个后端服务与中间件的调用关系](docs/diagrams/architecture.svg)](docs/diagrams/architecture.svg)
 
-在 `mall-master` 目录下分别打开终端，每个终端运行一条命令。
+| 代码 | 主要职责 | 本机端口 |
+| --- | --- | --- |
+| [mall-app-web](mall-app-web) | uni-app、Vue 3、TypeScript 商城 | 5173 |
+| [mall-admin-web](mall-admin-web) | Vue 3、Element Plus、Pinia 运营后台 | 5174 |
+| [mall-portal](mall-master/mall-portal) · [mall-admin](mall-master/mall-admin) | 会员交易、秒杀订单、运营管理 | 8085 · 8080 |
+| [mall-ai](mall-master/mall-ai) · [mall-search](mall-master/mall-search) | AI 网关、关键词索引、混合检索 | 8083 · 8081 |
 
-```sh
-java -jar mall-admin/target/mall-admin-1.0-SNAPSHOT.jar
-java -jar mall-portal/target/mall-portal-1.0-SNAPSHOT.jar
-java -jar mall-search/target/mall-search-1.0-SNAPSHOT.jar
-java -jar mall-ai/target/mall-ai-1.0-SNAPSHOT.jar
-```
+可编辑的 draw.io 源文件　[系统架构](docs/diagrams/architecture.drawio) · [智能导购](docs/diagrams/guide.drawio) · [限时秒杀](docs/diagrams/seckill.drawio)
 
-### 3. 启动前端
+## 性能与可靠性
 
-在两个前端目录分别执行 `npm ci`，然后在 `mall-admin-web` 运行 `npm run dev`，在 `mall-app-web` 运行 `npm run dev:h5`。使用终端打印的地址访问。生产构建前请检查两个项目的 `.env.production`，将上游示例 API 地址换成自己的服务地址。
+以下是更换商品目录前的本机实测。各报告保留实验条件、原始数据、失败批次和复核命令。
+
+| 场景 | 结果 | 适用范围 |
+| --- | --- | --- |
+| [秒杀首批响应](mall-master/docs/phase-7.1.md) | HTTP P99 中位数从 1250.025 ms 降至 **664.477 ms** | 预热后 1000 个预连接客户端，5 轮突发。包含售罄响应，异步落库另计 |
+| [导购与检索](mall-master/docs/phase-8.md) | 关键词检索 P95 中位数 **94.584 ms**，混合检索 **258.748 ms** | 当时索引有 20 件商品，16 个客户端，3 轮，真实 ES、模拟向量 |
+| [故障演练](mall-master/docs/perf/raw/t08-audit.json) | **72 / 72** 次返回降级回答和商品卡 | 模拟空回答、本地 HTTP 503 和 8 秒超时 |
+
+真实向量库、基于外部语料的售后问答和标注集 `recall@10` 仍待接入与评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
 
 ## 项目来源
 
-本项目基于 macrozheng 的 [mall](https://github.com/macrozheng/mall)、[mall-admin-web](https://github.com/macrozheng/mall-admin-web) 和 [mall-app-web](https://github.com/macrozheng/mall-app-web) 二次开发，保留各子项目的原始许可证和说明。JoyMall 将三个项目合并维护，并扩展了 AI 导购、混合检索、秒杀和对账功能。详见 [Apache License 2.0](LICENSE)。
+基于 macrozheng 的 [mall](https://github.com/macrozheng/mall)、[mall-admin-web](https://github.com/macrozheng/mall-admin-web) 和 [mall-app-web](https://github.com/macrozheng/mall-app-web) 二次开发，三个子项目合并在本仓库维护。原始许可证和说明保留在各子目录，详见 [Apache License 2.0](LICENSE)。

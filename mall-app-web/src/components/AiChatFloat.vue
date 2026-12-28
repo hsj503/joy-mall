@@ -63,7 +63,7 @@
 
       <view class="panel-links">
         <text class="link" @click="goAssistant">打开完整对话页</text>
-        <text class="link" @click="goHelp">帮助中心 · 知识库</text>
+        <text class="link" @click="goHelp">帮助中心</text>
         <text class="link" @click="reset">新会话</text>
       </view>
     </view>
@@ -193,6 +193,7 @@ const goHelp = () => {
 }
 .panel-body {
   height: 560rpx;
+  box-sizing: border-box;
   padding: 16rpx;
 }
 .msg-row {
@@ -206,7 +207,10 @@ const goHelp = () => {
   justify-content: flex-start;
 }
 .bubble {
-  max-width: 520rpx;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
   background: #ffffff;
   border-radius: 16rpx;
   padding: 16rpx;

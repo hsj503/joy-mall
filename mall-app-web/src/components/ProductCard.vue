@@ -12,7 +12,7 @@
       <text class="reason clamp">{{ item.reason || 'AI 混合检索推荐' }}</text>
       <view class="card-actions">
         <button class="btn-detail" size="mini" @click.stop="handleView">查看详情</button>
-        <button class="btn-cart" size="mini" @click.stop="handleCart">加购</button>
+        <button class="btn-cart" size="mini" @click.stop="handleCart">选规格</button>
       </view>
     </view>
   </view>
@@ -65,7 +65,7 @@ const handleView = () => {
 
 const handleCart = () => {
   feedback('cart')
-  uni.showToast({ icon: 'none', title: '加购意向已记录' })
+  uni.navigateTo({ url: `/pages/product/product?id=${props.item.skuId}&selectSpec=1` })
 }
 </script>
 
@@ -87,6 +87,8 @@ const handleCart = () => {
 }
 .card-body {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   padding-left: 16rpx;
   display: flex;
   flex-direction: column;

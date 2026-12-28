@@ -1,205 +1,231 @@
 <template>
   <view class="seckill-page">
     <view class="header">
-      <text class="title">限时秒杀</text>
-      <text class="subtitle">活动数量：{{ activities.length }}</text>
+      <view>
+        <text class="title">限时抢购</text>
+        <text class="subtitle">每场活动每人限购一件</text>
+      </view>
+      <button class="refresh" :disabled="busy" @click="refresh()">刷新库存</button>
     </view>
 
-    <view v-if="activities.length === 0" class="empty">
-      <text>暂无秒杀活动</text>
+    <view v-if="!cards.length" class="empty">
+      {{ busy ? '正在加载活动…' : loadError ? '活动加载失败，请刷新重试' : '暂无秒杀活动' }}
     </view>
 
-    <view v-for="item in activities" :key="item.id" class="activity-card">
+    <view v-for="{ item, state, order } in cards" :key="item.id" class="activity-card">
       <view class="card-row">
-        <text class="sku">SKU：{{ item.skuId }}</text>
-        <text class="price">¥{{ item.seckillPrice }}</text>
+        <text class="badge" :class="{ active: state.active }">{{ state.label }}</text>
+        <text class="countdown">{{ state.countdown }}</text>
       </view>
-      <view class="card-row">
-        <text class="time">开始：{{ formatTime(item.startTime) }}</text>
-        <text class="time">结束：{{ formatTime(item.endTime) }}</text>
+      <view class="card-row offer">
+        <view>
+          <text class="sku">SKU {{ item.skuId }}</text>
+          <text class="price">¥{{ Number(item.seckillPrice).toFixed(2) }}</text>
+        </view>
+        <text class="stock">剩余库存 {{ item.stock }} 件</text>
       </view>
-      <view class="card-row">
-        <text class="stock">剩余库存：{{ item.stock }}</text>
-        <text class="countdown">{{ countdownText(item) }}</text>
+      <view class="window">
+        <text>开始 {{ formatTime(item.startTime) }}</text>
+        <text>结束 {{ formatTime(item.endTime) }}</text>
       </view>
-      <view class="card-row">
-        <text class="status">{{ pollingId === item.id ? pollingText : statusText(item) }}</text>
-        <button class="grab-btn" size="mini" :disabled="pollingId === item.id || !isActive(item)" @click="handleGrab(item)">
-          {{ pollingId === item.id ? '排队中...' : '立即抢购' }}
+      <view class="card-row actions">
+        <button class="refresh" :disabled="busy" @click="refresh(item.id)">
+          {{ order ? '刷新订单' : '查询我的订单' }}
         </button>
+        <button
+          class="grab-btn"
+          :disabled="busy || !state.canBuy || !!order"
+          @click="refresh(item.id, true)"
+        >
+          {{ submitting === item.id ? '提交中…' : order ? '已参与' : !state.active ? state.label : item.stock ? '立即抢购' : '已售罄' }}
+        </button>
+      </view>
+
+      <view v-if="order" class="my-order">
+        <view class="card-row">
+          <text>我的订单</text>
+          <text class="status" :class="{ pending: order.status < 2 }">
+            {{ orderText(order.status) }}
+          </text>
+        </view>
+        <text v-if="order.orderNo" class="serial">{{ order.orderNo }}</text>
+        <text v-if="order.status < 2" class="hint">
+          {{ canPoll(order, now) ? '正在自动更新订单和库存' : '自动刷新已结束，请手动查询最新状态' }}
+        </text>
+        <text v-else-if="order.status === 3" class="hint">订单已关闭，本场不可重复抢购</text>
       </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { onLoad, onUnload } from '@dcloudio/uni-app'
+import { computed, ref } from 'vue'
+import { onHide, onPullDownRefresh, onShow, onUnload } from '@dcloudio/uni-app'
 import {
   getSeckillActivityListAPI,
   getSeckillResultAPI,
   seckillOrderAPI,
   type SeckillActivityVO,
 } from '@/apis/seckill'
+import { activityState, canPoll, orderText, updateOrder, type Order } from './state'
+import { useMemberStore } from '@/stores/member'
 
+const member = useMemberStore()
 const activities = ref<SeckillActivityVO[]>([])
+const orders = ref<Record<number, Order>>({})
 const now = ref(Date.now())
-const pollingId = ref<number | null>(null)
-const pollingText = ref('排队中，请勿关闭页面...')
-let timer: ReturnType<typeof setInterval> | null = null
-let pollTimer: ReturnType<typeof setInterval> | null = null
+const busy = ref(false)
+const loadError = ref(false)
+const submitting = ref<number>()
+const cards = computed(() => activities.value.map(item => ({
+  item,
+  state: activityState(item, now.value),
+  order: orders.value[item.id],
+})))
+const formatTime = (value: string) => (value || '待确认').replace('T', ' ').slice(0, 19)
 
-// 活动是否处于进行中（以后端状态为准，时间仅用于展示）
-const isActive = (item: SeckillActivityVO) => item.status === 1
+let timer: ReturnType<typeof setInterval> | undefined
+let generation = 0
+let owner: number | undefined
 
-const statusText = (item: SeckillActivityVO) => {
-  if (item.status === 0) return '未开始'
-  if (item.status === 1) return '进行中'
-  if (item.status === 2) return '已结束'
-  return '已下架'
-}
-
-const parseTime = (value: string) => new Date(value.replace(/-/g, '/')).getTime()
-
-const formatTime = (value: string) => (value ? value.replace('T', ' ') : '')
-
-const countdownText = (item: SeckillActivityVO) => {
-  const start = parseTime(item.startTime)
-  const end = parseTime(item.endTime)
-  if (now.value < start) {
-    return `距开始 ${Math.max(0, Math.floor((start - now.value) / 1000))}s`
-  }
-  if (now.value > end) return '活动已结束'
-  return `距结束 ${Math.max(0, Math.floor((end - now.value) / 1000))}s`
-}
-
-const loadActivities = async () => {
+// 同一时间只发起一轮请求。活动列表只提供公共库存，个人订单必须单独查询。
+async function refresh(id?: number, submit = false) {
+  if (busy.value || !timer) return
+  const current = generation
+  busy.value = true
   try {
-    const res = await getSeckillActivityListAPI()
-    activities.value = res.data || []
-  } catch (e) {
-    console.error('加载秒杀活动失败', e)
-    uni.showToast({ icon: 'none', title: '加载活动失败' })
-  }
-}
-
-const stopPolling = () => {
-  if (pollTimer) {
-    clearInterval(pollTimer)
-    pollTimer = null
-  }
-  pollingId.value = null
-}
-
-const startPolling = (activityId: number) => {
-  stopPolling()
-  pollingId.value = activityId
-  let count = 0
-  pollTimer = setInterval(async () => {
-    count += 1
-    try {
-      const res = await getSeckillResultAPI(activityId)
-      const status = res.data?.status ?? 0
-      if (status > 0) {
-        const orderNo = res.data?.orderNo || ''
-        stopPolling()
-        uni.showToast({ icon: 'success', title: `下单成功 ${orderNo}`.slice(0, 20) })
-        await loadActivities()
-      } else if (count > 30) {
-        stopPolling()
-        uni.showToast({ icon: 'none', title: '排队超时，请稍后查询' })
+    let ids = id == null
+      ? Object.keys(orders.value).map(Number).filter(key => canPoll(orders.value[key], Date.now()))
+      : [id]
+    if (submit && id != null) {
+      const item = activities.value.find(a => a.id === id)
+      if (!item || orders.value[id] || !activityState(item, Date.now()).canBuy) return
+      submitting.value = id
+      try {
+        await seckillOrderAPI(id)
+        if (current !== generation) return
+        orders.value[id] = updateOrder(undefined, { status: 0 }, Date.now(), true)!
+        ids = []
+      } catch (error) {
+        if (current !== generation) return
+        // 发布确认超时或重复下单时查一次订单，避免将不确定结果显示为下单成功。
+        const code = (error as { data?: { code?: number } })?.data?.code
+        if (code !== 20002 && code !== 20004) return
       }
-    } catch (e) {
-      console.error('轮询秒杀结果失败', e)
     }
-  }, 1000)
+
+    for (const key of ids) {
+      if (current !== generation) return
+      const res = await getSeckillResultAPI(key)
+      if (current !== generation) return
+      const order = updateOrder(orders.value[key], res.data, Date.now())
+      if (order) orders.value[key] = order
+      else if (!submit) uni.showToast({ icon: 'none', title: '暂未查询到订单' })
+    }
+    const res = await getSeckillActivityListAPI()
+    if (current !== generation) return
+    activities.value = res.data || []
+    loadError.value = false
+  } catch {
+    // http 拦截器已提示错误。保留已有状态，失败同样受轮询截止时间约束。
+    if (current === generation) loadError.value = true
+  } finally {
+    if (current === generation) {
+      busy.value = false
+      submitting.value = undefined
+    }
+  }
 }
 
-const handleGrab = async (item: SeckillActivityVO) => {
-  if (!isActive(item)) {
-    uni.showToast({ icon: 'none', title: '活动未开始或已结束' })
-    return
-  }
-  try {
-    await seckillOrderAPI(item.id)
-    pollingText.value = '排队中，请勿关闭页面...'
-    startPolling(item.id)
-  } catch (e: any) {
-    const message = e?.message || '抢购失败，请重试'
-    uni.showToast({ icon: 'none', title: message.slice(0, 20) })
-  }
+onPullDownRefresh(async () => {
+  await refresh()
+  uni.stopPullDownRefresh()
+})
+
+function stop() {
+  generation++
+  clearInterval(timer)
+  timer = undefined
+  busy.value = false
+  submitting.value = undefined
 }
 
-onLoad(() => {
-  loadActivities()
+onShow(() => {
+  stop()
+  if (owner !== member.memberInfo?.id) {
+    owner = member.memberInfo?.id
+    orders.value = {}
+  }
+  now.value = Date.now()
   timer = setInterval(() => {
     now.value = Date.now()
+    if (Object.values(orders.value).some(order => canPoll(order, now.value))) void refresh()
   }, 1000)
+  void refresh()
 })
-
-onUnload(() => {
-  if (timer) clearInterval(timer)
-  stopPolling()
-})
+onHide(stop)
+onUnload(stop)
 </script>
 
 <style scoped>
 .seckill-page {
-  padding: 24rpx;
-  background: #f8f8f8;
   min-height: 100vh;
+  padding: 36rpx 28rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #ffedf1, #f7f7fa 450rpx);
+  color: #252432;
 }
-.header {
+.header, .card-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24rpx;
 }
-.title {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: #fa436a;
+.title, .subtitle, .price, .window text, .hint, .serial {
+  display: block;
 }
-.subtitle {
+.title { font-size: 44rpx; font-weight: 700; }
+.subtitle, .hint, .serial, .sku, .window, .countdown, .stock {
+  color: #716b76;
   font-size: 24rpx;
-  color: #909399;
+  line-height: 1.7;
 }
-.empty {
-  text-align: center;
-  color: #909399;
-  padding: 80rpx 0;
-}
+.subtitle, .serial { margin-top: 8rpx; }
+.empty { text-align: center; padding: 100rpx 0; color: #716b76; }
 .activity-card {
-  background: #fff;
-  border-radius: 16rpx;
+  background: white;
+  border-radius: 28rpx;
+  padding: 32rpx;
+  margin-top: 28rpx;
+  box-shadow: 0 10rpx 34rpx #32263709;
+}
+.badge {
+  font-size: 24rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  color: #716b76;
+  background: #f5f5f7;
+}
+.active { color: #ce2c53; background: #fff0f4; }
+.countdown, .price, .stock { font-variant-numeric: tabular-nums; }
+.countdown { color: #413942; }
+.offer { margin: 34rpx 0 20rpx; align-items: flex-end; }
+.price { font-weight: 700; font-size: 54rpx; color: #ed365f; }
+.stock { margin-bottom: 6rpx; font-size: 27rpx; }
+.window { border-bottom: 1px solid #f2eef0; padding-bottom: 24rpx; }
+.actions { margin-top: 24rpx; }
+button { margin: 0; border-radius: 50rpx; font-size: 26rpx; line-height: 76rpx; }
+button::after { border: 0; }
+.refresh, .refresh[disabled] { background: transparent; color: #d13355; padding: 0; }
+.grab-btn { color: white; background: #fa436a; min-width: 230rpx; font-weight: 600; }
+.grab-btn[disabled] { color: #77717a; background: #f4f3f5; }
+.my-order {
+  margin-top: 28rpx;
+  background: #faf8f9;
   padding: 24rpx;
-  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  font-size: 28rpx;
 }
-.card-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 8rpx 0;
-}
-.sku,
-.time,
-.stock,
-.status {
-  font-size: 26rpx;
-  color: #606266;
-}
-.price {
-  font-size: 34rpx;
-  color: #fa436a;
-  font-weight: bold;
-}
-.countdown {
-  font-size: 26rpx;
-  color: #e6a23c;
-}
-.grab-btn {
-  background: #fa436a;
-  color: #fff;
-  border-radius: 32rpx;
-}
+.status { font-weight: 600; }
+.pending { color: #d13355; }
+.serial { word-break: break-all; }
 </style>
