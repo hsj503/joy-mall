@@ -17,9 +17,33 @@ class ModelConfigurationTest {
     void defaultIsMockAndDifyStaysAvailable() {
         AiProperties defaults = new AiProperties();
         assertTrue(defaults.getProvider().isMockMode());
+        assertFalse(defaults.getVector().isEnabled());
         assertEquals(ProviderEnum.DIFY, defaults.getModel().getProvider());
         defaults.getProvider().setMockMode(false);
         assertDoesNotThrow(defaults::checkModel);
+    }
+
+    @Test
+    void vectorConfigOnlyAcceptsDedicatedLocalCollectionAndBoundedSettings() {
+        AiProperties props = bind(Map.of("ai.provider.mock-mode", "false", "ai.vector.enabled", "true",
+                "ai.vector.collection", "joymall_test", "ai.vector.embedding-port", "18084"));
+        AiProperties.Vector vector = props.getVector();
+        assertTrue(vector.isEnabled());
+        assertDoesNotThrow(props::checkModel);
+        vector.setCollection("other/points");
+        assertThrows(IllegalArgumentException.class, props::checkModel);
+        vector.setCollection("joymall_test");
+        vector.setQdrantPort(65536);
+        assertThrows(IllegalArgumentException.class, props::checkModel);
+        vector.setQdrantPort(6333);
+        vector.setMinScore(Double.NaN);
+        assertThrows(IllegalArgumentException.class, props::checkModel);
+        vector.setMinScore(0.5);
+        vector.setTimeoutMs(0);
+        assertThrows(IllegalArgumentException.class, props::checkModel);
+        vector.setTimeoutMs(1500);
+        vector.setSyncIntervalMs(1);
+        assertThrows(IllegalArgumentException.class, props::checkModel);
     }
 
     @Test

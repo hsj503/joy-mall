@@ -36,11 +36,36 @@ public class AiProperties {
     /** Provider 全局开关 */
     private Provider provider = new Provider();
     private Model model = new Model();
+    private Vector vector = new Vector();
 
     @PostConstruct
     void checkModel() {
+        if (!provider.isMockMode() && vector.isEnabled()) {
+            vector.validate();
+        }
         if (!provider.isMockMode() && model.getProvider() != ProviderEnum.DIFY) {
             model.validate();
+        }
+    }
+
+    /** 本机 BGE-M3 和 Qdrant。单独限制为回环端口，不复用生成模型的密钥及代理。 */
+    @Data
+    public static class Vector {
+        private boolean enabled;
+        private int embeddingPort = 18084;
+        private int qdrantPort = 6333;
+        private String collection = "joymall_products_bge_m3_v1";
+        private int timeoutMs = 1500;
+        private double minScore = 0.42;
+        private long syncIntervalMs = 60000;
+
+        private void validate() {
+            if (embeddingPort < 1 || embeddingPort > 65535 || qdrantPort < 1 || qdrantPort > 65535
+                    || collection == null || !collection.matches("joymall_[a-z0-9_]{1,64}")
+                    || timeoutMs < 1 || timeoutMs > 5000 || syncIntervalMs < 5000
+                    || !Double.isFinite(minScore) || minScore < 0 || minScore > 1) {
+                throw new IllegalArgumentException("请检查 ai.vector 的本机端口、集合名、分数和超时配置");
+            }
         }
     }
 

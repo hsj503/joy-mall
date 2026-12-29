@@ -60,8 +60,9 @@ class AiChatCatalogTest {
         RecallItem expensive = RecallItem.builder().skuId(9L).name("手机 B").price(BigDecimal.valueOf(6000)).build();
         when(products.searchByKeyword("手机", BigDecimal.valueOf(5000), 20)).thenReturn(List.of(phone));
         when(products.searchByKeyword("手机", null, 20)).thenReturn(List.of(expensive));
+        when(products.findPublishedByIds(List.of(8L, 9L))).thenReturn(List.of(phone, expensive));
         HybridSearchService hybrid = new HybridSearchServiceImpl(new KeywordRecallClient(web, properties, products),
-                mock(VectorStoreClient.class), properties);
+                mock(VectorStoreClient.class), properties, products);
         AiChatRequest request = json.readValue("""
                 {"question":"5000元以内的拍照手机","memberId":123,"catalogContext":"fake"}
                 """, AiChatRequest.class);
@@ -87,13 +88,83 @@ class AiChatCatalogTest {
     }
 
     @Test
+    void vectorOnlyRecallUsesTheSameVerifiedProductForDirectModelAndCard() throws Exception {
+        AiProperties properties = new AiProperties();
+        properties.getProvider().setMockMode(false);
+        ProductLookupMapper products = mock(ProductLookupMapper.class);
+        KeywordRecallClient keyword = mock(KeywordRecallClient.class);
+        VectorStoreClient vector = mock(VectorStoreClient.class);
+        String query = "地铁通勤想安静听歌";
+        when(vector.search(query, 20)).thenReturn(List.of(
+                new VectorStoreClient.VectorHit("44", "不可发送的向量原文", 0.92D),
+                new VectorStoreClient.VectorHit("45", "已下架", 0.90D)));
+        when(products.findPublishedByIds(List.of(44L, 45L))).thenReturn(List.of(
+                RecallItem.builder().skuId(44L).name("AirPods Pro 3 无线耳机").price(BigDecimal.valueOf(1899))
+                        .pic("card.jpg").subTitle("入耳式降噪耳机").stock(12).sale(40).build()));
+        HybridSearchService hybrid = new HybridSearchServiceImpl(keyword, vector, properties, products);
+        AiChatRequest request = new AiChatRequest();
+        request.setQuestion(query);
+
+        AiChatResponse response = new AiChatServiceImpl(gateway, hybrid, sessions, messages).chat(request);
+
+        assertTrue(response.getDegraded());
+        assertEquals("vector", response.getSearchSource());
+        assertEquals(1, response.getItems().size());
+        assertEquals(44L, response.getItems().get(0).getSkuId());
+        assertEquals("card.jpg", response.getItems().get(0).getPic());
+        assertEquals("vector", response.getItems().get(0).getSource());
+        assertEquals(json.readTree("""
+                {"items":[{"skuId":44,"name":"AirPods Pro 3 无线耳机","price":1899,"subTitle":"入耳式降噪耳机"}]}
+                """), json.readTree(captured().getCatalogContext()));
+    }
+
+    @Test
+    void emptyCatalogIsFinalEvenWhenAnUnrelatedPopularProductIsAvailable() throws Exception {
+        HybridSearchResult empty = new HybridSearchResult();
+        empty.setDegraded(true);
+        empty.setSource("empty_result");
+        String query = "推荐预算1000元以内的手机";
+        when(search.search(query, 3, 60)).thenReturn(empty);
+        AiChatRequest request = new AiChatRequest();
+        request.setQuestion(query);
+
+        AiChatResponse response = service.chat(request);
+
+        assertTrue(response.getItems().isEmpty());
+        assertEquals("empty_result", response.getSearchSource());
+        verify(search, never()).search(eq(""), anyInt(), anyInt());
+        assertEquals(json.readTree("{\"maxPrice\":1000,\"items\":[]}"), json.readTree(captured().getCatalogContext()));
+    }
+
+    @Test
+    void followUpPreservesBothPriceBoundsWithoutForwardingHistory() throws Exception {
+        AiChatSession session = new AiChatSession();
+        session.setMemberId(42L);
+        when(sessions.selectById(22L)).thenReturn(session);
+        when(messages.latestUserQuestion(22L)).thenReturn("只给家人买，预算3000到5000元的手机");
+        HybridSearchResult result = new HybridSearchResult();
+        result.setItems(List.of(HybridItem.builder().source("vector").skuId(2L).name("手机")
+                .catalogVerified(true).price(BigDecimal.TEN).build()));
+        when(search.search("3000 元以上5000 元以内手机 还有呢", 3, 60)).thenReturn(result);
+        AiChatRequest request = new AiChatRequest();
+        request.setSessionId(22L);
+        request.setMemberId(42L);
+        request.setQuestion("还有呢");
+        assertTrue(service.chat(request).getItems().isEmpty());
+        assertEquals(json.readTree("""
+                {"minPrice":3000,"maxPrice":5000,"items":[]}
+                """), json.readTree(captured().getCatalogContext()));
+    }
+
+    @Test
     void followUpUsesOnlyShoppingTermsAndNeverForwardsSessionHistory() throws Exception {
         AiChatSession session = new AiChatSession();
         session.setMemberId(42L);
         when(sessions.selectById(22L)).thenReturn(session);
         when(messages.latestUserQuestion(22L)).thenReturn("电话 13800000000，5000元以内的拍照手机");
         HybridSearchResult result = new HybridSearchResult();
-        result.setItems(List.of(HybridItem.builder().source("es").skuId(2L).name("手机").price(BigDecimal.TEN).build()));
+        result.setItems(List.of(HybridItem.builder().source("es").skuId(2L).name("手机")
+                .catalogVerified(true).price(BigDecimal.TEN).build()));
         when(search.search("5000 元以内拍照手机 再便宜点", 3, 60)).thenReturn(result);
         AiChatRequest request = new AiChatRequest();
         request.setSessionId(22L);
@@ -116,7 +187,7 @@ class AiChatCatalogTest {
         session.setMemberId(7L);
         when(sessions.selectById(22L)).thenReturn(session);
         HybridSearchResult result = new HybridSearchResult();
-        result.setItems(List.of(HybridItem.builder().skuId(1L).source("vector").name("文档").build(),
+        result.setItems(List.of(HybridItem.builder().skuId(1L).source("vector").name("文档").price(BigDecimal.TEN).build(),
                 HybridItem.builder().skuId(2L).source("both").name("[MOCK] 手机").build(),
                 HybridItem.builder().skuId(3L).source("keyword_search").name("热门兜底").build()));
         when(search.search("换一款", 3, 60)).thenReturn(result);
@@ -138,7 +209,9 @@ class AiChatCatalogTest {
     void boundedJsonKeepsOnlyWholeProductsInRankOrder() throws Exception {
         HybridSearchResult result = new HybridSearchResult();
         result.setItems(LongStream.rangeClosed(1, 20).mapToObj(id -> HybridItem.builder().skuId(id).source("both")
-                .name("手机".repeat(300)).subTitle("\"".repeat(1000)).price(BigDecimal.ONE).build()).toList());
+                .catalogVerified(true).name("手机".repeat(300)).subTitle("\"".repeat(1000))
+                .price(BigDecimal.ONE).build()).toList());
+        assertFalse(json.valueToTree(result.getItems().get(0)).has("catalogVerified"));
         when(search.search("手机", 20, 60)).thenReturn(result);
         AiChatRequest request = new AiChatRequest();
         request.setQuestion("手机");

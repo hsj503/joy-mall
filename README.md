@@ -7,6 +7,7 @@
   <a href="mall-app-web/README.md">桌面与手机界面</a>　·　
   <a href="scripts/README.md">本地启动</a>　·　
   <a href="mall-master/docs/phase-11.md">接入大模型</a>　·　
+  <a href="mall-master/docs/phase-12.md">向量检索</a>　·　
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
   <a href="mall-master/docs/performance-report.md">性能实测</a>
@@ -27,7 +28,15 @@
 
 ## 在本机体验
 
-**智能导购可以切换真实模型。** 选择 [DeepSeek Flash、OpenAI 兼容接口或 Claude](mall-master/docs/phase-11.md)，让模型根据商城检索到的商品回答。后台生成的标题、副标题和介绍可先预览，再填入对应字段。默认模拟模式无需密钥。
+**不用记商品名，也能问导购。** 输入“地铁通勤想安静听歌”，关键词没有命中，本地 [BGE-M3 和 Qdrant](mall-master/docs/phase-12.md) 找到 AirPods Pro 3。DeepSeek Flash 根据商城核实过的价格和参数说明推荐理由，点卡片就能选规格。
+
+<p align="center">
+  <a href="mall-master/docs/phase-12.md"><img src="docs/demo/hybrid-guide.png" width="285" alt="按 iPhone 17e 型号双路检索，商城价 4499 元"></a>
+  　<a href="mall-master/docs/phase-12.md"><img src="docs/demo/vector-guide.png" width="285" alt="地铁通勤听歌，语义召回 1899 元的 AirPods Pro 3"></a>
+</p>
+<p align="center"><sub>左图按型号双路命中，右图按使用场景仅向量命中。两次回答均由 DeepSeek Flash 生成。</sub></p>
+
+默认模拟模式无需密钥。选择 [DeepSeek Flash、OpenAI 兼容接口或 Claude](mall-master/docs/phase-11.md) 后，导购和后台商品文案可共用同一模型。后台生成的文案支持预览后填入。
 
 准备 JDK 17、Maven 3.9、Node.js 22、MySQL 8、Redis、RabbitMQ、MongoDB 和 Elasticsearch 7.17.3。先按[启动指南](scripts/README.md)配置环境变量、中间件、空数据库与开发索引。**已有数据库请跳过初始化**，基础 SQL 含删表语句。
 
@@ -67,6 +76,7 @@
 | [mall-admin-web](mall-admin-web) | Vue 3、Element Plus、Pinia 运营后台 | 5174 |
 | [mall-portal](mall-master/mall-portal) · [mall-admin](mall-master/mall-admin) | 会员交易、秒杀订单、运营管理 | 8085 · 8080 |
 | [mall-ai](mall-master/mall-ai) · [mall-search](mall-master/mall-search) | AI 网关、关键词索引、混合检索 | 8083 · 8081 |
+| [本地语义检索](mall-master/docs/phase-12.md) | 可选的 BGE-M3 嵌入服务与 Qdrant 向量库 | 18084 · 6333 |
 
 可编辑的 draw.io 源文件　[系统架构](docs/diagrams/architecture.drawio) · [智能导购](docs/diagrams/guide.drawio) · [限时秒杀](docs/diagrams/seckill.drawio)
 
@@ -80,7 +90,7 @@
 | [导购与检索](mall-master/docs/phase-8.md) | 关键词检索 P95 中位数 **94.584 ms**，混合检索 **258.748 ms** | 当时索引有 20 件商品，16 个客户端，3 轮，真实 ES、模拟向量 |
 | [故障演练](mall-master/docs/perf/raw/t08-audit.json) | **72 / 72** 次返回降级回答和商品卡 | 模拟空回答、本地 HTTP 503 和 8 秒超时 |
 
-真实向量库、基于外部语料的售后问答和标注集 `recall@10` 仍待接入与评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
+T12 完成了真实模型和向量检索的功能验证。上表沿用 T08 的模拟向量测试，真实向量性能尚未测量。基于外部语料的售后问答和标注集 `recall@10` 仍待接入与评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
 
 ## 项目来源
 

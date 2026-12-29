@@ -5,6 +5,7 @@ import com.macro.mall.ai.client.ModelClient;
 import com.macro.mall.ai.mapper.ProductLookupMapper;
 import com.macro.mall.ai.client.FastGPTClient;
 import com.macro.mall.ai.client.VectorStoreClient;
+import com.macro.mall.ai.client.QdrantClient;
 import com.macro.mall.ai.config.AiProperties;
 import com.macro.mall.ai.domain.AiCopyRequest;
 import com.macro.mall.ai.domain.AiCopyResponse;
@@ -178,7 +179,7 @@ class AiQaBoundaryTest {
     @Test
     void vectorMockModeShouldReturnMockHit() {
         WebClient webClient = mock(WebClient.class);
-        VectorStoreClient client = new VectorStoreClient(webClient, properties);
+        VectorStoreClient client = new VectorStoreClient(webClient, properties, mock(QdrantClient.class));
         assertTrue(client.search("q", 1).stream().anyMatch(h -> h.getText().contains("[MOCK]")));
         verifyNoInteractions(webClient);
     }
@@ -188,7 +189,7 @@ class AiQaBoundaryTest {
         properties.getProvider().setMockMode(false);
         DifyClient dify = new DifyClient(mock(WebClient.class), properties);
         FastGPTClient fastgpt = new FastGPTClient(mock(WebClient.class), properties);
-        VectorStoreClient vector = new VectorStoreClient(mock(WebClient.class), properties);
+        VectorStoreClient vector = new VectorStoreClient(mock(WebClient.class), properties, mock(QdrantClient.class));
         assertFalse(dify.health(), "空 Key 的 Dify 不应假健康");
         assertFalse(fastgpt.health(), "空 Key 的 FastGPT 不应假健康");
         assertTrue(vector.search("q", 1).isEmpty(), "空 datasetId 的向量召回应为空而非假数据");

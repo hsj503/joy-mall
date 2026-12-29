@@ -9,10 +9,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * 商品 DB 兜底查询：仅在 ES 无数据 / mock-mode 时使用，读取 mall 既有
- * pms_product 表（只读，不修改 mall-mbg 生成代码）。
- *
- * <p>返回真实商品 ID，保证 mock-mode 下推荐卡片仍可点进商品详情。</p>
+ * 只读查询 pms_product。检索通道中的 skuId 对应商品主键，不是库存表的 SKU 主键。
  */
 @Mapper
 public interface ProductLookupMapper {
@@ -21,6 +18,18 @@ public interface ProductLookupMapper {
     @Select("SELECT id AS skuId, name, sub_title AS subTitle FROM pms_product "
             + "WHERE id = #{productId} AND delete_status = 0")
     RecallItem findForCopy(@Param("productId") Long productId);
+
+    /** 两路候选合并后一次回查，禁止使用检索索引中的过期商品信息。 */
+    @Select("""
+            <script>
+            SELECT id AS skuId, name, pic, price, sale, stock, sub_title AS subTitle,
+                   product_category_name AS categoryName
+            FROM pms_product
+            WHERE delete_status = 0 AND publish_status = 1 AND id IN
+            <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+            </script>
+            """)
+    List<RecallItem> findPublishedByIds(@Param("ids") List<Long> ids);
 
     /**
      * 按关键词检索上架商品；关键词为空时按销量取热门商品。

@@ -40,10 +40,10 @@ graph TB
         SECURITY["mall-security JWT"]
         MBG["mall-mbg 只读依赖"]
     end
-    subgraph EXT["外部 AI 服务"]
-        DIFY["Dify"]
+    subgraph EXT["模型和检索服务"]
+        DIFY["直连模型或 Dify"]
         FASTGPT["FastGPT"]
-        VDB["向量库 Dify KB 或 Milvus Qdrant"]
+        VDB["本机 BGE-M3 与 Qdrant"]
     end
     subgraph MW["中间件"]
         REDIS["Redis 3.0.504"]
@@ -139,24 +139,23 @@ graph TB
 
 ## 4. 数据流
 
-### 4.1 A 线：AI 导购与混合检索（已实现，T03 落地）
+### 4.1 A 线的导购与混合检索
 
 ```mermaid
 flowchart LR
-    Q["用户问题"] --> GW["网关 限流与 8s 超时闸门"]
-    GW -->|正常| DIFY["意图识别与结构化输出"]
-    DIFY --> K["关键词召回 top20 经 esProduct recall 或 DB 兜底"]
-    DIFY --> V["向量召回 top20 mock 语义重排"]
-    K --> RRF["RRF 融合 k=60 加销量库存加权"]
-    V --> RRF
-    RRF --> OUT["AiChatResponse 或 HybridSearchResult 带 source degraded"]
-    GW -->|超时或异常| FB["一级降级 keyword_search 关键词召回 兜底不标 both"]
-    FB --> OUT
-    GW --> LOG["ai_call_log 每次调用必写"]
-    OUT --> FEED["POST ai feedback 回写 ai_search_feedback"]
+    Q["用户问题和选购条件"] --> K["关键词召回，ES 或 MySQL"]
+    Q --> V["本机 BGE-M3 与 Qdrant"]
+    K --> DB["合并候选 ID，回查上架商品"]
+    V --> DB
+    DB --> RRF["按条件筛选并按 RRF 融合"]
+    RRF --> OUT["混合检索结果和来源"]
+    RRF --> GW["导购网关，生成时限 8 秒"]
+    GW -->|正常| CHAT["回答和商品卡片"]
+    GW -->|异常| FB["本地话术和检索结果"]
+    GW --> LOG["调用日志"]
 ```
 
-> **T03 落地要点**：`GET /search/hybrid` 返回 `CommonResult<HybridSearchResult>`（含 `items / esCount / vectorCount / rrfK / source / degraded`），不是设计文档写的 `List<HybridItem>`；`POST /search/hybrid`、`POST /esProduct/recall`、`POST /ai/feedback` 为按任务书补充的接口。降级链已接上 T02 预留的 `FallbackEnum.KEYWORD_SEARCH`，**三态真实口径**：正常 `source=both`/`es`/`vector` + `degraded=false`；无关关键词 / 乱码 / `<script>` → `degraded=true` + `source=keyword_search`（`esCount=0`/`vectorCount=0`、兜底 `[MOCK] ...`、**绝不标 `both`**）；`empty_result` 仅 `mock-mode=false` 且 ES/DB 全空时可达、mock 下运行时不可达（见 §7.1）。通道细节保留在 `gatewaySource` / `searchSource`；`__provider_down__` 探针可在 mock 下触发 `AiGateway.chatFallback`。`mock-mode=true` 下关键词通道走 `pms_product` DB 兜底 + 演示候选池，向量通道用 `[MOCK]` 命中对同一候选池做语义重排，**无需 ES、无需任何真实凭证**。
+[模型网关](phase-11.md)与[向量检索](phase-12.md)可分别配置。默认模拟模式直接查 MySQL，使用演示候选与重排。开启真实检索后，商品向量由独立定时任务维护，查询不等待全量同步。模型收到本轮筛选后的商品资料，商品卡由商城生成。
 
 ### 4.2 B 线：秒杀下单（已实现部分）
 
@@ -231,11 +230,11 @@ flowchart LR
 - **问题**：本项目锁定 Elasticsearch 7.17.3（AGENT.md 明确禁止升级到 8.x），而 7.17 **没有原生 knn / dense_vector 近邻检索能力**。硬把向量塞进 ES 要么不可用，要么要靠 script-score 暴力计算，性能与可维护性都很差。
 - **选择**：把混合检索拆成两路，各做自己擅长的事：
   - **关键词路**：复用 `mall-search`，`GET` / `POST /esProduct/recall(keyword, topN=20)` 返回精简 `RecallItemDTO{skuId/name/price/pic/sale/stock/subTitle}`；mock 下另有 `pms_product` DB 兜底 + 演示候选池，**不强依赖 ES**；
-  - **语义 / 向量路**：`VectorStoreClient` 抽象，mock 下用 `[MOCK]` 向量命中对同一候选池做语义重排；真实通道默认 Dify 知识库 API，外接 Milvus / Qdrant 为可选（选型仍待明确）；
+  - **向量通道**使用 `VectorStoreClient`。模拟模式重排同一候选池，真实模式可启用本机 BGE-M3 与 Qdrant，未开启时保留原有 Dify 知识库配置。
   - **融合**：用 **RRF（Reciprocal Rank Fusion）** `score = Σ 1/(k + rank_i)`，`k=60`（设计文档 §4.1 与 AGENT.md Phase 4 一致），再按销量/库存做轻量加权；结果封装为 `HybridSearchResult{keyword, requestId, items, source, degraded, esCount, vectorCount, rrfK, message}`，Service 层 `List<HybridItem> hybridSearch(keyword, topN, k)` 签名仍保留可用。
 - **为什么选 RRF 而不是分数加权**：两路的原始分数**量纲完全不同**（ES 的 BM25 分 vs 向量余弦相似度），直接加权需要先做归一化、调参且对分布敏感。RRF 只依赖**排名**，不需要分数可比，也不需要训练，对异常分数鲁棒，是工业界混合检索的低成本默认方案。结果携带 `source(both / es / vector / keyword_search / empty_result)`，便于评估与前端解释。
 - **检索评估**　`POST /ai/feedback` 记录反馈，混合检索结果返回 `esCount` 与 `vectorCount`。计算 recall@10 仍需标注集和评估脚本。
-- **状态**：`已实现`（T03 落地：两路召回、RRF、HybridSearchResult、反馈回写、前端商品卡）；`recall@10` 评估脚本与真实向量库选型仍是 `design-ab.md` §8 的待明确项 / T05 规划。
+- [T12](phase-12.md) 已用现有商品验证双路与纯向量召回。标注集评估仍待完成。
 
 ### 5.6 为什么 AI 调用一律 8s 超时 + `degraded` / `source` 标记
 
@@ -271,7 +270,7 @@ flowchart LR
 | 统一 `mall:` key 前缀 | 原工程已有 `ums:` / `oms:` 等业务 key，统一前缀避免冲突、便于按前缀批量排查与清理；`RedisKey` 集中模板与 TTL，杜绝散落的字符串拼接 |
 | 一张 `ai_call_log` 按 `module` 区分 | A/B 两线共用埋点风格，不建多张日志表；`module` 取值 `chat/copy/search/reconcile/seckill`，压测时一条 SQL 就能统计全链路 |
 | 不引入 Redisson | 新版 Redisson 要求 Redis ≥ 5，本机是 **3.0.504**，不兼容。分布式锁改用 `RedisService + Lua` 自己实现，`SET key val NX EX sec`（2.6.12+ 支持），释放时用唯一随机 value + Lua 校验后删，防误删 |
-| 不升级 ES、不引入 Milvus SDK | ES 锁 7.17.3（AGENT.md 硬约束）；Milvus SDK 是 `可选`，默认走 Dify 知识库 API，避免为未验证的效果增加依赖 |
+| 检索依赖 | 保留 ES 7.17.3，用本机 HTTP 接口连接 BGE-M3 和 Qdrant，默认关闭向量服务 |
 | JDK 17，不能用 21 | JDK 21 下 `bcprov-jdk18on` 在 fat jar 内 JCE 验签失败（`JCE cannot authenticate the provider BC`），登录报 401。见 `phase-0.md` 踩坑 1 |
 | `mall-mbg` 禁改、`mall-security` 复用 | `mall-mbg` 是生成代码，手改会被下次生成覆盖；新增表 Mapper 放各模块自己的 `mapper` 包。JWT 已有成熟实现，重写只会引入不一致 |
 | 延迟关单不用插件、不轮询扫表 | 见 §5.4 |
@@ -341,19 +340,19 @@ flowchart LR
 |---|---|---|---|
 | 1 | §3.2 的接口清单 | T01~T05 接口全部落地；另按任务书补充 `POST /search/hybrid`、`POST /esProduct/recall`、`POST /ai/feedback`、`/ai/session/create`、`/admin/es/sync/product/{id}` | 含 `/admin/seckill/reconcile`、`/admin/ai/copy` 均已 `已实现`，可如实写为上线 |
 | 2 | §7.2 异常码为 `A0001/S0001` 字母码 | `AiErrorCode` 双轨：字母 `bizCode` + 数字 `code`（A 段 `10001+`、S 段 `20001+`）；T03 增补 `10004/A0004`（空 question）、`10005/A0005`（反馈参数非法）、`10006/A0006`（**仅**写入异常） | 因 `CommonResult.code` 是 `long` 做了兼容；`/ai/chat` / `/ai/feedback` / `/ai/search` 已移除 `@Valid` 改显式校验，不再被 `GlobalExceptionHandler → VALIDATE_FAILED(404)` 接管（`404` 仅留给空 keyword 校验），详见 §7.1 |
-| 3 | §7.3 降级链「Dify 异常 → 关键词搜索 → 空结果兜底」 | **三态真实口径**：正常 `source=both`/`es`/`vector` + `degraded=false`；一级降级（无关关键词 / 乱码 / `<script>`）→ `degraded=true` + `source=keyword_search`，`esCount=0`/`vectorCount=0`、兜底 `[MOCK] ...`、**绝不标 `both`**；二级 `empty_result` **仅 `mock-mode=false` 且 ES/DB 全空时可达，mock 下运行时不可达**。**T02 文案链 `AiGateway.generateCopy`** 仍是 `empty_result` 空结果占位；`source=fallback` 全仓 0 处 | 讲清两条链路降级深度不同 + mock 下看不到 `empty_result` 的边界，不要笼统说「都降级为关键词搜索」，详见 §7.1 |
+| 3 | §7.3 降级链 | 关键词与向量任一路无结果时标记 `degraded=true`。没有满足明确型号、预算的候选或商品回查失败时返回 `empty_result` | 通过 `gatewaySource` 和 `searchSource` 区分生成与检索 |
 | 4 | 类图 / 时序图中 `AiGateway.chat(...)` | T03 已落地完整导购编排（`POST /ai/chat`、会话、混合检索、降级），网关仍承担超时 / 降级 / 日志收口 | 讲「编排已落地、网关职责不变」即可，不要照图念方法签名 |
 | 5 | §3.2 `/portal/seckill/order` 出参「返回秒杀订单 id 或排队中」 | 实现统一返回 `0L` 且 message 为「排队中」，订单 id 由 Consumer 异步生成 | 结果靠 `/portal/seckill/result` 轮询；T03 未改动这一行为 |
 | 6 | §8 待确认项 #7「mall-ai 8083 与 8080/8081/8082 是否冲突」 | 实测 `mall-portal` 是 **8085**，`mall-search` 8081、`mall-demo` 8082、`mall-admin` 8080 | 端口无冲突，可直接并行启动 |
 | 7 | §7.5 MQ 表未写 `mall.ai.log.exchange` 的队列名 | `MqConstant.AI_LOG_QUEUE = "mall.ai.log.queue"`（注释说明由设计推导） | 属合理补全，非偏差 |
-| 8 | §2.7 前端文件清单 | 前端为**独立仓库**（`mall-app-web` / `mall-admin-web`），本仓库不含 `.vue` 源码 | 演示需切到对应前端仓库，或直接用后端接口演示 |
+| 8 | §2.7 前端文件清单 | 两个前端与后端一起维护在 JoyMall 仓库 | 从仓库根目录启动 |
 | 9 | 原版 README 声明 MySQL 5.7 / Redis 7.0 / MongoDB 5.0 / RabbitMQ 3.10.5 | 本机实测 8.0.46 / 3.0.504 / 9.0.9 / 3.13.7 | 以 `environment.md` 为准，逐项对照见 `readme-diff.md` |
 | 10 | §3.2 `/search/hybrid` 出参 `List<HybridItem>` | 返回 `CommonResult<HybridSearchResult>`：`{keyword, requestId, items, source, degraded, esCount, vectorCount, rrfK, message}`；Service 层 `List<HybridItem> hybridSearch(keyword, topN, k)` 签名仍保留 | T03 为做召回来源对比与 recall 评估包了一层结果对象，**不是字段删改** |
 | 11 | §3.2 只列 `GET` 的召回 / 混合检索接口；`AiChatRequest` 无 `memberId` | `POST /search/hybrid`（body `HybridSearchRequest{keyword, topN, rrfK}`）、`POST /esProduct/recall`、`POST /ai/feedback` 为按任务书补充；`AiChatRequest` 增加 `memberId` | 属「补充」而非改名，设计要求的字段全部保留 |
 | 12 | DTO 字段：`RecommendItemDTO{skuId, reason, score}`、`HybridItem{skuId, score, source}`、`AiChatResponse{sessionId, answer, items, source, degraded}` | 三者设计字段全部保留；另补 `name/price/pic/source`（供前端商品卡）、`HybridItem` 补 `name/price/pic/reason`、`AiChatResponse` 补 `provider/gatewaySource/searchSource/requestId` | 讲「保留设计 + 补可观测字段」，不要说改了契约 |
 | 13 | §2.7 写 `src/api/ai.js`；`help/index.vue` 标注为「修改」 | 前端实际是 TypeScript + `src/apis/`，落地为 `src/apis/ai.ts`、`src/composables/useAiChat.ts`；仓库原本没有帮助中心，故 `src/pages/help/index.vue` 是**新增**而非修改 | 以各前端仓库实际文件名为准；`.env` 新增 `VITE_AI_API_BASE_URL=http://localhost:8083` |
 | 14 | §3.2 `/portal/ai/chat` 描述为「透传 + 会话落库」 | `mall-portal` 用 RestTemplate 轻量转发到 `http://localhost:8083/ai/chat`（连接 2s / 读 8s），返回 `CommonResult<JsonNode>`；**会话与消息由 `mall-ai` 落库，portal 不落库** | 讲清聚合层只做转发与超时降级，避免说反 |
-| 15 | 原设计 §8 的外部依赖与待测项 | 向量通道未接入真实 Milvus / Qdrant。凭证与售后语料待提供 | 机器规格与本机秒杀结果见 [T07](phase-7.md)。持续容量及真实 AI 效果待测 |
+| 15 | 原设计 §8 的外部依赖与待测项 | [DeepSeek Flash](phase-11.md) 与 [BGE-M3、Qdrant](phase-12.md) 均已联调。售后语料待提供 | T08 的性能数据来自模拟向量，真实模型吞吐与召回率待测 |
 
 ### 7.1 最后一轮落地口径与建议级已知限制
 
@@ -361,10 +360,11 @@ flowchart LR
 
 | 态 | 触发 | 响应 |
 |---|---|---|
-| 正常 | 「拍照手机」等真实 query | `source=both`（或单路 `es` / `vector`）+ `degraded=false` + 真实 SKU（26/27/28/29/37，真实 name/price） |
+| 双路命中 | 开启本地向量后查询 `iPhone 17e` | `source=both`，`degraded=false` |
+| 单路命中 | 查询「地铁通勤想安静听歌」或关闭嵌入服务后查型号 | `source=vector` 或 `es`，`degraded=true` |
 | 一级降级（召回侧） | 无关关键词 / 乱码 / `<script>`，**`mock-mode` 下即可** | `degraded=true` + `source=keyword_search`，`esCount=0` / `vectorCount=0`，items 的 `source=keyword_search`、`reason="关键词召回降级，返回兜底推荐（非真实命中）"`，商品 `[MOCK] ...`（skuId 1005/1008/1006）；**兜底绝不标 `both`** |
 | 一级降级（Provider 侧探针） | `POST /ai/chat {"question":"手机 __provider_down__"}`，**`mock-mode` 下即可，无需凭证 / 不改配置 / 不发 HTTP** | 触发 `AiGateway.chatFallback`；`ai_call_log` 落 `module=chat, success=0, fallback=1, error_msg="AI返回内容为空"` |
-| 二级降级 | 仅 `mock-mode=false` 且 ES/DB 全空 | `empty_result` + `degraded=true`；**`mock-mode` 下运行时不可达** |
+| 无匹配 | 真实模式查询「iPhone 17e 预算3000元」 | `empty_result`，`degraded=true` |
 
 `source` 取值统一为 `both / es / vector / keyword_search / empty_result`（`AiSearchController` Javadoc 同口径），`source=fallback` 全仓已 0 处。正常 / 一级降级的通道细节保留在 `gatewaySource` / `searchSource`。
 
@@ -401,4 +401,4 @@ flowchart LR
 
 1. **正确性优先**：Lua 原子预扣 + 唯一索引 + `INSERT IGNORE` + 幂等 token 四层防超卖/防重复；Redis 故障时按「会不会产生错误数据」决定 fail-open / fail-close。
 2. **可用性优先**：AI 一律 8s 超时 + 降级标记 + 日志异步化；秒杀用 MQ 削峰把同步写变异步；任何增强能力失效都不穿透到交易链路。
-3. **工程克制**：不升级 Spring Boot / ES、不改 `mall-mbg`、不引入 Redisson 与 Milvus SDK、不装 MQ 插件、不轮询扫表、不编造凭证与压测数字 —— 在既有工程约束下用最小改动达成目标，本身就是架构能力。
+3. **工程约束**　保留现有 Spring Boot、Elasticsearch 和 `mall-mbg`。延迟关单使用 TTL 与死信交换机，商品向量由独立任务分页核对。

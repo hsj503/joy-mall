@@ -23,11 +23,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 向量召回客户端：默认走 Dify 知识库检索 API（ES 7.17 无原生 knn）。
- *
- * <p>设计文档中的 search 返回 List&lt;HybridItem&gt;，HybridItem 属于 T03 领域模型；
- * T02 先返回内部轻量命中项 VectorHit，T03 再映射为 HybridItem。Milvus/Qdrant 外接
- * 仅预留getDataSources()说明，当前不引入 SDK、不做实现。</p>
+ * 向量召回入口。优先使用显式启用的本机 BGE-M3 和 Qdrant，未启用时沿用 Dify。
  *
  * <p>mock-mode=true 返回一条 [MOCK] 命中，不发起真实 HTTP 请求。</p>
  */
@@ -38,11 +34,14 @@ public class VectorStoreClient {
 
     private final WebClient webClient;
     private final AiProperties properties;
+    private final QdrantClient qdrant;
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public VectorStoreClient(@Qualifier("aiWebClient") WebClient webClient, AiProperties properties) {
+    public VectorStoreClient(@Qualifier("aiWebClient") WebClient webClient, AiProperties properties,
+                             QdrantClient qdrant) {
         this.webClient = webClient;
         this.properties = properties;
+        this.qdrant = qdrant;
     }
 
     /**
@@ -57,8 +56,16 @@ public class VectorStoreClient {
             VectorHit hit = new VectorHit("[MOCK] sku", "[MOCK] vector hit", 0.8D);
             return Collections.singletonList(hit);
         }
+        if (qdrant.enabled()) {
+            try {
+                return qdrant.search(query, topN);
+            } catch (RuntimeException ex) {
+                // 不输出用户检索文本、响应体或地址。向量不可用时保留关键词通道。
+                LOGGER.warn("本机向量召回不可用，已降级 ({})", ex.getClass().getSimpleName());
+                return Collections.emptyList();
+            }
+        }
         if (properties.getDify().getDatasetId() == null || properties.getDify().getDatasetId().isEmpty()) {
-            LOGGER.warn("Dify datasetId 未配置，向量召回返回空结果");
             return Collections.emptyList();
         }
         Map<String, Object> body = new HashMap<>();
@@ -94,7 +101,7 @@ public class VectorStoreClient {
             }
             List<VectorHit> hits = new ArrayList<>();
             for (JsonNode node : dataNode) {
-                String id = node.path("id").asText(node.path("sku_id").asText(""));
+                String id = node.path("sku_id").asText(node.path("id").asText(""));
                 String text = node.path("text").asText(node.path("content").asText(""));
                 double score = node.path("score").asDouble(0D);
                 hits.add(new VectorHit(id, text, score));
@@ -106,11 +113,8 @@ public class VectorStoreClient {
         }
     }
 
-    /**
-     * 预留：未来外接 Milvus/Qdrant 时在此返回可选数据源清单，T02 不实现。
-     */
     public List<String> getDataSources() {
-        return Collections.singletonList("dify-knowledge-base");
+        return List.of("dify-knowledge-base", "qdrant");
     }
 
     /** 向量召回命中项，T03 可映射为 HybridItem */

@@ -9,6 +9,7 @@ import com.macro.mall.ai.domain.AiChatResponse;
 import com.macro.mall.ai.domain.AiChatSession;
 import com.macro.mall.ai.domain.HybridItem;
 import com.macro.mall.ai.domain.HybridSearchResult;
+import com.macro.mall.ai.domain.ProductSearchIntent;
 import com.macro.mall.ai.domain.RecommendItemDTO;
 import com.macro.mall.ai.enums.FallbackEnum;
 import com.macro.mall.ai.enums.ProviderEnum;
@@ -26,8 +27,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 智能导购编排实现。
@@ -48,10 +47,6 @@ public class AiChatServiceImpl implements AiChatService {
     private static final int DEFAULT_RRF_K = 60;
     private static final int MAX_TITLE_LENGTH = 120;
     private static final int MAX_CATALOG_LENGTH = 4096;
-    private static final Pattern MAX_PRICE = Pattern.compile(
-            "(?<!\\d)(\\d{1,6})(?:\\s*[元块])?\\s*(?:以?内|以下|封顶)|(?:预算|不超过|最多|上限)\\s*(\\d{1,6})(?!\\d)");
-    private static final Pattern CATEGORY = Pattern.compile(
-            "手机壳|手机|笔记本|电脑|平板|电视|相机|手表|耳机|服饰|鞋|箱包|家电|充电器");
     private static final long FALLBACK_SESSION_ID = 0L;
     private static final long ANONYMOUS_MEMBER_ID = 0L;
     private static final String ROLE_USER = "user";
@@ -87,8 +82,9 @@ public class AiChatServiceImpl implements AiChatService {
                 ? buildEffectiveQuery(question, sessionId) : question;
         saveMessage(sessionId, ROLE_USER, question, null);
 
-        HybridSearchResult hybrid = callHybridSearch(effectiveQuery, topN);
-        Catalog catalog = buildCatalog(effectiveQuery, hybrid, topN);
+        ProductSearchIntent intent = ProductSearchIntent.parse(effectiveQuery);
+        HybridSearchResult hybrid = callHybridSearch(effectiveQuery, intent, topN);
+        Catalog catalog = buildCatalog(intent, hybrid, topN);
         AiChatRequest gatewayRequest = new AiChatRequest();
         gatewayRequest.setQuestion(question);
         // 保留 Dify 原有 user 标识。直连模型仅接收当前问题与下方商品清单。
@@ -169,22 +165,20 @@ public class AiChatServiceImpl implements AiChatService {
     }
 
     /**
-     * 混合检索异常隔离 + 降级链：异常或 null 时先用关键词召回兜底（keyword_search），
-     * 召回也失败才回落 empty_result，绝不把异常抛到导购链路。
+     * 检索服务已处理无命中和回查失败，空结果不能再用热门商品覆盖。
+     * 只有服务异常或返回 null，并且没有指定型号或预算时才单独尝试一次兜底。
      */
-    private HybridSearchResult callHybridSearch(String keyword, int topN) {
+    private HybridSearchResult callHybridSearch(String keyword, ProductSearchIntent intent, int topN) {
         HybridSearchResult result = null;
         try {
             result = hybridSearchService.search(keyword, topN, DEFAULT_RRF_K);
         } catch (Exception e) {
             LOGGER.warn("混合检索异常，尝试关键词召回降级 keyword={}", keyword, e);
         }
-        if (result != null && result.getItems() != null && !result.getItems().isEmpty()) {
+        if (result != null && result.getItems() != null) {
             return result;
         }
-        // 混合检索返回空结果（empty_result / 异常 / null）时进入降级链第 1 级：
-        // 再显式走一次关键词召回兜底池，因此 keywordRecallFallback 在运行时可达。
-        HybridSearchResult keywordFallback = keywordRecallFallback(topN);
+        HybridSearchResult keywordFallback = intent.hasModelOrBudget() ? null : keywordRecallFallback(topN);
         if (keywordFallback != null) {
             return keywordFallback;
         }
@@ -280,11 +274,17 @@ public class AiChatServiceImpl implements AiChatService {
         try {
             String previous = aiChatMessageMapper.latestUserQuestion(sessionId);
             if (previous != null && !previous.trim().equals(question)) {
-                Matcher category = CATEGORY.matcher(previous);
-                if (category.find() && !CATEGORY.matcher(question).find()) {
-                    BigDecimal budget = maxPrice(question) == null ? maxPrice(previous) : null;
-                    return (budget == null ? "" : budget + " 元以内")
-                            + (previous.contains("拍照") ? "拍照" : "") + category.group() + " " + question;
+                String category = ProductSearchIntent.categoryOf(previous);
+                ProductSearchIntent current = ProductSearchIntent.parse(question);
+                if (category != null && current.category() == null && current.models().isEmpty()) {
+                    ProductSearchIntent prior = ProductSearchIntent.parse(previous);
+                    String bounds = "";
+                    if (current.minPrice() == null && current.maxPrice() == null) {
+                        if (prior.minPrice() != null) bounds += prior.minPrice() + " 元以上";
+                        if (prior.maxPrice() != null) bounds += prior.maxPrice() + " 元以内";
+                    }
+                    return bounds
+                            + (previous.contains("拍照") ? "拍照" : "") + category + " " + question;
                 }
             }
         } catch (Exception e) {
@@ -293,17 +293,13 @@ public class AiChatServiceImpl implements AiChatService {
         return question;
     }
 
-    private static BigDecimal maxPrice(String query) {
-        Matcher matcher = MAX_PRICE.matcher(query);
-        return matcher.find() ? new BigDecimal(matcher.group(1) != null ? matcher.group(1) : matcher.group(2)) : null;
-    }
-
     private record Catalog(String context, List<HybridItem> hits) {}
 
-    /** 仅提供公开的商品字段。向量文档可能使用派生 ID，热门兜底也不代表命中了本轮需求。 */
-    private Catalog buildCatalog(String query, HybridSearchResult result, int topN) {
+    /** 仅提供本轮回查过的商品公开字段。向量独立命中同样可用，热门兜底不进入清单。 */
+    private Catalog buildCatalog(ProductSearchIntent intent, HybridSearchResult result, int topN) {
         ObjectNode context = objectMapper.createObjectNode();
-        BigDecimal budget = maxPrice(query);
+        BigDecimal budget = intent.maxPrice();
+        if (intent.minPrice() != null) context.put("minPrice", intent.minPrice());
         if (budget != null) {
             context.put("maxPrice", budget);
         }
@@ -314,10 +310,11 @@ public class AiChatServiceImpl implements AiChatService {
             return new Catalog(context.toString(), hits);
         }
         for (HybridItem hit : result.getItems()) {
-            if (hit == null || hit.getSkuId() == null || hit.getSkuId() <= 0
-                    || !("es".equals(hit.getSource()) || "both".equals(hit.getSource()))
+            if (hit == null || !hit.isCatalogVerified() || hit.getSkuId() == null || hit.getSkuId() <= 0
+                    || !("es".equals(hit.getSource()) || "both".equals(hit.getSource()) || "vector".equals(hit.getSource()))
                     || hit.getName() == null || hit.getName().isBlank() || hit.getName().contains("[MOCK]")
-                    || (budget != null && (hit.getPrice() == null || hit.getPrice().compareTo(budget) > 0))) {
+                    || hit.getPrice() == null || (budget != null && hit.getPrice().compareTo(budget) > 0)
+                    || (intent.minPrice() != null && hit.getPrice().compareTo(intent.minPrice()) < 0)) {
                 continue;
             }
             ObjectNode item = objectMapper.createObjectNode();

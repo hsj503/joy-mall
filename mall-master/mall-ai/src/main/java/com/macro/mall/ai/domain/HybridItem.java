@@ -1,5 +1,6 @@
 package com.macro.mall.ai.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -45,4 +46,9 @@ public class HybridItem {
 
     @Schema(title = "推荐理由（由召回来源生成）")
     private String reason;
+
+    /** 仅供导购构建模型上下文，标记本轮已从上架商品表核实的命中。 */
+    @JsonIgnore
+    @Schema(hidden = true)
+    private boolean catalogVerified;
 }

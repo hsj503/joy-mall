@@ -4,23 +4,26 @@ import com.macro.mall.ai.client.KeywordRecallClient;
 import com.macro.mall.ai.client.VectorStoreClient;
 import com.macro.mall.ai.config.AiProperties;
 import com.macro.mall.ai.domain.HybridItem;
-import com.macro.mall.ai.enums.FallbackEnum;
 import com.macro.mall.ai.domain.HybridSearchResult;
+import com.macro.mall.ai.domain.ProductSearchIntent;
 import com.macro.mall.ai.domain.RecallItem;
+import com.macro.mall.ai.enums.FallbackEnum;
+import com.macro.mall.ai.mapper.ProductLookupMapper;
 import com.macro.mall.ai.service.HybridSearchService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
@@ -35,9 +38,8 @@ import java.util.regex.Pattern;
  * <ul>
  *   <li>关键词为空、向量有结果 → source=vector，degraded=true</li>
  *   <li>关键词有结果、向量为空 → source=es，degraded=true</li>
- *   <li>两路都为空 → 先降级为 {@link FallbackEnum#KEYWORD_SEARCH}（复用
- *       KeywordRecallClient → /esProduct/recall），保持 degraded=true</li>
- *   <li>关键词召回也失败 → 回落 {@link FallbackEnum#EMPTY_RESULT} 演示商品池，不抛异常</li>
+ *   <li>两路都为空且未指定型号或预算 → 尝试 {@link FallbackEnum#KEYWORD_SEARCH} 兜底池</li>
+ *   <li>无符合条件的上架商品或回查失败 → {@link FallbackEnum#EMPTY_RESULT}</li>
  *   <li>mock-mode → 不发真实 HTTP，走 DB 兜底/演示池 + 向量 mock 重排，仍产出可演示结果</li>
  * </ul>
  */
@@ -50,18 +52,23 @@ public class HybridSearchServiceImpl implements HybridSearchService {
     private static final int MAX_TOP_N = 50;
     private static final int DEFAULT_RRF_K = 60;
     private static final int MOCK_VECTOR_SIZE = 4;
-    private static final Pattern PRICE_PATTERN = Pattern.compile("(\\d{3,6})\\s*元?");
+    private static final double STRONG_MATCH = 0.50;
+    private static final double MAX_SCORE_GAP = 0.06;
+    private static final Pattern PRODUCT_ID = Pattern.compile("[1-9][0-9]{0,18}");
 
     private final KeywordRecallClient keywordRecallClient;
     private final VectorStoreClient vectorStoreClient;
     private final AiProperties properties;
+    private final ProductLookupMapper productLookup;
 
     public HybridSearchServiceImpl(KeywordRecallClient keywordRecallClient,
                                    VectorStoreClient vectorStoreClient,
-                                   AiProperties properties) {
+                                   AiProperties properties,
+                                   ProductLookupMapper productLookup) {
         this.keywordRecallClient = keywordRecallClient;
         this.vectorStoreClient = vectorStoreClient;
         this.properties = properties;
+        this.productLookup = productLookup;
     }
 
     @Override
@@ -80,43 +87,51 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         result.setRrfK(k);
         result.setRequestId(UUID.randomUUID().toString());
 
+        boolean mock = properties.getProvider().isMockMode();
+        ProductSearchIntent intent = ProductSearchIntent.parse(normalized);
         List<RecallItem> esHits;
         try {
-            esHits = applyIntent(keywordRecallClient.recall(normalized, RECALL_SIZE), normalized, limit);
+            esHits = keywordRecallClient.recall(normalized, RECALL_SIZE);
+            if (esHits == null) {
+                esHits = Collections.emptyList();
+            }
         } catch (Exception e) {
             LOGGER.warn("关键词召回通道异常，按空通道降级 keyword={}", normalized, e);
             esHits = Collections.emptyList();
         }
+        if (mock) {
+            esHits = orderByIntent(esHits, intent);
+        }
         List<RecallItem> vectorHits = vectorRecall(normalized, esHits);
-
-        boolean esDegraded = esHits.isEmpty();
-        boolean vectorDegraded = vectorHits.isEmpty();
-
+        boolean fallback = esHits.isEmpty() && vectorHits.isEmpty();
+        if (fallback && (mock || !intent.hasModelOrBudget())) {
+            esHits = keywordFallbackHits(normalized, limit);
+        }
+        if (!mock) {
+            // 向量、关键词与热门兜底都是候选 ID。两路只查一次，回查为空时不再放宽条件。
+            Map<Long, RecallItem> catalog = publishedProducts(esHits, vectorHits, intent);
+            esHits = orderByIntent(hydrate(esHits, catalog), intent);
+            if (properties.getVector().isEnabled()) {
+                vectorHits = relevantVectors(vectorHits, catalog);
+            }
+            vectorHits = orderByIntent(hydrate(vectorHits, catalog), intent);
+        }
         List<HybridItem> fused = rrfFusion(esHits, vectorHits, k);
         String source;
-        boolean degraded;
         if (fused.isEmpty()) {
-            // 降级链：真实召回无命中 → 显式调用兜底池（KEYWORD_SEARCH）→ 池也空才 EMPTY_RESULT。
-            // 兜底池结果一律 degraded=true，绝不冒充 source=both 的真实双路命中。
-            List<RecallItem> pool = keywordFallbackHits(normalized, limit);
-            if (!pool.isEmpty()) {
-                fused = rrfFusion(pool, Collections.emptyList(), k);
-                for (HybridItem item : fused) {
-                    item.setSource(FallbackEnum.KEYWORD_SEARCH.getCode());
-                    item.setReason("关键词召回降级，返回兜底推荐（非真实命中）");
-                }
-                source = FallbackEnum.KEYWORD_SEARCH.getCode();
-                LOGGER.warn("混合检索真实召回为空，降级为关键词召回兜底 source={} keyword={}",
-                        source, normalized);
-            } else {
-                source = FallbackEnum.EMPTY_RESULT.getCode();
-                LOGGER.warn("关键词召回兜底池也为空，回落空结果 keyword={}", normalized);
+            source = FallbackEnum.EMPTY_RESULT.getCode();
+        } else if (fallback) {
+            source = FallbackEnum.KEYWORD_SEARCH.getCode();
+            esHits = Collections.emptyList(); // 热门兜底不计入真实召回数
+            for (HybridItem item : fused) {
+                item.setSource(source);
+                item.setReason("关键词召回降级，返回兜底推荐（非真实命中）");
             }
-            degraded = true;
         } else {
-            source = esDegraded ? "vector" : (vectorDegraded ? "es" : "both");
-            degraded = esDegraded || vectorDegraded;
+            source = esHits.isEmpty() ? "vector" : (vectorHits.isEmpty() ? "es" : "both");
+            fused.forEach(item -> item.setCatalogVerified(!mock));
         }
+        boolean degraded = esHits.isEmpty() || vectorHits.isEmpty();
 
         List<HybridItem> items = fused.size() > limit
                 ? new ArrayList<>(fused.subList(0, limit)) : new ArrayList<>(fused);
@@ -128,6 +143,58 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         result.setVectorCount(vectorHits.size());
         result.setMessage(buildMessage(source, degraded, esHits.size(), vectorHits.size(), k));
         return result;
+    }
+
+    private Map<Long, RecallItem> publishedProducts(List<RecallItem> es, List<RecallItem> vector,
+                                                   ProductSearchIntent intent) {
+        Set<Long> ids = new LinkedHashSet<>();
+        for (List<RecallItem> channel : List.of(es, vector)) {
+            for (RecallItem hit : channel) {
+                if (hit != null && hit.getSkuId() != null && hit.getSkuId() > 0) {
+                    ids.add(hit.getSkuId());
+                }
+            }
+        }
+        if (ids.isEmpty()) {
+            return Map.of();
+        }
+        Map<Long, RecallItem> catalog = new LinkedHashMap<>();
+        try {
+            for (RecallItem row : productLookup.findPublishedByIds(List.copyOf(ids))) {
+                if (row != null && ids.contains(row.getSkuId()) && row.getName() != null
+                        && !row.getName().isBlank() && row.getPrice() != null && row.getPrice().signum() >= 0
+                        && intent.matches(row)) {
+                    catalog.put(row.getSkuId(), row);
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.warn("商品回查失败，丢弃未经核实的候选 type={}", e.getClass().getSimpleName());
+            return Map.of();
+        }
+        return catalog;
+    }
+
+    /** 保持每个通道的原始排名，剔除已删除、下架、重复或不符合本轮条件的商品。 */
+    private static List<RecallItem> hydrate(List<RecallItem> hits, Map<Long, RecallItem> catalog) {
+        return hits.stream().filter(Objects::nonNull).map(RecallItem::getSkuId).filter(Objects::nonNull).distinct()
+                .map(catalog::get).filter(Objects::nonNull).toList();
+    }
+
+    /** BGE-M3 余弦分按降序返回。以首个上架且满足选购条件的商品为基准，弱匹配只取首项。 */
+    private static List<RecallItem> relevantVectors(List<RecallItem> hits, Map<Long, RecallItem> catalog) {
+        List<RecallItem> selected = new ArrayList<>();
+        double floor = 0;
+        for (RecallItem hit : hits) {
+            if (!catalog.containsKey(hit.getSkuId()) || hit.getVectorScore() == null) continue;
+            double score = hit.getVectorScore();
+            if (selected.isEmpty()) {
+                floor = score - MAX_SCORE_GAP;
+            } else if (score < floor || score < STRONG_MATCH) {
+                break;
+            }
+            selected.add(hit);
+        }
+        return selected;
     }
 
     /**
@@ -189,14 +256,17 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         if (hits == null || hits.isEmpty()) {
             return;
         }
-        for (int i = 0; i < hits.size(); i++) {
-            RecallItem hit = hits.get(i);
-            if (hit == null || hit.getSkuId() == null) {
+        int rank = 0;
+        for (RecallItem hit : hits) {
+            if (hit == null || hit.getSkuId() == null || hit.getSkuId() <= 0) {
                 continue;
             }
             FusionAccumulator acc = accumulator.computeIfAbsent(
                     hit.getSkuId(), FusionAccumulator::new);
-            acc.score += 1.0D / (k + i + 1);
+            if (esChannel ? acc.inEs : acc.inVector) {
+                continue;
+            }
+            acc.score += 1.0D / (k + (double) ++rank);
             if (esChannel) {
                 acc.inEs = true;
                 acc.merge(hit);
@@ -210,7 +280,7 @@ public class HybridSearchServiceImpl implements HybridSearchService {
     }
 
     /**
-     * 轻量业务加权：销量带来最多 +5%、缺货 -2%；RRF 项始终主导排序。
+     * 轻量业务加权：销量带来最多 +0.2%、缺货 -0.1%；RRF 项始终主导排序。
      * 无销量/库存字段时返回 1.0，保证纯 RRF 结果可精确复现。
      */
     private double businessWeight(FusionAccumulator acc) {
@@ -232,8 +302,8 @@ public class HybridSearchServiceImpl implements HybridSearchService {
 
     /**
      * 向量召回：mock-mode 使用 VectorStoreClient 的 [MOCK] 命中作为开关，
-     * 对同一候选池做逆序语义重排以演示跨通道重叠与 source=both；
-     * 真实模式解析 VectorHit.id 中的 SKU ID。
+     * 对同一候选池做语义重排以演示跨通道重叠与 source=both；
+     * 真实模式仅接收规范的正整数商品 ID，不解析文档文本或从文档 ID 派生商品。
      */
     private List<RecallItem> vectorRecall(String keyword, List<RecallItem> esHits) {
         List<VectorStoreClient.VectorHit> raw;
@@ -258,91 +328,31 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         }
 
         List<RecallItem> items = new ArrayList<>();
-        for (int i = 0; i < raw.size(); i++) {
-            VectorStoreClient.VectorHit hit = raw.get(i);
-            if (hit == null) {
+        for (VectorStoreClient.VectorHit hit : raw) {
+            if (hit == null || hit.getId() == null || !PRODUCT_ID.matcher(hit.getId()).matches()) {
                 continue;
             }
-            RecallItem item = RecallItem.builder()
-                    .skuId(resolveSkuId(hit.getId(), keyword, i))
-                    .name(truncate(hit.getText(), 60))
-                    .price(null)
-                    .pic("")
-                    .sale(null)
-                    .stock(null)
-                    .subTitle("语义向量召回")
-                    .build();
-            items.add(item);
+            try {
+                items.add(RecallItem.builder().skuId(Long.parseLong(hit.getId())).vectorScore(hit.getScore()).build());
+            } catch (NumberFormatException ignored) {
+                // 超过 BIGINT 正数范围。
+            }
         }
         return items;
     }
 
-    /**
-     * 会话上下文意图：识别「更便宜 / 低价 / 预算 N 元」，对关键词通道候选
-     * 按价格升序重排（RRF 依赖排名，因此重排即等价于会话追问重新推荐）。
-     */
-    private List<RecallItem> applyIntent(List<RecallItem> hits, String keyword, int topN) {
-        if (hits == null || hits.isEmpty()) {
-            return Collections.emptyList();
+    /** 真实商品已经按预算过滤。演示模式仍保留原来的预算内优先、预算外补齐。 */
+    private static List<RecallItem> orderByIntent(List<RecallItem> hits, ProductSearchIntent intent) {
+        if (intent.cheaper()) {
+            return hits.stream().sorted(Comparator.comparing(RecallItem::getPrice,
+                            Comparator.nullsLast(Comparator.naturalOrder()))
+                    .thenComparing(RecallItem::getSkuId)).toList();
         }
-        BigDecimal maxPrice = parseMaxPrice(keyword);
-        boolean cheaper = keyword.contains("便宜") || keyword.contains("低价")
-                || keyword.contains("性价比");
-        if (maxPrice == null && !cheaper) {
-            return new ArrayList<>(hits);
+        if (intent.maxPrice() != null) {
+            return hits.stream().sorted(Comparator.comparing(item -> item.getPrice() != null
+                    && item.getPrice().compareTo(intent.maxPrice()) > 0)).toList();
         }
-
-        // 预算内优先、预算外补齐，保证「2000元以内」也有足够商品卡；
-        // 追问「再便宜点」时两段都按价格升序，实现基于会话上下文的重新排序。
-        List<RecallItem> withinBudget = new ArrayList<>();
-        List<RecallItem> overBudget = new ArrayList<>();
-        for (RecallItem item : hits) {
-            boolean over = maxPrice != null && item.getPrice() != null
-                    && item.getPrice().compareTo(maxPrice) > 0;
-            (over ? overBudget : withinBudget).add(item);
-        }
-        if (cheaper) {
-            withinBudget.sort(priceComparator());
-            overBudget.sort(priceComparator());
-        }
-        List<RecallItem> list = new ArrayList<>(withinBudget);
-        list.addAll(overBudget);
-        return list;
-    }
-
-    private static Comparator<RecallItem> priceComparator() {
-        return Comparator.comparing(RecallItem::getPrice,
-                        Comparator.<BigDecimal>nullsLast(Comparator.<BigDecimal>naturalOrder()))
-                .thenComparing(RecallItem::getSkuId,
-                        Comparator.<Long>nullsLast(Comparator.<Long>naturalOrder()));
-    }
-
-    private static BigDecimal parseMaxPrice(String keyword) {
-        Matcher matcher = PRICE_PATTERN.matcher(keyword);
-        if (!matcher.find()) {
-            return null;
-        }
-        try {
-            BigDecimal value = new BigDecimal(matcher.group(1));
-            return value.compareTo(new BigDecimal("100")) >= 0 ? value : null;
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    private static Long resolveSkuId(String id, String keyword, int index) {
-        if (id != null) {
-            Matcher matcher = Pattern.compile("\\d+").matcher(id);
-            if (matcher.find()) {
-                try {
-                    return Long.parseLong(matcher.group());
-                } catch (NumberFormatException ignored) {
-                    // 落到下面的确定性派生
-                }
-            }
-        }
-        int hash = (keyword == null ? 0 : keyword.hashCode()) + index * 7;
-        return 1000L + Math.floorMod(hash, 900);
+        return hits;
     }
 
     private static String reasonOf(String source) {
@@ -365,13 +375,6 @@ public class HybridSearchServiceImpl implements HybridSearchService {
 
     private static String nullToEmpty(String value) {
         return value == null ? "" : value;
-    }
-
-    private static String truncate(String value, int maxLength) {
-        if (value == null) {
-            return "";
-        }
-        return value.length() <= maxLength ? value : value.substring(0, maxLength);
     }
 
     private static int normalizeTopN(int topN) {

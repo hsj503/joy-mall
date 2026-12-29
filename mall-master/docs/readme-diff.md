@@ -22,15 +22,15 @@
 | 能力域 | 原版 mall | 改造后（A+B） | 状态 |
 |---|---|---|---|
 | AI 网关 | 无 | `AiGateway` 统一收口：用户级限流、8s 超时闸门、异常与超时统一降级、`degraded` + `source` 标记、调用日志埋点 | `已实现` |
-| AI Provider 接入 | 无 | `DifyClient` / `FastGPTClient` / `VectorStoreClient` 通过配置读取地址与凭证 | 已实现客户端，外部真实服务待验证 |
+| AI Provider 接入 | 无 | [多厂商与 OpenAI 兼容接口](phase-11.md)，保留 Dify 和 FastGPT 客户端 | DeepSeek Flash 已实测，其他直连厂商仅验证协议 |
 | AI 健康检查 | 无 | `GET /ai/health`，mock 下返回 `MOCK` 状态 | `已实现` |
 | AI 商品文案 | 无 | 后台通过 `POST /admin/ai/copy` 获取可编辑文案。T06 起，内部 `/ai/copy` 校验服务间密钥 | `已实现` |
 | AI 调用日志 | 无 | `ai_call_log` 一张表按 `module` 区分，A/B 两线共用；MQ 异步落库 + 故障同步兜底 | `已实现` |
 | 无凭证演示 | 无 | `ai.provider.mock-mode=true`，客户端返回带 `[MOCK]` 标记的结构化数据，仍走完整网关链路 | `已实现` |
 | 智能导购 / 上下文追问 | 无 | `POST /ai/chat` 意图识别 → 两路召回 → schema 校验 → 会话落库 → 商品卡；响应带 `source / degraded / provider / gatewaySource / searchSource / requestId`；复用 `sessionId` 追问重排 | `已实现` |
-| 混合检索 | 仅 ES 关键词搜索 | 关键词召回（`/esProduct/recall`）+ 向量召回，`RRF` 融合（`k=60`），`GET/POST /search/hybrid` 返回 `HybridSearchResult`（带 `esCount / vectorCount / rrfK / source`） | `已实现` |
+| 混合检索 | 仅 ES 关键词搜索 | 关键词召回与 [BGE-M3 + Qdrant](phase-12.md) 按商品 ID 回查上架状态、价格和条件，再由 RRF 融合 | 已在本机验证 |
 | 检索反馈回写 | 无 | `POST /ai/feedback` 写 `ai_search_feedback`，`action` 限 `view/cart/buy` | `已实现` |
-| 降级链接入关键词搜索 | 无 | 三态：正常 `source=both`/`es`/`vector` + `degraded=false`；无关关键词 / 乱码 / `<script>` → `degraded=true` + `source=keyword_search`（`esCount=0`/`vectorCount=0`、兜底 `[MOCK] ...`、绝不标 `both`）；`empty_result` 仅 `mock-mode=false` 且 ES/DB 全空可达、mock 下运行时不可达。`__provider_down__` 探针可在 mock 下触发 `AiGateway.chatFallback` | `已实现` |
+| 检索降级 | 无 | `GET/POST /search/hybrid` 区分双路 `both`、单路 `es` 或 `vector`、兜底 `keyword_search` 和无匹配 `empty_result`。导购通过 `gatewaySource` 与 `searchSource` 分开标记生成与检索 | 已验证嵌入中断后关键词可用，恢复后双路自动生效 |
 | 售后知识库问答 | 帮助中心静态内容 | 接入 FastGPT 知识库并保留引用溯源 | 规划中（需外部语料/凭证） |
 | 秒杀库存扣减 | 无秒杀（仅普通下单同步扣库存） | **Redis Lua 原子预扣**（读库存 / 判断 / 扣减 / 用户去重一次完成），返回码 `1/0/-1/-2/-3` | `已实现` |
 | 库存值归一化 | 无 | Lua 用 `SET KEYS[1] tostring(stock-count)` 写回纯数字，规避 Jackson 带引号值导致 `DECRBY` 报错 | `已实现`（缺陷修复） |
@@ -44,7 +44,7 @@
 | 商品详情多级缓存 | 无 | Caffeine → Redis → 互斥锁 → DB。T06 起缓存商品静态属性，库存单独读取。锁不进入 Lua 预扣路径 | `已实现` |
 | 后台对账看板 / 文案按钮 | 无 | 活动管理页可进入对账看板，商品编辑页使用当前商品生成可编辑文案 | `已实现`（T05） |
 | 检索效果评估 | 无 | `ai_search_feedback` 表 + 纯 ES 基线 vs 混合检索 `recall@10` 对比 | 评估脚本待明确，数值 `TODO` |
-| 压测报告 | 无 | [本机秒杀与复测](phase-7.1.md)、[导购与检索](phase-8.md)、[原始结果与口径](performance-report.md) | 持续容量、真实 AI 与召回率待验收 |
+| 压测报告 | 无 | [本机秒杀与复测](phase-7.1.md)、[导购与检索](phase-8.md)、[原始结果与口径](performance-report.md) | 持续容量、真实 AI 性能与召回率待验收 |
 
 ---
 
@@ -173,4 +173,4 @@
 | 演示 | 无 | [三分钟视频](../../docs/demo/joymall.mp4)、[演示指南](demo-script.md) |
 | 技术文档 | 无 | [功能与验证记录索引](portfolio.md) |
 
-引用性能数字时请同时说明[实测环境、负载和数据集](performance-report.md)。持续容量、外部 AI 服务和 recall@10 仍待验证。
+引用性能数字时请同时说明[实测环境、负载和数据集](performance-report.md)。持续容量、外部 AI 性能和 recall@10 仍待验证。

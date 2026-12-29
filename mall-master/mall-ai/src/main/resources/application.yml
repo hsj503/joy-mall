@@ -7,6 +7,14 @@ ai:
     base-url: ${MALL_AI_BASE_URL:}
     api-key: ${MALL_AI_MODEL_KEY:}
     max-tokens: ${MALL_AI_MAX_TOKENS:384}
+  vector:
+    enabled: ${MALL_AI_VECTOR_ENABLED:false}
+    embedding-port: ${MALL_AI_EMBEDDING_PORT:18084}
+    qdrant-port: ${MALL_AI_QDRANT_PORT:6333}
+    collection: ${MALL_AI_VECTOR_COLLECTION:joymall_products_bge_m3_v1}
+    timeout-ms: ${MALL_AI_VECTOR_TIMEOUT_MS:1500}
+    min-score: ${MALL_AI_VECTOR_MIN_SCORE:0.42}
+    sync-interval-ms: ${MALL_AI_VECTOR_SYNC_MS:60000}
 
 spring:
   application:

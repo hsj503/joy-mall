@@ -54,7 +54,7 @@ class HybridSearchDegradationTest {
         properties.getProvider().setMockMode(true);
         keywordRecallClient = new KeywordRecallClient(WebClient.builder().build(), properties,
                 productLookupMapper);
-        service = new HybridSearchServiceImpl(keywordRecallClient, vectorStoreClient, properties);
+        service = new HybridSearchServiceImpl(keywordRecallClient, vectorStoreClient, properties, productLookupMapper);
         when(productLookupMapper.searchByKeyword(any(), any(), anyInt()))
                 .thenReturn(Collections.emptyList());
         when(vectorStoreClient.search(anyString(), anyInt())).thenReturn(Collections.emptyList());
