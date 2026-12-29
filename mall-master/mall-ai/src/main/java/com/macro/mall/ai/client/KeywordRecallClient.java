@@ -40,6 +40,9 @@ public class KeywordRecallClient {
     private static final Logger LOGGER = LoggerFactory.getLogger(KeywordRecallClient.class);
     private static final int MAX_LIMIT = 50;
     private static final String CHAT_SOURCE = "es";
+    // 在中文问句中优先提取「iPhone 17e」一类带数字的具体型号，避免回退成无关的品类热门商品。
+    private static final java.util.regex.Pattern MODEL_NAME = java.util.regex.Pattern.compile(
+            "(?i)[a-z][a-z0-9-]{1,24}(?:[ \\t]+[a-z0-9-]{1,24}){0,4}");
     /** 从自然语言中提取的品类词，用于 DB 兜底 LIKE 检索 */
     private static final List<String> CATEGORY_TOKENS = List.of(
             "手机", "电脑", "笔记本", "平板", "电视", "相机", "手表", "耳机",
@@ -212,6 +215,16 @@ public class KeywordRecallClient {
             return candidates;
         }
         candidates.add(keyword);
+        java.util.regex.Matcher model = MODEL_NAME.matcher(keyword);
+        while (model.find() && candidates.size() < 4) {
+            String name = model.group();
+            if (name.chars().anyMatch(Character::isDigit) && !candidates.contains(name)) {
+                candidates.add(name);
+            }
+        }
+        if (candidates.size() > 1) {
+            return candidates;
+        }
         for (String category : CATEGORY_TOKENS) {
             if (!keyword.equals(category) && keyword.contains(category)) {
                 candidates.add(category);

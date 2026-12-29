@@ -17,6 +17,11 @@ import java.util.List;
 @Mapper
 public interface ProductLookupMapper {
 
+    /** 后台编辑页传入 pms_product.id。允许为已保存的草稿生成文案，不读取内部备注。 */
+    @Select("SELECT id AS skuId, name, sub_title AS subTitle FROM pms_product "
+            + "WHERE id = #{productId} AND delete_status = 0")
+    RecallItem findForCopy(@Param("productId") Long productId);
+
     /**
      * 按关键词检索上架商品；关键词为空时按销量取热门商品。
      *

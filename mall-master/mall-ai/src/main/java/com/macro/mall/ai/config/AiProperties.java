@@ -1,8 +1,16 @@
 package com.macro.mall.ai.config;
 
+import com.macro.mall.ai.enums.ProviderEnum;
+import jakarta.annotation.PostConstruct;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
+
+import java.net.URI;
+import java.util.Set;
 
 /**
  * AI 线配置绑定，前缀为 ai。
@@ -18,7 +26,7 @@ import org.springframework.stereotype.Component;
  *     app-id: ""
  * </pre>
  * mock-mode=true 时所有 Provider 客户端返回结构化假数据，仍走网关/降级/日志链路；
- * 用户提供真实 Key 后把 mock-mode 改为 false 并填入 api-key/app-id 即可，无需改代码。</p>
+ * 非模拟模式通过 ai.model.provider 选择原有 Dify 或直连模型。</p>
  */
 @Data
 @Component
@@ -27,6 +35,65 @@ public class AiProperties {
 
     /** Provider 全局开关 */
     private Provider provider = new Provider();
+    private Model model = new Model();
+
+    @PostConstruct
+    void checkModel() {
+        if (!provider.isMockMode() && model.getProvider() != ProviderEnum.DIFY) {
+            model.validate();
+        }
+    }
+
+    /** 密钥只在服务端读取。不要生成包含字段的 toString。 */
+    @Getter
+    @Setter
+    public static class Model {
+        private ProviderEnum provider = ProviderEnum.DIFY;
+        private String baseUrl = "";
+        private String apiKey = "";
+        private String name = "";
+        private int maxTokens = 384;
+
+        public String getBaseUrl() {
+            String base = baseUrl == null || baseUrl.isBlank() ? provider.getDefaultBaseUrl() : baseUrl.trim();
+            return base == null ? "" : base.replaceFirst("/+$", "");
+        }
+
+        public String getName() {
+            if (name != null && !name.isBlank()) return name.trim();
+            return provider == ProviderEnum.DEEPSEEK ? "deepseek-flash" : "";
+        }
+
+        public void validate() {
+            if (provider == null || !provider.isDirectModel()) {
+                throw new IllegalArgumentException("请选择受支持的 ai.model.provider");
+            }
+            if (getName().isEmpty() || maxTokens < 1 || maxTokens > 4096) {
+                throw new IllegalArgumentException("需要模型名，输出 token 上限应在 1 到 4096 之间");
+            }
+            URI uri;
+            try {
+                uri = URI.create(getBaseUrl());
+            } catch (IllegalArgumentException ex) {
+                throw new IllegalArgumentException("无效的模型地址");
+            }
+            boolean local = uri.getHost() != null &&
+                    Set.of("127.0.0.1", "localhost", "[::1]").contains(uri.getHost());
+            if (uri.getHost() == null || uri.getUserInfo() != null || uri.getQuery() != null
+                    || uri.getFragment() != null || uri.getPort() > 65535 || uri.getPort() == 0
+                    || !("https".equals(uri.getScheme()) || local && "http".equals(uri.getScheme()))) {
+                throw new IllegalArgumentException("模型地址须为 HTTPS 或回环地址，且不能包含凭据、查询或片段");
+            }
+            if (apiKey == null || apiKey.isBlank()) {
+                if (!(local && provider == ProviderEnum.OPENAI_COMPATIBLE)) {
+                    throw new IllegalArgumentException("请在服务端配置模型密钥 MALL_AI_MODEL_KEY");
+                }
+            } else if (apiKey.chars().anyMatch(c -> c < 33 || c > 126)) {
+                throw new IllegalArgumentException("模型密钥包含不支持的字符");
+            }
+        }
+    }
+
     /** Dify 工作流/知识库配置 */
     private Dify dify = new Dify();
     /** FastGPT 知识库配置 */
@@ -48,6 +115,7 @@ public class AiProperties {
     public static class Dify {
         private String baseUrl = "http://localhost:8000/v1";
         /** 由用户提供，禁止硬编码 */
+        @ToString.Exclude
         private String apiKey = "";
         /** 由用户提供，禁止硬编码 */
         private String appId = "";
@@ -61,6 +129,7 @@ public class AiProperties {
     public static class FastGpt {
         private String baseUrl = "http://localhost:3000/api";
         /** 由用户提供，禁止硬编码 */
+        @ToString.Exclude
         private String apiKey = "";
         /** 由用户提供，禁止硬编码 */
         private String appId = "";

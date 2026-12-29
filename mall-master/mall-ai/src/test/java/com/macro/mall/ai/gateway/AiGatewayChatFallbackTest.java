@@ -1,6 +1,8 @@
 package com.macro.mall.ai.gateway;
 
 import com.macro.mall.ai.client.DifyClient;
+import com.macro.mall.ai.client.ModelClient;
+import com.macro.mall.ai.mapper.ProductLookupMapper;
 import com.macro.mall.ai.client.FastGPTClient;
 import com.macro.mall.ai.client.VectorStoreClient;
 import com.macro.mall.ai.config.AiProperties;
@@ -49,7 +51,8 @@ class AiGatewayChatFallbackTest {
         properties.getProvider().setMockMode(true);
         properties.getTimeout().setGatewayMs(2000);
         gateway = new AiGateway(difyClient, fastGPTClient, vectorStoreClient,
-                aiCallLogService, properties);
+                aiCallLogService, properties,
+                org.mockito.Mockito.mock(ModelClient.class), org.mockito.Mockito.mock(ProductLookupMapper.class));
         when(difyClient.chatMessages(anyString(), anyString()))
                 .thenReturn("{\"data\":{\"outputs\":{\"answer\":\"[MOCK] 正常话术\"}}}");
     }

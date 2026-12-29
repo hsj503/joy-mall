@@ -1,6 +1,8 @@
 package com.macro.mall.ai.service.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.macro.mall.ai.domain.AiChatMessage;
 import com.macro.mall.ai.domain.AiChatRequest;
 import com.macro.mall.ai.domain.AiChatResponse;
@@ -20,15 +22,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 智能导购编排实现。
  *
- * <p>链路：会话创建/续接 → 历史上下文构造检索词 → AiGateway 生成话术
- * （8s 超时/降级/日志）→ HybridSearchService 产出推荐商品 →
+ * <p>链路：会话创建/续接 → 构造检索词 → HybridSearchService 产出推荐商品 →
+ * AiGateway 根据本轮候选生成话术（8s 超时/降级/日志）→
  * 用户与助手消息落库 → 透传 degraded/source。</p>
  *
  * <p>所有外部依赖均做异常隔离：MySQL 不可用、网关异常、检索异常都不会
@@ -42,6 +47,11 @@ public class AiChatServiceImpl implements AiChatService {
     private static final int MAX_TOP_N = 20;
     private static final int DEFAULT_RRF_K = 60;
     private static final int MAX_TITLE_LENGTH = 120;
+    private static final int MAX_CATALOG_LENGTH = 4096;
+    private static final Pattern MAX_PRICE = Pattern.compile(
+            "(?<!\\d)(\\d{1,6})(?:\\s*[元块])?\\s*(?:以?内|以下|封顶)|(?:预算|不超过|最多|上限)\\s*(\\d{1,6})(?!\\d)");
+    private static final Pattern CATEGORY = Pattern.compile(
+            "手机壳|手机|笔记本|电脑|平板|电视|相机|手表|耳机|服饰|鞋|箱包|家电|充电器");
     private static final long FALLBACK_SESSION_ID = 0L;
     private static final long ANONYMOUS_MEMBER_ID = 0L;
     private static final String ROLE_USER = "user";
@@ -73,23 +83,31 @@ public class AiChatServiceImpl implements AiChatService {
         Long memberId = request.getMemberId() == null ? ANONYMOUS_MEMBER_ID : request.getMemberId();
 
         Long sessionId = resolveSession(request.getSessionId(), memberId, question);
-        String effectiveQuery = sessionId.equals(request.getSessionId())
+        String effectiveQuery = sessionId > 0 && sessionId.equals(request.getSessionId())
                 ? buildEffectiveQuery(question, sessionId) : question;
         saveMessage(sessionId, ROLE_USER, question, null);
 
-        AiChatResponse gatewayResponse = callGateway(request);
         HybridSearchResult hybrid = callHybridSearch(effectiveQuery, topN);
-        List<RecommendItemDTO> items = toRecommendItems(hybrid.getItems(), topN);
+        Catalog catalog = buildCatalog(effectiveQuery, hybrid, topN);
+        AiChatRequest gatewayRequest = new AiChatRequest();
+        gatewayRequest.setQuestion(question);
+        // 保留 Dify 原有 user 标识。直连模型仅接收当前问题与下方商品清单。
+        gatewayRequest.setMemberId(request.getMemberId());
+        gatewayRequest.setCatalogContext(catalog.context());
+        AiChatResponse gatewayResponse = callGateway(gatewayRequest);
+        ProviderEnum provider = ProviderEnum.fromCode(gatewayResponse.getProvider());
+        boolean direct = provider != null && provider.isDirectModel();
+        List<RecommendItemDTO> items = toRecommendItems(direct ? catalog.hits() : hybrid.getItems(), topN);
 
         boolean degraded = Boolean.TRUE.equals(gatewayResponse.getDegraded())
-                || Boolean.TRUE.equals(hybrid.getDegraded());
+                || Boolean.TRUE.equals(hybrid.getDegraded()) || (direct && items.isEmpty());
         // §7.3 降级链：Dify 异常 → 关键词搜索(/esProduct/recall, keyword_search)
         // → 空结果兜底(empty_result)。degraded=true 时统一透传预留枚举值，
         // 通道级细节保留在 gatewaySource / searchSource 供前端与压测识别。
         String source = !degraded ? hybrid.getSource()
                 : (items.isEmpty() ? FallbackEnum.EMPTY_RESULT.getCode()
                         : FallbackEnum.KEYWORD_SEARCH.getCode());
-        String answer = composeAnswer(gatewayResponse, items, degraded);
+        String answer = direct ? gatewayResponse.getAnswer() : composeAnswer(gatewayResponse, items, degraded);
         saveMessage(sessionId, ROLE_ASSISTANT, answer, toSkuIdsJson(items));
 
         response.setSessionId(sessionId);
@@ -141,7 +159,7 @@ public class AiChatServiceImpl implements AiChatService {
             LOGGER.warn("AiGateway 调用异常，构造本地降级响应", e);
         }
         AiChatResponse fallback = new AiChatResponse();
-        fallback.setAnswer("AI 导购服务暂时不可用，已为您切换为关键词 + 语义混合检索结果。");
+        fallback.setAnswer("AI 导购暂时不可用，已切换为商品检索。");
         fallback.setDegraded(true);
         fallback.setSource(FallbackEnum.KEYWORD_SEARCH.getCode());
         fallback.setProvider(ProviderEnum.LOCAL.getCode());
@@ -205,19 +223,18 @@ public class AiChatServiceImpl implements AiChatService {
 
     /** 会话续接：sessionId 有效则复用，否则新建；落库失败返回占位 ID 保证演示 */
     private Long resolveSession(Long sessionId, Long memberId, String question) {
-        if (sessionId != null) {
+        if (sessionId != null && sessionId > 0) {
             try {
                 AiChatSession existing = aiChatSessionMapper.selectById(sessionId);
-                if (existing != null) {
+                if (existing != null && memberId.equals(existing.getMemberId())) {
                     return sessionId;
                 }
             } catch (Exception e) {
-                LOGGER.warn("查询会话失败，直接复用传入的 sessionId={}", sessionId, e);
-                return sessionId;
+                LOGGER.warn("查询会话失败，按新会话继续", e);
             }
         }
         Long created = insertSession(memberId, truncate(question, MAX_TITLE_LENGTH));
-        return created != null ? created : (sessionId != null ? sessionId : FALLBACK_SESSION_ID);
+        return created != null ? created : FALLBACK_SESSION_ID;
     }
 
     private Long insertSession(Long memberId, String title) {
@@ -235,6 +252,9 @@ public class AiChatServiceImpl implements AiChatService {
 
     /** 消息落库失败不影响导购响应 */
     private void saveMessage(Long sessionId, String role, String content, String skuIds) {
+        if (sessionId <= 0) {
+            return;
+        }
         AiChatMessage message = new AiChatMessage();
         message.setSessionId(sessionId);
         message.setRole(role);
@@ -248,8 +268,7 @@ public class AiChatServiceImpl implements AiChatService {
     }
 
     /**
-     * 构造带上下文的检索词：识别出「再便宜点」这类追问时，拼接上一轮用户问题，
-     * 使 HybridSearchService 的价格意图重排基于会话上下文生效。
+     * 追问只复用可识别的选购条件，避免把上一条用户消息发给外部向量服务。
      */
     private String buildEffectiveQuery(String question, Long sessionId) {
         boolean followUp = question.length() <= 12
@@ -260,16 +279,63 @@ public class AiChatServiceImpl implements AiChatService {
         }
         try {
             String previous = aiChatMessageMapper.latestUserQuestion(sessionId);
-            if (previous != null) {
-                previous = previous.trim();
-                if (!previous.isEmpty() && !previous.equals(question)) {
-                    return previous + " " + question;
+            if (previous != null && !previous.trim().equals(question)) {
+                Matcher category = CATEGORY.matcher(previous);
+                if (category.find() && !CATEGORY.matcher(question).find()) {
+                    BigDecimal budget = maxPrice(question) == null ? maxPrice(previous) : null;
+                    return (budget == null ? "" : budget + " 元以内")
+                            + (previous.contains("拍照") ? "拍照" : "") + category.group() + " " + question;
                 }
             }
         } catch (Exception e) {
             LOGGER.warn("查询上一条用户提问失败，按当前问题检索 sessionId={}", sessionId, e);
         }
         return question;
+    }
+
+    private static BigDecimal maxPrice(String query) {
+        Matcher matcher = MAX_PRICE.matcher(query);
+        return matcher.find() ? new BigDecimal(matcher.group(1) != null ? matcher.group(1) : matcher.group(2)) : null;
+    }
+
+    private record Catalog(String context, List<HybridItem> hits) {}
+
+    /** 仅提供公开的商品字段。向量文档可能使用派生 ID，热门兜底也不代表命中了本轮需求。 */
+    private Catalog buildCatalog(String query, HybridSearchResult result, int topN) {
+        ObjectNode context = objectMapper.createObjectNode();
+        BigDecimal budget = maxPrice(query);
+        if (budget != null) {
+            context.put("maxPrice", budget);
+        }
+        ArrayNode items = context.putArray("items");
+        List<HybridItem> hits = new ArrayList<>();
+        int remaining = MAX_CATALOG_LENGTH - context.toString().length();
+        if (FallbackEnum.KEYWORD_SEARCH.getCode().equals(result.getSource())) {
+            return new Catalog(context.toString(), hits);
+        }
+        for (HybridItem hit : result.getItems()) {
+            if (hit == null || hit.getSkuId() == null || hit.getSkuId() <= 0
+                    || !("es".equals(hit.getSource()) || "both".equals(hit.getSource()))
+                    || hit.getName() == null || hit.getName().isBlank() || hit.getName().contains("[MOCK]")
+                    || (budget != null && (hit.getPrice() == null || hit.getPrice().compareTo(budget) > 0))) {
+                continue;
+            }
+            ObjectNode item = objectMapper.createObjectNode();
+            item.put("skuId", hit.getSkuId());
+            item.put("name", truncate(hit.getName(), 100));
+            item.put("price", hit.getPrice());
+            item.put("subTitle", truncate(hit.getSubTitle(), 160));
+            remaining -= item.toString().length() + 1;
+            if (remaining < 0) {
+                break;
+            }
+            items.add(item);
+            hits.add(hit);
+            if (hits.size() == topN) {
+                break;
+            }
+        }
+        return new Catalog(context.toString(), hits);
     }
 
     private List<RecommendItemDTO> toRecommendItems(List<HybridItem> hits, int topN) {

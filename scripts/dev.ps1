@@ -185,8 +185,15 @@ $null = New-Item -ItemType Directory -Path $logs -Force
 if ($Build) {
     Push-Location -LiteralPath $backend
     try {
-        & $mvn package '-DskipTests' '-Ddocker.skip=true'
-        if ($LASTEXITCODE -ne 0) { throw "Maven 构建失败，退出码 $LASTEXITCODE。" }
+        $modelKey = $env:MALL_AI_MODEL_KEY
+        try {
+            $env:MALL_AI_MODEL_KEY = $null
+            & $mvn package '-DskipTests' '-Ddocker.skip=true'
+            if ($LASTEXITCODE -ne 0) { throw "Maven 构建失败，退出码 $LASTEXITCODE。" }
+        } finally {
+            $env:MALL_AI_MODEL_KEY = $modelKey
+            $modelKey = $null
+        }
     } finally { Pop-Location }
 }
 $webEnv = @{
@@ -228,7 +235,14 @@ function Start-LocalService($Service) {
             '--spring.profiles.active=dev','--server.address=127.0.0.1',"--server.port=$($Service.Port)",
             '--logging.level.com.macro.mall=info','--logging.level.com.macro.mall.common.log=off')
         if ($Service.Name -eq 'mall-portal') { $settings.ArgumentList += "--mall.order.close.delay-ms=$DelayMs" }
-        if ($Service.Name -eq 'mall-ai') { $settings.ArgumentList += '--ai.provider.mock-mode=true' }
+        if ($Service.Name -ne 'mall-ai') {
+            $settings.Environment = @{ MALL_AI_MODEL_KEY = $null; AI_MODEL_APIKEY = $null }
+        } elseif ($env:MALL_AI_USE_SYSTEM_PROXY -eq 'true') {
+            $proxy = [System.Net.Http.HttpClient]::DefaultProxy.GetProxy([uri]'https://api.deepseek.com')
+            if ($proxy -and $proxy.IsLoopback -and $proxy.Scheme -eq 'http') {
+                $settings.ArgumentList = @("-Dhttps.proxyHost=$($proxy.Host)", "-Dhttps.proxyPort=$($proxy.Port)") + $settings.ArgumentList
+            }
+        }
     }
     $p = Start-Process @settings
     try {

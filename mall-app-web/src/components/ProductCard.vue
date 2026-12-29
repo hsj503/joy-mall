@@ -9,7 +9,7 @@
     <image class="thumb" :src="thumb" mode="aspectFit" />
     <view class="card-body">
       <text class="name ellipsis">{{ item.name || '商品 ' + item.skuId }}</text>
-      <text class="source clamp">{{ sourceText }}{{ item.reason ? ' · ' + item.reason : '' }}</text>
+      <text class="source clamp">{{ item.reason || sourceText }}</text>
       <view class="meta-row">
         <text class="price">{{ priceText }}</text>
         <button class="btn-cart" @click.stop="handleCart">选规格</button>

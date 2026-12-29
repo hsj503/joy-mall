@@ -17,7 +17,7 @@ public class AiCopyRequest {
     @NotNull(message = "skuId不能为空")
     private Long skuId;
 
-    @Schema(title = "文案类型: title/detail/script")
+    @Schema(title = "文案类型: title/subtitle/detail/script")
     @NotBlank(message = "文案类型不能为空")
     private String type;
 

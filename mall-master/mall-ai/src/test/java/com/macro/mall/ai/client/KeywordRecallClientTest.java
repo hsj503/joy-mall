@@ -18,6 +18,13 @@ class KeywordRecallClientTest {
             WebClient.builder().build(), new AiProperties(), products);
 
     @Test
+    void namedModelIsNotReplacedByUnrelatedCategoryItems() {
+        when(products.searchByKeyword("iPhone 17e", null, 3)).thenReturn(List.of(item(37)));
+        assertEquals(List.of(37L), ids(client.recall("iPhone 17e，这款手机怎样？", 3)));
+        verify(products, never()).searchByKeyword(eq("手机"), any(), anyInt());
+    }
+
+    @Test
     void exactCategoryIsQueriedOnceEvenWhenThereAreFewerHitsThanRequested() {
         when(products.searchByKeyword("手机", null, 10)).thenReturn(List.of(item(11)));
 

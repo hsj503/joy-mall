@@ -39,10 +39,8 @@ logstash:
 
 # AI Provider 配置：Key / 应用ID 由用户提供后填入（或环境变量），禁止硬编码。
 # mock-mode=true 时客户端返回带 [MOCK] 标记的结构化数据，仍走同一套网关/降级/日志链路；
-# 用户拿到真实 Key 后填 api-key/app-id，并把 mock-mode 改为 false 即可切换。
+# 直连模型使用 application.yml 中的 ai.model，Dify 知识库另行配置。
 ai:
-  provider:
-    mock-mode: true
   dify:
     base-url: http://localhost:8000/v1
     api-key: ""

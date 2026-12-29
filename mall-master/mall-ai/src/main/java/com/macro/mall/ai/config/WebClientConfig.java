@@ -1,5 +1,6 @@
 package com.macro.mall.ai.config;
 
+import com.macro.mall.ai.client.ModelClient;
 import io.netty.channel.ChannelOption;
 import io.netty.handler.timeout.ReadTimeoutHandler;
 import io.netty.handler.timeout.WriteTimeoutHandler;
@@ -17,6 +18,16 @@ import java.util.concurrent.TimeUnit;
  */
 @Configuration
 public class WebClientConfig {
+
+    /** 对外模型调用单独配置。可选 JVM HTTPS 代理不影响本机搜索和其他内部服务。 */
+    @Bean
+    public ModelClient modelClient(AiProperties properties) {
+        HttpClient http = HttpClient.create().disableRetry(true)
+                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, Math.max(1, properties.getTimeout().getConnectMs()))
+                .proxyWithSystemProperties();
+        WebClient web = WebClient.builder().clientConnector(new ReactorClientHttpConnector(http)).build();
+        return new ModelClient(web, properties);
+    }
 
     /**
      * 创建带超时/连接池的 WebClient。

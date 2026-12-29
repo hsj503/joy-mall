@@ -38,7 +38,7 @@
             "
             class="meta"
           >
-            {{ msg.degraded ? '降级检索' : '推荐来源' }} · {{ msg.source }}
+            {{ describeSources(msg) }}
           </text>
         </view>
         <view v-if="loading" class="thinking">正在挑选商品…</view>
@@ -63,11 +63,39 @@
 import { nextTick, ref, watch } from 'vue'
 import ProductCard from '@/components/ProductCard.vue'
 import JoyIcon from '@/components/JoyIcon.vue'
-import { useAiChat } from '@/composables/useAiChat'
+import { useAiChat, type ChatMessage } from '@/composables/useAiChat'
 defineProps<{ compact?: boolean }>()
 const { messages, loading, input, send } = useAiChat()
 const quickTips = ['iPhone 17e', '无线耳机', '轻薄笔记本']
 const anchor = ref('')
+const providerNames: Record<string, string> = {
+  deepseek: 'DeepSeek',
+  openai: 'OpenAI',
+  anthropic: 'Claude',
+  gemini: 'Gemini',
+  qwen: '通义千问',
+  glm: '智谱',
+  moonshot: 'Kimi',
+  doubao: '豆包',
+  siliconflow: '硅基流动',
+  'openai-compatible': '自定义模型',
+  dify: 'Dify',
+}
+function describeSources(msg: ChatMessage) {
+  if (msg.gatewaySource !== 'provider' || !msg.provider || msg.provider === 'mock') {
+    return (msg.degraded ? '降级检索' : '推荐来源') + ' · ' + msg.source
+  }
+  const sourceNames: Record<string, string> = {
+    both: '混合检索',
+    es: '关键词检索',
+    vector: '向量检索',
+    keyword_search: '关键词兜底',
+  }
+  const search = msg.items.length
+    ? sourceNames[msg.searchSource || ''] || '商品检索'
+    : '暂无匹配商品'
+  return (providerNames[msg.provider] || msg.provider) + ' · ' + search
+}
 // 长回复从第一张商品卡开始读，避免直接滚到最后一件商品。
 watch(
   () => messages.value.length,

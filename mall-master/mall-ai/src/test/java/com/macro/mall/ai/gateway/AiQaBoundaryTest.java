@@ -1,6 +1,8 @@
 package com.macro.mall.ai.gateway;
 
 import com.macro.mall.ai.client.DifyClient;
+import com.macro.mall.ai.client.ModelClient;
+import com.macro.mall.ai.mapper.ProductLookupMapper;
 import com.macro.mall.ai.client.FastGPTClient;
 import com.macro.mall.ai.client.VectorStoreClient;
 import com.macro.mall.ai.config.AiProperties;
@@ -58,7 +60,8 @@ class AiQaBoundaryTest {
         properties = new AiProperties();
         properties.getProvider().setMockMode(true);
         properties.getTimeout().setGatewayMs(2000);
-        gateway = new AiGateway(difyClient, fastGPTClient, vectorStoreClient, aiCallLogService, properties);
+        gateway = new AiGateway(difyClient, fastGPTClient, vectorStoreClient, aiCallLogService, properties,
+                org.mockito.Mockito.mock(ModelClient.class), org.mockito.Mockito.mock(ProductLookupMapper.class));
     }
 
     @Test
@@ -207,7 +210,8 @@ class AiQaBoundaryTest {
         properties.getDify().setTimeoutMs(300);
         DifyClient realDify = new DifyClient(WebClient.builder().build(), properties);
         AiGateway realGateway =
-                new AiGateway(realDify, fastGPTClient, vectorStoreClient, aiCallLogService, properties);
+                new AiGateway(realDify, fastGPTClient, vectorStoreClient, aiCallLogService, properties,
+                org.mockito.Mockito.mock(ModelClient.class), org.mockito.Mockito.mock(ProductLookupMapper.class));
         AiCopyResponse response = assertDoesNotThrow(() -> realGateway.generateCopy(request()));
         assertTrue(response.getDegraded());
         verify(aiCallLogService).asyncLog(argThat(log -> !log.getSuccess() && log.getFallback()));

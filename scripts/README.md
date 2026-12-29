@@ -52,6 +52,7 @@ foreach ($name in $keys) {
 
 - `MALL_DB_PASSWORD` 和三个独立的 JWT 签名密钥必填。新窗口重新生成密钥后，重启全部后端并重新登录。
 - `MALL_AI_COPY_KEY` 由 admin 和 mall-ai 共享，缺失时后台 AI 文案鉴权无法通过。请勿将密钥放进 `VITE_*`、命令参数、日志或仓库。
+- 如需真实大模型，在启动前按[模型接入指南](../mall-master/docs/phase-11.md)设置 `MALL_AI_MOCK`、`MALL_AI_PROVIDER` 和模型专用密钥。它和服务间密钥用途不同。
 - 默认连接 `127.0.0.1:3306` 的 `mall` 库。若需更换端口或库名，请同步调整下方 JDBC 地址和下一节的客户端连接、建库命令。
 
 ```powershell
@@ -162,7 +163,7 @@ Invoke-RestMethod -Uri "$es/pms/_count"
 Invoke-RestMethod -Uri 'http://127.0.0.1:8083/ai/health'
 ```
 
-启动器固定启用 `dev` 和 `ai.provider.mock-mode=true`。AI 健康检查应显示模拟模式。H5 开发时经同源 `/_mall-ai` 代理访问 AI，避免浏览器直接跨域请求 8083。请保持 8083 仅本机可访问，后台文案通过 admin 的 `/admin/ai/copy` 调用。
+启动器启用 `dev`，默认使用模拟模式。直连模型时健康检查显示所配置的厂商与模型，探针本身不会消耗模型额度。H5 开发时经同源 `/_mall-ai` 代理访问 AI，避免浏览器直接跨域请求 8083。请保持 8083 仅本机可访问，后台文案通过 admin 的 `/admin/ai/copy` 调用。
 
 ## 6. 停止与排查
 

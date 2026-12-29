@@ -22,7 +22,7 @@ public class AiCallLog {
     private Long id;
     /** chat/copy/search/reconcile/seckill */
     private String module;
-    /** dify/fastgpt/local/mock */
+    /** ProviderEnum 的稳定标识，不记录模型密钥或 URL。 */
     private String provider;
     private String apiPath;
     private Integer costMs;

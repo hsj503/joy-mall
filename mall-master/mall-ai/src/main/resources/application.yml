@@ -1,3 +1,13 @@
+ai:
+  provider:
+    mock-mode: ${MALL_AI_MOCK:true}
+  model:
+    provider: ${MALL_AI_PROVIDER:dify}
+    name: ${MALL_AI_MODEL_NAME:}
+    base-url: ${MALL_AI_BASE_URL:}
+    api-key: ${MALL_AI_MODEL_KEY:}
+    max-tokens: ${MALL_AI_MAX_TOKENS:384}
+
 spring:
   application:
     name: mall-ai

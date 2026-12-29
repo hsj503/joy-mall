@@ -12,6 +12,7 @@ application-local*.yml
 local.json
 *.pem
 *.key
+*.dpapi
 *.p12
 *.jks
 

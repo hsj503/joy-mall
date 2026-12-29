@@ -6,6 +6,7 @@
   <a href="https://github.com/hsj503/joy-mall/raw/refs/heads/main/docs/demo/joymall.mp4"><strong>▶ 下载 3 分钟演示</strong></a>　·　
   <a href="mall-app-web/README.md">桌面与手机界面</a>　·　
   <a href="scripts/README.md">本地启动</a>　·　
+  <a href="mall-master/docs/phase-11.md">接入大模型</a>　·　
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
   <a href="mall-master/docs/performance-report.md">性能实测</a>
@@ -25,6 +26,8 @@
 > 画面来自本机 H5。演示使用模拟 AI 话术和向量结果，关键词从 MySQL 取商品。购物车与秒杀分别下单。活动价、库存为演示设置，关单队列采用 10 秒 TTL。
 
 ## 在本机体验
+
+**智能导购可以切换真实模型。** 选择 [DeepSeek Flash、OpenAI 兼容接口或 Claude](mall-master/docs/phase-11.md)，让模型根据商城检索到的商品回答。后台生成的标题、副标题和介绍可先预览，再填入对应字段。默认模拟模式无需密钥。
 
 准备 JDK 17、Maven 3.9、Node.js 22、MySQL 8、Redis、RabbitMQ、MongoDB 和 Elasticsearch 7.17.3。先按[启动指南](scripts/README.md)配置环境变量、中间件、空数据库与开发索引。**已有数据库请跳过初始化**，基础 SQL 含删表语句。
 
@@ -52,7 +55,7 @@
 | 促销与活动管理 | Redis Lua 原子预扣、RabbitMQ 异步落库、数据库联合唯一索引、延迟关单与库存对账 |
 | 后台商品维护 | 商品文案生成、ES 索引同步与失败重试、活动库存看板 |
 
-[完整能力对照](mall-master/docs/readme-diff.md) · [技术导航](mall-master/docs/portfolio.md) · [本轮验证记录](mall-master/docs/phase-9.md)
+[完整能力对照](mall-master/docs/readme-diff.md) · [技术导航](mall-master/docs/portfolio.md) · [演示数据](mall-master/docs/phase-9.md) · [模型接入与验证](mall-master/docs/phase-11.md)
 
 ## 系统架构
 

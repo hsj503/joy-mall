@@ -127,9 +127,9 @@ const handleBrandChange = (val: number) => {
 }
 
 // AI 文案生成结果回调：写入内存对象，可编辑、不自动保存
-const handleAiCopyGenerated = (text: string) => {
-  compProductParam.value.description = text
-  ElMessage.success('已填入商品介绍，可编辑')
+const handleAiCopyGenerated = (field: 'name' | 'subTitle' | 'description', text: string) => {
+  compProductParam.value[field] = text
+  ElMessage.success('已填入，可继续编辑，保存后生效')
 }
 </script>
 
@@ -147,16 +147,16 @@ const handleAiCopyGenerated = (text: string) => {
           :sku-id="compProductParam?.id ?? 0"
           type="title"
           label="AI标题"
-          @generated="handleAiCopyGenerated"
+          @generated="handleAiCopyGenerated('name', $event)"
         />
       </el-form-item>
       <el-form-item label="副标题：" prop="subTitle">
         <el-input v-model="compProductParam.subTitle"></el-input>
         <AiCopyButton
           :sku-id="compProductParam?.id ?? 0"
-          type="script"
+          type="subtitle"
           label="AI副标题"
-          @generated="handleAiCopyGenerated"
+          @generated="handleAiCopyGenerated('subTitle', $event)"
         />
       </el-form-item>
       <el-form-item label="商品品牌：" prop="brandId">
@@ -172,7 +172,7 @@ const handleAiCopyGenerated = (text: string) => {
           :sku-id="compProductParam?.id ?? 0"
           type="detail"
           label="AI介绍"
-          @generated="handleAiCopyGenerated"
+          @generated="handleAiCopyGenerated('description', $event)"
         />
       </el-form-item>
       <el-form-item label="商品货号：">

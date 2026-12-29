@@ -13,6 +13,9 @@ export interface ChatMessage {
   content: string
   items: RecommendItem[]
   source?: string
+  provider?: string
+  gatewaySource?: string
+  searchSource?: string
   degraded?: boolean
   requestId?: string
   keyword?: string
@@ -55,6 +58,9 @@ const useConversation = defineStore('joy-conversation', () => {
         content: res.answer || '已为您完成检索。',
         items: Array.isArray(res.items) ? res.items : [],
         source: res.source,
+        provider: res.provider,
+        gatewaySource: res.gatewaySource,
+        searchSource: res.searchSource,
         degraded: res.degraded,
         requestId: res.requestId,
         keyword: text,

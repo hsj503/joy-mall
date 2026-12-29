@@ -118,7 +118,7 @@ class AiChatServiceImplTest {
 
     @Test
     void independentQuestionInExistingSessionShouldNotReadAnyHistory() {
-        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(existingSession());
         String question = "推荐一款适合长途旅行使用的拍照手机";
 
         service.chat(request(55L, question, 3));
@@ -155,9 +155,7 @@ class AiChatServiceImplTest {
 
     @Test
     void existingSessionShouldBeReusedWithoutCreatingNewOne() {
-        AiChatSession existing = new AiChatSession();
-        existing.setId(55L);
-        when(aiChatSessionMapper.selectById(55L)).thenReturn(existing);
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(existingSession());
 
         AiChatResponse response = service.chat(request(55L, "还有别的吗", 3));
 
@@ -167,9 +165,7 @@ class AiChatServiceImplTest {
 
     @Test
     void followUpQuestionShouldCombinePreviousUserQuestionIntoSearchKeyword() {
-        AiChatSession existing = new AiChatSession();
-        existing.setId(55L);
-        when(aiChatSessionMapper.selectById(55L)).thenReturn(existing);
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(existingSession());
 
         when(aiChatMessageMapper.latestUserQuestion(55L)).thenReturn("  2000 元以内拍照手机  ");
 
@@ -184,7 +180,7 @@ class AiChatServiceImplTest {
 
     @Test
     void repeatedQuestionShouldNotDuplicateTheSearchTerms() {
-        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(existingSession());
         when(aiChatMessageMapper.latestUserQuestion(55L)).thenReturn(" 手机 ");
 
         service.chat(request(55L, "手机", 3));
@@ -194,7 +190,7 @@ class AiChatServiceImplTest {
 
     @Test
     void failedContextReadShouldSearchWithTheCurrentQuestion() {
-        when(aiChatSessionMapper.selectById(55L)).thenReturn(new AiChatSession());
+        when(aiChatSessionMapper.selectById(55L)).thenReturn(existingSession());
         when(aiChatMessageMapper.latestUserQuestion(55L)).thenThrow(new RuntimeException("db down"));
 
         AiChatResponse response = service.chat(request(55L, "再便宜点", 3));
@@ -264,6 +260,13 @@ class AiChatServiceImplTest {
         assertTrue(response.getDegraded());
         assertEquals("empty_result", response.getSource());
         assertTrue(response.getItems().isEmpty());
+    }
+
+    private static AiChatSession existingSession() {
+        AiChatSession session = new AiChatSession();
+        session.setId(55L);
+        session.setMemberId(1L);
+        return session;
     }
 
     private static AiChatRequest request(Long sessionId, String question, Integer topN) {

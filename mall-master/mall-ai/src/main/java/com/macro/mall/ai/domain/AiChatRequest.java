@@ -1,5 +1,6 @@
 package com.macro.mall.ai.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,4 +27,9 @@ public class AiChatRequest {
 
     @Schema(title = "推荐商品数量，默认3，范围1~20")
     private Integer topN;
+
+    /** 仅由导购服务根据本轮检索结果生成，禁止通过 HTTP 读写。 */
+    @JsonIgnore
+    @Schema(hidden = true)
+    private String catalogContext;
 }

@@ -1,7 +1,7 @@
 /** AI 文案生成请求 */
 export type AiCopyRequest = {
   skuId: number
-  type: 'title' | 'detail' | 'script'
+  type: 'title' | 'subtitle' | 'detail' | 'script'
   extra?: string
 }
 

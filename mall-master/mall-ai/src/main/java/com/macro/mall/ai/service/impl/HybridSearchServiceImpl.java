@@ -172,6 +172,7 @@ public class HybridSearchServiceImpl implements HybridSearchService {
                     .score(acc.score * businessWeight(acc))
                     .source(source)
                     .name(acc.best == null ? "" : nullToEmpty(acc.best.getName()))
+                    .subTitle(acc.best == null ? "" : nullToEmpty(acc.best.getSubTitle()))
                     .price(acc.best == null ? null : acc.best.getPrice())
                     .pic(acc.best == null ? "" : nullToEmpty(acc.best.getPic()))
                     .reason(reasonOf(source))

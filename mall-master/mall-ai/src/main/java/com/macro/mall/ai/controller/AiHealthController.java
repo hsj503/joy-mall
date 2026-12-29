@@ -37,6 +37,12 @@ public class AiHealthController {
         boolean mockMode = properties.getProvider().isMockMode();
         if (mockMode) {
             statuses.put(ProviderEnum.MOCK.getCode(), "MOCK");
+        } else if (properties.getModel().getProvider().isDirectModel()) {
+            // 健康探针不发送计费请求。真实可用性由聊天和文案的 gatewaySource 等字段确认。
+            statuses.put("provider", properties.getModel().getProvider().getCode());
+            statuses.put("model", properties.getModel().getName());
+            statuses.put("status", "CONFIGURED");
+            return CommonResult.success(statuses);
         }
         statuses.put(ProviderEnum.DIFY.getCode(),
                 mockMode ? "MOCK" : aiGateway.health(ProviderEnum.DIFY));

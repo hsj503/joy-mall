@@ -34,6 +34,9 @@ public class HybridItem {
     @Schema(title = "商品名称")
     private String name;
 
+    @Schema(title = "商品副标题")
+    private String subTitle;
+
     @Schema(title = "商品价格")
     private BigDecimal price;
 
