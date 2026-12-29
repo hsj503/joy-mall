@@ -1,137 +1,113 @@
 <template>
-  <view class="container">
-    <!-- 自定义导航栏 -->
-    <view class="custom-navbar" :style="{ background: navBgColor }">
-      <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
-      <view class="navbar-content">
-        <view class="nav-back" @click="handleGoBack">
-          <view class="back-arrow" :style="{ borderColor: navIconColor }"></view>
-        </view>
-        <text class="nav-title" :style="{ opacity: navTitleOpacity }">详情展示</text>
-      </view>
+  <view class="product-page">
+    <view
+      class="custom-navbar"
+      :style="{ background: navBgColor, paddingTop: statusBarHeight + 'px' }"
+    >
+      <button class="nav-back" aria-label="返回" @click="handleGoBack"
+        ><JoyIcon name="back" :size="20"
+      /></button>
+      <text :style="{ opacity: navTitleOpacity }">商品详情</text>
     </view>
-
-    <!-- 占位区域，防止内容被导航栏遮挡 -->
-    <!-- 轮播图本身需要顶到最上面，导航栏覆盖其上 -->
-    <!-- 不需要占位，因为轮播图需要从顶部开始显示 -->
-
-    <!-- 轮播图 -->
-    <view class="carousel">
-      <swiper indicator-dots circular :duration="400">
-        <swiper-item class="swiper-item" v-for="(item, index) in imgList" :key="index">
-          <view class="image-wrapper">
-            <image :src="item" class="loaded" mode="aspectFill"></image>
+    <view v-if="unavailable" class="not-found"
+      >这件商品暂时无法查看
+      <navigator open-type="switchTab" url="/pages/index/index">返回首页</navigator>
+    </view>
+    <view v-else-if="!product.id" class="not-found">正在加载商品…</view>
+    <view v-else class="product-shell">
+      <view class="crumb">
+        <navigator open-type="switchTab" url="/pages/index/index">首页</navigator>
+        <JoyIcon name="chevron-right" :size="14" />
+        <text>{{ product.productCategoryName }}</text>
+        <JoyIcon name="chevron-right" :size="14" />
+        <text class="clamp">{{ product.name }}</text>
+      </view>
+      <view class="buy-panel">
+        <view class="carousel">
+          <swiper :indicator-dots="imgList.length > 1" circular indicator-active-color="#f63461">
+            <swiper-item v-for="(item, index) in imgList" :key="index">
+              <image :src="item" mode="aspectFit" />
+            </swiper-item>
+          </swiper>
+        </view>
+        <view class="buy-info">
+          <view class="introduce-section">
+            <button v-if="brand?.id" class="brand-box" @click="handleNavToBrandDetail">
+              {{ brand.name }}<JoyIcon name="chevron-right" :size="14" />
+            </button>
+            <text class="title">{{ product.name }}</text>
+            <text class="subtitle">{{ product.subTitle }}</text>
+            <view class="price-box">
+              <text class="price">¥{{ product.price }}</text>
+              <text v-if="product.originalPrice > product.price" class="m-price"
+                >¥{{ product.originalPrice }}</text
+              >
+              <text class="count">库存 {{ product.stock }} 件</text>
+            </view>
           </view>
-        </swiper-item>
-      </swiper>
-    </view>
-
-    <!-- 商品基本信息 -->
-    <view class="introduce-section">
-      <text class="title">{{ product.name }}</text
-      ><br />
-      <text class="title2">{{ product.subTitle }}</text>
-      <view class="price-box">
-        <text class="price-tip">¥</text>
-        <text class="price">{{ product.price }}</text>
-        <text v-if="product.originalPrice > product.price" class="m-price">¥{{ product.originalPrice }}</text>
-      </view>
-      <view class="bot-row">
-        <text>销量: {{ product.sale }}</text>
-        <text>库存: {{ product.stock }}</text>
-      </view>
-    </view>
-
-    <!-- 商品规格、参数、优惠券等 -->
-    <view class="c-list">
-      <view class="c-row b-b" @click="handleToggleSpec">
-        <text class="tit">购买类型</text>
-        <view class="con">
-          <text class="selected-text" v-for="(sItem, sIndex) in specSelected" :key="sIndex">
-            {{ sItem.name }}
-          </text>
-        </view>
-        <text class="yticon icon-you"></text>
-      </view>
-      <view class="c-row b-b" @click="handleToggleAttr">
-        <text class="tit">商品参数</text>
-        <view class="con">
-          <text class="con t-r">查看</text>
-        </view>
-        <text class="yticon icon-you"></text>
-      </view>
-      <view class="c-row b-b" @click="handleToggleCoupon('show')">
-        <text class="tit">优惠券</text>
-        <text class="con t-r red">领取优惠券</text>
-        <text class="yticon icon-you"></text>
-      </view>
-      <view class="c-row b-b">
-        <text class="tit">促销活动</text>
-        <view class="con-list">
-          <text v-for="item in promotionTipList" :key="item">{{ item }}</text>
-        </view>
-      </view>
-      <view v-if="serviceList.length" class="c-row b-b">
-        <text class="tit">服务</text>
-        <view class="bz-list con">
-          <text v-for="item in serviceList" :key="item">{{ item }} ·</text>
+          <view class="c-list">
+            <button v-if="specList.length" class="c-row" @click="handleToggleSpec">
+              <text class="label">已选规格</text>
+              <text class="con">{{ selectedLabel || '请选择' }}</text
+              ><JoyIcon name="chevron-right" :size="16" />
+            </button>
+            <button class="c-row" @click="handleToggleAttr">
+              <text class="label">商品参数</text>
+              <text class="con">查看参数</text><JoyIcon name="chevron-right" :size="16" />
+            </button>
+            <button class="c-row" @click="handleToggleCoupon('show')">
+              <text class="label">优惠券</text>
+              <text class="con red">查看可领优惠</text><JoyIcon name="chevron-right" :size="16" />
+            </button>
+            <view v-if="product.promotionType && promotionTipList.length" class="c-row">
+              <text class="label">促销活动</text
+              ><text class="con">{{ promotionTipList.join(' · ') }}</text>
+            </view>
+            <view v-if="serviceList.length" class="c-row">
+              <text class="label">服务</text><text class="con">{{ serviceList.join(' · ') }}</text>
+            </view>
+          </view>
+          <view class="page-bottom">
+            <navigator url="/pages/index/index" open-type="switchTab" class="p-b-btn">
+              <JoyIcon name="home" :size="21" />首页
+            </navigator>
+            <navigator url="/pages/cart/cart" open-type="switchTab" class="p-b-btn">
+              <JoyIcon name="cart" :size="21" />购物车
+            </navigator>
+            <button class="p-b-btn" :class="{ active: favorite }" @click="handleToggleFavorite">
+              <JoyIcon name="heart" :size="21" :color="favorite ? '#f63461' : '#181a27'" />{{
+                favorite ? '已收藏' : '收藏'
+              }}
+            </button>
+            <view class="action-btn-group">
+              <button
+                class="action-btn add-cart-btn"
+                :disabled="adding || product.stock <= 0"
+                @click="handleAddToCart()"
+                >加入购物车</button
+              >
+              <button
+                class="action-btn buy-now-btn"
+                :disabled="adding || product.stock <= 0"
+                @click="handleAddToCart(true)"
+                >{{ product.stock > 0 ? '加购并前往结算' : '暂时缺货' }}</button
+              >
+            </view>
+          </view>
         </view>
       </view>
-    </view>
-
-    <!-- 品牌信息 -->
-    <view class="brand-info">
-      <view class="d-header">
-        <text>品牌信息</text>
-      </view>
-      <view class="brand-box" @click="handleNavToBrandDetail">
-        <view class="image-wrapper">
-          <image :src="brand.logo" class="loaded" mode="aspectFit"></image>
-        </view>
-        <view class="title">
-          <text>{{ brand.name }}</text>
-          <text>品牌首字母：{{ brand.firstLetter }}</text>
-        </view>
+      <view v-if="desc" class="detail-desc">
+        <text class="detail-heading">商品详情</text>
+        <rich-text :nodes="desc" />
       </view>
     </view>
-
-    <!-- 图文详情 -->
-    <view class="detail-desc">
-      <view class="d-header">
-        <text>图文详情</text>
-      </view>
-      <rich-text :nodes="desc"></rich-text>
-    </view>
-
-    <!-- 底部操作菜单 -->
-    <view class="page-bottom">
-      <navigator url="/pages/index/index" open-type="switchTab" class="p-b-btn">
-        <text class="yticon icon-xiatubiao--copy"></text>
-        <text>首页</text>
-      </navigator>
-      <navigator url="/pages/cart/cart" open-type="switchTab" class="p-b-btn">
-        <text class="yticon icon-gouwuche"></text>
-        <text>购物车</text>
-      </navigator>
-      <view class="p-b-btn" :class="{ active: favorite }" @click="handleToggleFavorite">
-        <text class="yticon icon-shoucang"></text>
-        <text>收藏</text>
-      </view>
-
-      <view class="action-btn-group">
-        <button type="primary" class="action-btn no-border buy-now-btn" @click="handleBuy">
-          立即购买
-        </button>
-        <button type="primary" class="action-btn no-border add-cart-btn" @click="handleAddToCart">
-          加入购物车
-        </button>
-      </view>
-    </view>
-
     <!-- 规格-模态层弹窗 -->
-    <view class="popup spec" :class="specClass" @touchmove.stop.prevent @click="handleToggleSpec">
+    <view class="popup spec" :class="specClass" @click="handleToggleSpec">
       <view class="mask"></view>
       <view class="layer attr-content" @click.stop>
+        <view class="sheet-heading"
+          >选择规格<button @click="handleToggleSpec"><JoyIcon name="close" :size="18" /></button
+        ></view>
         <view class="a-t">
           <image :src="product.pic"></image>
           <view class="right">
@@ -165,9 +141,12 @@
     </view>
 
     <!-- 属性-模态层弹窗 -->
-    <view class="popup spec" :class="attrClass" @touchmove.stop.prevent @click="handleToggleAttr">
+    <view class="popup attributes" :class="attrClass" @click="handleToggleAttr">
       <view class="mask"></view>
       <view class="layer attr-content no-padding" @click.stop>
+        <view class="sheet-heading"
+          >商品参数<button @click="handleToggleAttr"><JoyIcon name="close" :size="18" /></button
+        ></view>
         <view class="c-list">
           <view v-for="item in attrList" class="c-row b-b" :key="item.key">
             <text class="tit">{{ item.key }}</text>
@@ -183,9 +162,13 @@
     <view
       class="mask"
       :class="couponState === 0 ? 'none' : couponState === 1 ? 'show' : ''"
-      @click="handleToggleCoupon"
+      @click="handleToggleCoupon()"
     >
-      <view class="mask-content" @click.stop.prevent>
+      <view class="mask-content" @click.stop>
+        <view class="sheet-heading"
+          >可领取的优惠券<button @click="handleToggleCoupon()"
+            ><JoyIcon name="close" :size="18" /></button
+        ></view>
         <view
           class="coupon-item"
           v-for="(item, index) in couponList"
@@ -212,6 +195,7 @@
 </template>
 
 <script setup lang="ts">
+import JoyIcon from '@/components/JoyIcon.vue'
 import { ref, computed } from 'vue'
 import { onLoad, onPageScroll } from '@dcloudio/uni-app'
 import { getProductDetailAPI } from '@/apis/product'
@@ -253,11 +237,9 @@ const navTitleOpacity = computed(() => {
   return Math.min(scrollY.value / 200, 1)
 })
 
-// 导航栏图标颜色：初始白色（在轮播图上），滚动后变深色
-const navIconColor = computed(() => {
-  const progress = Math.min(scrollY.value / 200, 1)
-  return progress > 0.5 ? '#333' : '#fff'
-})
+const selectedLabel = computed(() => specSelected.value.map((s) => s.name).join(' / '))
+const adding = ref(false)
+const unavailable = ref(false)
 
 // ===== 常量 =====
 
@@ -321,11 +303,14 @@ const memberStore = useMemberStore()
 
 // 加载商品详情数据
 const loadData = async (id: number, selectSpec = false) => {
-  if (!id) return
+  if (!id) {
+    unavailable.value = true
+    return
+  }
 
   try {
     const res = await getProductDetailAPI(id)
-    if (res.data) {
+    if (res.data?.product) {
       const data = res.data
       product.value = data.product
       skuStockList.value = data.skuStockList
@@ -345,8 +330,9 @@ const loadData = async (id: number, selectSpec = false) => {
       initProductDesc()
       saveReadHistory()
       initProductCollection()
-    }
+    } else unavailable.value = true
   } catch (error) {
+    unavailable.value = true
     console.error('加载商品详情失败:', error)
   }
 }
@@ -590,7 +576,8 @@ const getSkuStock = (): PmsSkuStock | null => {
 
 // 返回上一页
 const handleGoBack = () => {
-  uni.navigateBack({ delta: 1 })
+  if (getCurrentPages().length > 1) uni.navigateBack({ delta: 1 })
+  else uni.switchTab({ url: '/pages/index/index' })
 }
 
 // 切换规格弹窗
@@ -620,6 +607,10 @@ const handleToggleAttr = () => {
 // 切换优惠券弹窗
 const handleToggleCoupon = async (type?: string) => {
   try {
+    if (type !== 'show') {
+      couponState.value = 0
+      return
+    }
     const res = await getProductCouponListAPI(String(product.value.id))
     couponList.value = res.data || []
 
@@ -631,12 +622,7 @@ const handleToggleCoupon = async (type?: string) => {
       return
     }
 
-    const timer = type === 'show' ? 10 : 300
-    const state = type === 'show' ? 1 : 0
-    couponState.value = 2
-    setTimeout(() => {
-      couponState.value = state
-    }, timer)
+    couponState.value = 1
   } catch (error) {
     console.error('获取优惠券列表失败:', error)
   }
@@ -713,16 +699,9 @@ const handleToggleFavorite = async () => {
   }
 }
 
-// 立即购买
-const handleBuy = () => {
-  uni.showToast({
-    title: '暂时只支持从购物车下单！',
-    icon: 'none',
-  })
-}
-
-// 加入购物车
-const handleAddToCart = async () => {
+// 购物车是当前商城唯一的普通订单入口。
+const handleAddToCart = async (openCart = false) => {
+  if (adding.value || product.value.stock <= 0) return
   if (!memberStore.hasLogin) {
     handleCheckLogin()
     return
@@ -738,7 +717,8 @@ const handleAddToCart = async () => {
   }
 
   try {
-    const res = await addCartAPI({
+    adding.value = true
+    await addCartAPI({
       price: product.value.price,
       productAttr: skuStock.spData,
       productBrand: product.value.brandName,
@@ -752,12 +732,18 @@ const handleAddToCart = async () => {
       productSubTitle: product.value.subTitle,
       quantity: 1,
     })
+    if (openCart) {
+      uni.switchTab({ url: '/pages/cart/cart' })
+      return
+    }
     uni.showToast({
-      title: res.message,
+      title: '已加入购物车',
       duration: 1500,
     })
   } catch (error) {
     console.error('加入购物车失败:', error)
+  } finally {
+    adding.value = false
   }
 }
 
@@ -787,698 +773,441 @@ const handleCheckLogin = () => {
 }
 </script>
 
-<style lang="scss">
-page {
-  background: $page-color-base;
-  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
-}
-</style>
-
 <style lang="scss" scoped>
-/* 自定义导航栏 */
+.product-page {
+  background: #f5f6f8;
+  min-height: 100vh;
+  font-size: 14px;
+  color: #181a27;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+button {
+  background: none;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  line-height: 1.5;
+  border-radius: 0;
+}
+.not-found {
+  text-align: center;
+  padding: 30vh 16px;
+  color: #727686;
+}
+.not-found navigator {
+  margin-top: 20px;
+  color: #f63461;
+}
 .custom-navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 999;
-
-  .navbar-content {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    position: relative;
-  }
-
-  .nav-back {
-    position: absolute;
-    left: 20rpx;
-    width: 64rpx;
-    height: 64rpx;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 50%;
-    z-index: 10;
-
-    .back-arrow {
-      width: 20rpx;
-      height: 20rpx;
-      border-left: 4rpx solid currentColor;
-      border-bottom: 4rpx solid currentColor;
-      transform: rotate(45deg);
-      margin-left: 6rpx;
-    }
-  }
-
-  .nav-title {
-    font-size: 34rpx;
-    font-weight: bold;
-    color: #333;
-  }
-}
-
-.icon-you {
-  font-size: $font-base + 2rpx;
-  color: #888;
-}
-
-/* 轮播图 */
-.carousel {
-  height: 722rpx;
-  position: relative;
-
-  swiper {
-    height: 100%;
-  }
-
-  .image-wrapper {
-    width: 100%;
-    height: 100%;
-  }
-
-  .swiper-item {
-    display: flex;
-    justify-content: center;
-    align-content: center;
-    height: 750rpx;
-    overflow: hidden;
-
-    image {
-      width: 100%;
-      height: 100%;
-    }
-  }
-}
-
-/* 标题简介 */
-.introduce-section {
-  background: #fff;
-  padding: 20rpx 30rpx;
-
-  .title {
-    font-size: 32rpx;
-    color: $font-color-dark;
-    height: 50rpx;
-    line-height: 50rpx;
-  }
-
-  .title2 {
-    font-size: 28rpx;
-    color: $font-color-light;
-    height: 46rpx;
-    line-height: 46rpx;
-  }
-
-  .price-box {
-    display: flex;
-    align-items: baseline;
-    height: 64rpx;
-    padding: 10rpx 0;
-    font-size: 26rpx;
-    color: $uni-color-primary;
-  }
-
-  .price {
-    font-size: $font-lg + 2rpx;
-  }
-
-  .m-price {
-    margin: 0 12rpx;
-    color: $font-color-light;
-    text-decoration: line-through;
-  }
-
-  .bot-row {
-    display: flex;
-    align-items: center;
-    height: 50rpx;
-    font-size: $font-sm;
-    color: $font-color-light;
-
-    text {
-      flex: 1;
-    }
-  }
-}
-
-/* 商品规格列表 */
-.c-list {
-  font-size: $font-sm + 2rpx;
-  color: $font-color-base;
-  background: #fff;
-
-  .c-row {
-    display: flex;
-    align-items: center;
-    padding: 20rpx 30rpx;
-    position: relative;
-  }
-
-  .tit {
-    width: 140rpx;
-  }
-
-  .con {
-    flex: 1;
-    color: $font-color-dark;
-
-    .selected-text {
-      margin-right: 10rpx;
-    }
-  }
-
-  .bz-list {
-    height: 40rpx;
-    font-size: $font-sm + 2rpx;
-    color: $font-color-dark;
-
-    text {
-      display: inline-block;
-      margin-right: 30rpx;
-    }
-  }
-
-  .con-list {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    color: $font-color-dark;
-    line-height: 40rpx;
-  }
-
-  .red {
-    color: $uni-color-primary;
-  }
-}
-
-/* 品牌信息 */
-.brand-info {
-  margin-top: 16rpx;
-  background-color: #fff;
+  inset: 0 0 auto;
+  height: 56px;
   display: flex;
-  flex-direction: column;
-
-  .brand-box {
-    display: flex;
-    align-items: center;
-    padding: 30rpx 50rpx;
-
-    .image-wrapper {
-      width: 210rpx;
-      height: 70rpx;
-
-      image {
-        width: 100%;
-        height: 100%;
-      }
-    }
-
-    .title {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      font-size: $font-lg + 4rpx;
-      margin-left: 30rpx;
-      color: $font-color-dark;
-
-      text:last-child {
-        font-size: $font-sm;
-        color: $font-color-light;
-        margin-top: 8rpx;
-      }
-    }
-  }
-
-  .d-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 80rpx;
-    font-size: $font-base + 2rpx;
-    color: $font-color-dark;
-    position: relative;
-
-    text {
-      padding: 0 20rpx;
-      background: #fff;
-      position: relative;
-      z-index: 1;
-    }
-
-    &:after {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translateX(-50%);
-      width: 300rpx;
-      height: 0;
-      content: '';
-      border-bottom: 1px solid #ccc;
-    }
-  }
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  z-index: 4;
+  box-sizing: content-box;
 }
-
-/* 图文详情 */
-.detail-desc {
-  background: #fff;
-  margin-top: 16rpx;
-
-  .d-header {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 80rpx;
-    font-size: $font-base + 2rpx;
-    color: $font-color-dark;
-    position: relative;
-
-    text {
-      padding: 0 20rpx;
-      background: #fff;
-      position: relative;
-      z-index: 1;
-    }
-
-    &:after {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translateX(-50%);
-      width: 300rpx;
-      height: 0;
-      content: '';
-      border-bottom: 1px solid #ccc;
-    }
-  }
+.nav-back {
+  position: absolute;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 14px #181a2710;
 }
-
-.detail-desc:deep(img) {
+.crumb {
+  display: none;
+}
+.product-shell {
+  max-width: 1200px;
+  margin: auto;
+}
+.carousel {
+  background: white;
+  padding: 32px 16px 8px;
+}
+.carousel swiper {
   width: 100%;
-  height: auto;
+  height: min(74vw, 430px);
 }
-
-/* 弹出层 */
-.popup {
-  position: fixed;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 99;
-
-  &.show {
-    display: block;
-
-    .mask {
-      animation: showPopup 0.2s linear both;
-    }
-
-    .layer {
-      animation: showLayer 0.2s linear both;
-    }
-  }
-
-  &.hide {
-    .mask {
-      animation: hidePopup 0.2s linear both;
-    }
-
-    .layer {
-      animation: hideLayer 0.2s linear both;
-    }
-  }
-
-  &.none {
-    display: none;
-  }
-
-  .mask {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    background-color: rgba(0, 0, 0, 0.4);
-  }
-
-  .layer {
-    position: fixed;
-    z-index: 99;
-    bottom: 0;
-    width: 100%;
-    min-height: 40vh;
-    border-radius: 10rpx 10rpx 0 0;
-    background-color: #fff;
-
-    .btn {
-      height: 66rpx;
-      line-height: 66rpx;
-      border-radius: 100rpx;
-      background: $uni-color-primary;
-      font-size: $font-base + 2rpx;
-      color: #fff;
-      margin: 30rpx auto 20rpx;
-    }
-  }
-
-  .no-padding {
-    padding: 0rpx 0rpx;
-  }
+.carousel image {
+  width: 100%;
+  height: 100%;
 }
-
-/* 规格选择弹窗内容 - 与源项目一致，放在顶层 */
-.attr-content {
-  padding: 10rpx 30rpx;
-
-  .a-t {
-    display: flex;
-
-    image {
-      width: 170rpx;
-      height: 170rpx;
-      flex-shrink: 0;
-      margin-top: -40rpx;
-      border-radius: 8rpx;
-    }
-
-    .right {
-      display: flex;
-      flex-direction: column;
-      padding-left: 24rpx;
-      font-size: $font-sm + 2rpx;
-      color: $font-color-base;
-      line-height: 42rpx;
-
-      .price {
-        font-size: $font-lg;
-        color: $uni-color-primary;
-        margin-bottom: 10rpx;
-      }
-
-      .selected-text {
-        margin-right: 10rpx;
-      }
-    }
-  }
-
-  .attr-list {
-    display: flex;
-    flex-direction: column;
-    font-size: $font-base + 2rpx;
-    color: $font-color-base;
-    padding-top: 30rpx;
-    padding-left: 10rpx;
-  }
-
-  .item-list {
-    padding: 20rpx 0 0;
-    display: flex;
-    flex-wrap: wrap;
-  }
+.introduce-section {
+  background: white;
+  padding: 16px 20px 20px;
+  border-radius: 0 0 18px 18px;
 }
-
-@keyframes showPopup {
-  0% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #727686;
+  font-size: 13px;
+  margin-bottom: 6px;
 }
-
-@keyframes hidePopup {
-  0% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-  }
+.title,
+.subtitle {
+  display: block;
 }
-
-@keyframes showLayer {
-  0% {
-    transform: translateY(120%);
-  }
-
-  100% {
-    transform: translateY(0%);
-  }
+.title {
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 700;
 }
-
-@keyframes hideLayer {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(120%);
-  }
+.subtitle,
+.count,
+.m-price,
+.selected,
+.time,
+.tips {
+  font-size: 13px;
+  color: #727686;
 }
-
-/* 底部操作菜单 */
+.subtitle {
+  line-height: 1.6;
+  margin: 7px 0 16px;
+}
+.price-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.price {
+  font-weight: 700;
+  color: #f63461;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+}
+.count {
+  margin-left: auto;
+}
+.m-price {
+  text-decoration: line-through;
+}
+.buy-info > .c-list,
+.detail-desc {
+  background: white;
+  border-radius: 18px;
+  margin: 14px 16px 0;
+  padding: 4px 16px;
+}
+.c-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  text-align: left;
+  min-height: 54px;
+  padding: 12px 0;
+  gap: 10px;
+}
+.c-row + .c-row {
+  border-top: 1px solid #f0f1f5;
+}
+.c-row .label,
+.c-row .tit {
+  color: #727686;
+  min-width: 70px;
+}
+.c-row .con {
+  flex: 1;
+}
+.detail-desc {
+  line-height: 1.85;
+  font-size: 14px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.detail-heading {
+  font-size: 18px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+}
+.detail-desc :deep(h3) {
+  font-size: 15px;
+}
 .page-bottom {
   position: fixed;
-  left: 30rpx;
-  bottom: calc(30rpx + env(safe-area-inset-bottom));
-  z-index: 95;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 690rpx;
-  height: 100rpx;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 20rpx 0 rgba(0, 0, 0, 0.5);
-  border-radius: 16rpx;
-
-  .p-b-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: $font-sm;
-    color: $font-color-base;
-    width: 96rpx;
-    height: 80rpx;
-
-    // navigator 组件渲染为 <a class="navigator-wrap">，需同步 flex 布局
-    :deep(.navigator-wrap) {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .yticon {
-      font-size: 40rpx;
-      line-height: 48rpx;
-      color: $font-color-light;
-    }
-
-    &.active,
-    &.active .yticon {
-      color: $uni-color-primary;
-    }
-
-    .icon-fenxiang2 {
-      font-size: 42rpx;
-      transform: translateY(-2rpx);
-    }
-
-    .icon-shoucang {
-      font-size: 46rpx;
-    }
-  }
-
-  .action-btn-group {
-    display: flex;
-    height: 76rpx;
-    border-radius: 100px;
-    overflow: hidden;
-    box-shadow: 0 20rpx 40rpx -16rpx #fa436a;
-    box-shadow: 1px 2px 5px rgba(219, 63, 96, 0.4);
-    background: linear-gradient(to right, #ffac30, #fa436a, #f56c6c);
-    margin-left: 20rpx;
-    position: relative;
-
-    &:after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      right: 50%;
-      transform: translateY(-50%);
-      height: 28rpx;
-      width: 0;
-      border-right: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    .action-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 180rpx;
-      height: 100%;
-      font-size: $font-base;
-      padding: 0;
-      border-radius: 0;
-      background: transparent;
-    }
-  }
-}
-
-/* 优惠券面板 */
-.mask {
-  display: flex;
-  align-items: flex-end;
-  position: fixed;
-  left: 0;
-  top: var(--window-top);
   bottom: 0;
-  width: 100%;
-  background: rgba(0, 0, 0, 0);
-  z-index: 9995;
-  transition: 0.3s;
-
-  .mask-content {
-    width: 100%;
-    min-height: 30vh;
-    max-height: 70vh;
-    background: #f3f3f3;
-    transform: translateY(100%);
-    transition: 0.3s;
-    overflow-y: scroll;
-  }
-
-  &.none {
-    display: none;
-  }
-
-  &.show {
-    background: rgba(0, 0, 0, 0.4);
-
-    .mask-content {
-      transform: translateY(0);
-    }
-  }
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background: white;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  box-shadow: 0 -3px 16px #181a2709;
 }
-
-/* 优惠券列表 */
-.coupon-item {
+.p-b-btn :deep(.navigator-wrap) {
+  display: flex;
+  flex-direction: inherit;
+  align-items: inherit;
+  gap: inherit;
+}
+.p-b-btn {
+  flex: none;
+  font-size: 10px;
+  gap: 4px;
   display: flex;
   flex-direction: column;
-  margin: 20rpx 24rpx;
-  background: #fff;
-
-  .con {
-    display: flex;
-    align-items: center;
-    position: relative;
-    height: 120rpx;
-    padding: 0 30rpx;
-
-    &:after {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      content: '';
-      width: 100%;
-      height: 0;
-      border-bottom: 1px dashed #f3f3f3;
-      transform: scaleY(50%);
-    }
-  }
-
-  .left {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    overflow: hidden;
-    height: 100rpx;
-  }
-
-  .title {
-    font-size: 32rpx;
-    color: $font-color-dark;
-    margin-bottom: 10rpx;
-  }
-
-  .time {
-    font-size: 24rpx;
-    color: $font-color-light;
-  }
-
-  .right {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-size: 26rpx;
-    color: $font-color-base;
-    height: 100rpx;
-  }
-
-  .price {
-    font-size: 44rpx;
-    color: $base-color;
-
-    &:before {
-      content: '￥';
-      font-size: 34rpx;
-    }
-  }
-
-  .tips {
-    font-size: 24rpx;
-    color: $font-color-light;
-    line-height: 60rpx;
-    padding-left: 30rpx;
-  }
-
-  .circle {
-    position: absolute;
-    left: -6rpx;
-    bottom: -10rpx;
-    z-index: 10;
-    width: 20rpx;
-    height: 20rpx;
-    background: #f3f3f3;
-    border-radius: 100px;
-
-    &.r {
-      left: auto;
-      right: -6rpx;
-    }
-  }
+  align-items: center;
+  width: 38px;
+  line-height: 1.4;
 }
-</style>
-
-<style lang="scss">
-/* 非 scoped 样式 - 规格选项按钮样式 */
-/* 在 uni-app H5 端，scoped 样式无法作用于 text 原生组件 */
-.attr-content .item-list text {
+.red,
+.active {
+  color: #f63461;
+}
+.action-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  margin-left: 10px;
+}
+.action-btn,
+.btn {
+  background: #f63461;
+  color: white;
+  font-weight: 600;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eee;
-  margin-right: 20rpx;
-  margin-bottom: 20rpx;
-  border-radius: 100rpx;
-  min-width: 60rpx;
-  height: 60rpx;
-  padding: 0 20rpx;
-  font-size: 28rpx;
-  color: #333;
+  font-size: 13px;
+  border-radius: 40px;
 }
-
-.attr-content .item-list text.selected {
-  background: #fbebee;
-  color: #e43a55;
+.action-btn {
+  flex: 1;
+}
+.buy-now-btn {
+  background: #fff0f4;
+  color: #d72853;
+  flex: 1.18;
+}
+.action-btn[disabled] {
+  opacity: 0.55;
+}
+.popup,
+.product-page > .mask {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #10122366;
+  overscroll-behavior: contain;
+}
+.none,
+.hide {
+  display: none !important;
+}
+.layer,
+.mask-content {
+  width: 100%;
+  max-width: 580px;
+  max-height: 82vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+}
+.sheet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.sheet-heading button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5f6f8;
+}
+.a-t {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.a-t image {
+  width: 84px;
+  height: 84px;
+}
+.stock {
+  margin-left: 12px;
+  font-size: 13px;
+  color: #727686;
+}
+.selected {
+  margin-top: 5px;
+}
+.attr-list {
+  margin-top: 22px;
+  font-weight: 600;
+}
+.item-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.item-list .tit {
+  background: #f5f6f8;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.item-list .selected {
+  margin: 0;
+  color: #d72853;
+  border-color: #f63461;
+  background: #fff0f4;
+  font-size: 14px;
+}
+.btn {
+  margin-top: 28px;
+  font-size: 15px;
+}
+.coupon-item {
+  background: #fff0f4;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.coupon-item .con {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.coupon-item .left,
+.coupon-item .right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.coupon-item .title {
+  font-size: 16px;
+}
+.coupon-item .price:before {
+  content: '¥';
+}
+@media (max-width: 385px) {
+  .page-bottom {
+    padding-inline: 9px;
+  }
+  .p-b-btn {
+    width: 33px;
+  }
+  .action-btn {
+    font-size: 11px;
+  }
+  .action-btn-group {
+    margin-left: 6px;
+    gap: 5px;
+  }
+}
+@media (min-width: 900px) {
+  .custom-navbar {
+    display: none;
+  }
+  .product-page {
+    padding: 0 32px 64px;
+    min-height: calc(100vh - var(--joy-top, 0px));
+  }
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #727686;
+    padding: 24px 0;
+  }
+  .crumb .clamp {
+    max-width: 65%;
+    color: #181a27;
+  }
+  .buy-panel {
+    background: white;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: center;
+    padding: clamp(28px, 4vw, 60px);
+  }
+  .carousel {
+    padding: 20px;
+    background: #f6f7fa;
+    border-radius: 18px;
+  }
+  .carousel swiper {
+    height: clamp(350px, 34vw, 480px);
+    mix-blend-mode: multiply;
+  }
+  .introduce-section {
+    padding: 0;
+  }
+  .title {
+    font-size: clamp(24px, 2.3vw, 34px);
+  }
+  .subtitle {
+    font-size: 15px;
+    margin: 12px 0 24px;
+  }
+  .price {
+    font-size: 32px;
+  }
+  .buy-info > .c-list {
+    padding: 0;
+    margin: 20px 0;
+    border-top: 1px solid #eff0f4;
+  }
+  .page-bottom {
+    position: static;
+    padding: 0;
+    box-shadow: none;
+  }
+  .action-btn {
+    font-size: 14px;
+    height: 50px;
+  }
+  .p-b-btn {
+    width: 42px;
+  }
+  .page-bottom navigator:first-child,
+  .page-bottom uni-navigator:first-child {
+    display: none;
+  }
+  .detail-desc {
+    margin: 22px 0 0;
+    padding: 34px;
+  }
+  .popup,
+  .product-page > .mask {
+    align-items: center;
+  }
+  .layer,
+  .mask-content {
+    border-radius: 22px;
+    padding: 28px;
+  }
 }
 </style>

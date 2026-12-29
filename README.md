@@ -4,13 +4,14 @@
 
 <p align="center">
   <a href="https://github.com/hsj503/joy-mall/raw/refs/heads/main/docs/demo/joymall.mp4"><strong>▶ 下载 3 分钟演示</strong></a>　·　
+  <a href="mall-app-web/README.md">桌面与手机界面</a>　·　
   <a href="scripts/README.md">本地启动</a>　·　
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
   <a href="mall-master/docs/performance-report.md">性能实测</a>
 </p>
 
-在商城输入 **iPhone 17e**，从导购推荐卡选定浅粉色、256G，加入购物车。再用同一位会员参加秒杀，观察下单后库存从 **3 件降到 2 件**，未支付订单关闭后回到 **3 件**。
+在首页打开智能导购，输入 **iPhone 17e**，从推荐卡选定浅粉色、256G，加入购物车。再用同一位会员参加独立秒杀，观察库存从 **3 件降到 2 件**，未支付订单关闭后回到 **3 件**。
 
 [![导购查找商品、选择规格加入购物车、秒杀订单自动关闭的 H5 操作回放](docs/demo/preview.gif)](mall-master/docs/demo-script.md)
 
@@ -41,8 +42,11 @@
 
 ## 从原版商城到 JoyMall
 
+[![JoyMall 桌面端首页，顶部导航、导购与秒杀入口、分类及新品](docs/demo/storefront.png)](mall-app-web/README.md)
+
 | 原有能力 | 本次扩展 |
 | --- | --- |
+| 移动商城 | [JoyMall 响应式界面](mall-app-web/README.md)覆盖 29 个页面。手机用底栏切换，桌面用顶部导航和多列商品网格。导购浮窗与完整页共享当前对话 |
 | 商品目录、关键词搜索 | 自然语言导购、上下文追问、RRF 排名融合和召回来源展示。模型不可用时保留关键词检索路径 |
 | 规格、购物车、普通订单 | 从推荐卡直达规格面板，按所选 SKU 加购。普通购物车与限时抢购分别处理库存 |
 | 促销与活动管理 | Redis Lua 原子预扣、RabbitMQ 异步落库、数据库联合唯一索引、延迟关单与库存对账 |

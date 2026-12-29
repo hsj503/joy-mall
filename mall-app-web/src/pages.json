@@ -9,38 +9,9 @@
     {
       "path": "pages/index/index",
       "style": {
-        "navigationBarTitleText": "Mall商城",
-        "enablePullDownRefresh": true,
-        "app-plus": {
-          "titleNView": {
-            "type": "transparent",
-            "searchInput": {
-              "backgroundColor": "rgba(231, 231, 231,.7)",
-              "borderRadius": "16px",
-              "placeholder": "请输入商品 如：手机",
-              "disabled": true,
-              "placeholderColor": "#606266"
-            },
-            "buttons": [
-              {
-                "fontSrc": "/static/yticon.ttf",
-                "text": "\ue60d",
-                "fontSize": "26",
-                "color": "#ffffff",
-                "float": "left",
-                "background": "rgba(0,0,0,0)"
-              },
-              {
-                "fontSrc": "/static/yticon.ttf",
-                "text": "\ue744",
-                "fontSize": "27",
-                "color": "#ffffff",
-                "background": "rgba(0,0,0,0)",
-                "redDot": true
-              }
-            ]
-          }
-        }
+        "navigationBarTitleText": "JoyMall 悦购商城",
+        "navigationStyle": "custom",
+        "enablePullDownRefresh": true
       }
     },
     {
@@ -59,30 +30,7 @@
       "path": "pages/user/user",
       "style": {
         "navigationBarTitleText": "我的",
-        "app-plus": {
-          "bounce": "none",
-          "titleNView": {
-            "type": "transparent",
-            "buttons": [
-              {
-                "fontSrc": "/static/yticon.ttf",
-                "text": "\ue60f",
-                "fontSize": "24",
-                "color": "#ffffff",
-                "width": "46px",
-                "background": "rgba(0,0,0,0)"
-              },
-              {
-                "fontSrc": "/static/yticon.ttf",
-                "text": "\ue744",
-                "fontSize": "28",
-                "color": "#ffffff",
-                "background": "rgba(0,0,0,0)",
-                "redDot": true
-              }
-            ]
-          }
-        }
+        "navigationStyle": "custom"
       }
     },
     {
@@ -122,7 +70,7 @@
       "path": "pages/product/product",
       "style": {
         "navigationStyle": "custom",
-        "navigationBarTitleText": "详情展示"
+        "navigationBarTitleText": "商品详情"
       }
     },
     {
@@ -135,7 +83,7 @@
     {
       "path": "pages/product/newProductList",
       "style": {
-        "navigationBarTitleText": "新鲜好物",
+        "navigationBarTitleText": "新品上架",
         "enablePullDownRefresh": true
       }
     },
@@ -168,7 +116,7 @@
     {
       "path": "pages/order/createOrder",
       "style": {
-        "navigationBarTitleText": "创建订单"
+        "navigationBarTitleText": "确认订单"
       }
     },
     {
@@ -290,40 +238,53 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "Mall商城",
+    "navigationBarTitleText": "JoyMall 悦购商城",
     "navigationBarBackgroundColor": "#FFFFFF",
-    "backgroundColor": "#f8f8f8"
+    "backgroundColor": "#f5f6f8"
   },
   "tabBar": {
-    "color": "#C0C4CC",
-    "selectedColor": "#fa436a",
-    "borderStyle": "black",
+    "color": "#737887",
+    "selectedColor": "#f63461",
+    "borderStyle": "white",
     "backgroundColor": "#ffffff",
     "list": [
       {
         "pagePath": "pages/index/index",
-        "iconPath": "static/tab-home.png",
-        "selectedIconPath": "static/tab-home-current.png",
+        "iconPath": "static/joy/home.png",
+        "selectedIconPath": "static/joy/home-active.png",
         "text": "首页"
       },
       {
         "pagePath": "pages/category/category",
-        "iconPath": "static/tab-cate.png",
-        "selectedIconPath": "static/tab-cate-current.png",
+        "iconPath": "static/joy/grid.png",
+        "selectedIconPath": "static/joy/grid-active.png",
         "text": "分类"
       },
       {
         "pagePath": "pages/cart/cart",
-        "iconPath": "static/tab-cart.png",
-        "selectedIconPath": "static/tab-cart-current.png",
+        "iconPath": "static/joy/cart.png",
+        "selectedIconPath": "static/joy/cart-active.png",
         "text": "购物车"
       },
       {
         "pagePath": "pages/user/user",
-        "iconPath": "static/tab-my.png",
-        "selectedIconPath": "static/tab-my-current.png",
+        "iconPath": "static/joy/user.png",
+        "selectedIconPath": "static/joy/user-active.png",
         "text": "我的"
       }
-    ]
+    ],
+    "height": "56px",
+    "iconWidth": "23px",
+    "fontSize": "11px",
+    "spacing": "4px"
+  },
+  "topWindow": {
+    "path": "windows/JoyHeader.vue",
+    "style": {
+      "height": "76px"
+    },
+    "matchMedia": {
+      "minWidth": 900
+    }
   }
 }

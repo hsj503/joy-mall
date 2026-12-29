@@ -1,71 +1,41 @@
 <template>
-  <view class="container">
-    <view
-      class="list-cell b-b m-t"
-      @click="navTo('个人资料')"
-      hover-class="cell-hover"
-      :hover-stay-time="50"
-    >
-      <text class="cell-tit">个人资料</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-    <view
-      class="list-cell b-b"
-      @click="navTo('/pages/address/address')"
-      hover-class="cell-hover"
-      :hover-stay-time="50"
-    >
-      <text class="cell-tit">收货地址</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-    <view
-      class="list-cell"
-      @click="navTo('实名认证')"
-      hover-class="cell-hover"
-      :hover-stay-time="50"
-    >
-      <text class="cell-tit">实名认证</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-
-    <view class="list-cell m-t">
-      <text class="cell-tit">消息推送</text>
-      <switch checked color="#fa436a" @change="switchChange" />
-    </view>
-    <view
-      class="list-cell m-t b-b"
-      @click="navTo('清除缓存')"
-      hover-class="cell-hover"
-      :hover-stay-time="50"
-    >
-      <text class="cell-tit">清除缓存</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-    <view
-      class="list-cell b-b"
-      @click="navToOuter('https://github.com/macrozheng/mall')"
-      hover-class="cell-hover"
-      :hover-stay-time="50"
-    >
-      <text class="cell-tit">关于 mall-app-web</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-    <view class="list-cell">
-      <text class="cell-tit">检查更新</text>
-      <text class="cell-tip">当前版本 1.0.0</text>
-      <text class="cell-more yticon icon-you"></text>
-    </view>
-    <view class="list-cell log-out-btn" @click="toLogout">
-      <text class="cell-tit">退出登录</text>
-    </view>
-  </view>
+  <view class="content"
+    ><view class="inner">
+      <view class="heading">账户设置</view>
+      <view class="summary">
+        <JoyIcon name="user" :size="24" color="#dc2851" />
+        <text class="username clamp">{{ memberStore.memberInfo?.username || '尚未登录' }}</text>
+        <button v-if="!memberStore.hasLogin" class="signin" @click="login">去登录</button>
+      </view>
+      <view class="links">
+        <button v-for="item in links" :key="item.title" @click="navigate(item)">
+          <JoyIcon :name="item.icon" :size="20" />{{ item.title }}
+          <JoyIcon name="chevron-right" color="#9d9fac" :size="16" />
+        </button>
+      </view>
+      <button v-if="memberStore.hasLogin" class="logout" @click="toLogout">
+        <JoyIcon name="logout" color="#df254f" :size="19" />退出登录
+      </button>
+    </view></view
+  >
 </template>
 
 <script setup lang="ts">
 import { useMemberStore } from '@/stores/member'
-// 获取会员store
+import JoyIcon from '@/components/JoyIcon.vue'
 const memberStore = useMemberStore()
-
+const links = [
+  { title: '收货地址', icon: 'location', url: '/pages/address/address', auth: true },
+  { title: '消息通知', icon: 'bell', url: '/pages/notice/notice' },
+  { title: '帮助中心', icon: 'message', url: '/pages/help/index' },
+  { title: '关于 JoyMall', icon: 'bag', url: 'https://github.com/hsj503/joy-mall' },
+]
+const login = () => uni.navigateTo({ url: '/pages/public/login' })
+function navigate(item: (typeof links)[number]) {
+  if (item.auth && !memberStore.hasLogin) return login()
+  if (item.url.startsWith('https:')) return navToOuter(item.url)
+  uni.navigateTo({ url: item.url })
+}
 // 退出登录
 const toLogout = () => {
   uni.showModal({
@@ -78,25 +48,11 @@ const toLogout = () => {
           icon: 'success',
         })
         setTimeout(() => {
-          uni.navigateBack()
+          uni.switchTab({ url: '/pages/user/user' })
         }, 200)
       }
     },
   })
-}
-
-// 页面内导航
-const navTo = (url: string) => {
-  if (url.includes('pages')) {
-    uni.navigateTo({
-      url: url,
-    })
-  } else {
-    uni.showToast({
-      title: `跳转到${url}`,
-      icon: 'none',
-    })
-  }
 }
 
 // 外部链接导航
@@ -119,64 +75,83 @@ const navToOuter = (url: string) => {
   })
   // #endif
 }
-
-// 消息推送开关
-const switchChange = (e: any) => {
-  const statusTip = e.detail.value ? '打开' : '关闭'
-  uni.showToast({
-    title: `${statusTip}消息推送`,
-    icon: 'none',
-  })
-}
 </script>
-
-<style lang="scss">
-page {
-  background: $page-color-base;
+<style scoped lang="scss">
+.content {
+  min-height: calc(100vh - var(--joy-top, 0px) - var(--window-top, 0px));
+  background: #f5f6f8;
+  padding: 16px;
+  color: #181a27;
 }
-.list-cell {
+.inner {
+  max-width: 720px;
+  margin: auto;
+}
+.heading {
+  display: none;
+  font-size: 28px;
+  font-weight: 750;
+  margin-bottom: 22px;
+}
+button {
+  margin: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  line-height: 1.5;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .content {
+    padding: 36px 32px;
+  }
+  .heading {
+    display: block;
+  }
+}
+.summary,
+.links,
+.logout {
+  padding: 4px 20px;
+  background: white;
+  border-radius: 18px;
+  margin-bottom: 16px;
+}
+.summary,
+button {
   display: flex;
-  align-items: baseline;
-  padding: 20upx $page-row-spacing;
-  line-height: 60upx;
-  position: relative;
-  background: #fff;
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+.summary {
+  padding: 24px 20px;
+  background: linear-gradient(125deg, #ffe1ea, #ebe5ff);
+}
+.username {
+  font-size: 18px;
+  font-weight: 700;
+}
+.signin {
+  margin-left: auto;
+  color: #da204c;
+}
+.links button {
+  width: 100%;
+  height: 60px;
+  justify-content: space-between;
+}
+.links button + button {
+  border-top: 1px solid #f1f2f4;
+}
+.links button :last-child {
+  margin-left: auto;
+}
+.logout {
   justify-content: center;
-  &.log-out-btn {
-    margin-top: 40upx;
-    .cell-tit {
-      color: $uni-color-primary;
-      text-align: center;
-      margin-right: 0;
-    }
-  }
-  &.cell-hover {
-    background: #fafafa;
-  }
-  &.b-b:after {
-    left: 30upx;
-  }
-  &.m-t {
-    margin-top: 16upx;
-  }
-  .cell-more {
-    align-self: baseline;
-    font-size: $font-lg;
-    color: $font-color-light;
-    margin-left: 10upx;
-  }
-  .cell-tit {
-    flex: 1;
-    font-size: $font-base + 2rpx;
-    color: $font-color-dark;
-    margin-right: 10upx;
-  }
-  .cell-tip {
-    font-size: $font-base;
-    color: $font-color-light;
-  }
-  switch {
-    transform: translateX(16upx) scale(0.84);
-  }
+  color: #df254f;
+  gap: 8px;
+  height: 54px;
 }
 </style>

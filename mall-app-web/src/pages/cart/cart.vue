@@ -1,455 +1,518 @@
 <template>
-  <view class="container">
-    <!-- 空白页 -->
-    <view v-if="!hasLogin || empty === true" class="empty">
-      <image src="/static/emptyCart.jpg" mode="aspectFit"></image>
-      <view v-if="hasLogin" class="empty-tips">
-        空空如也
-        <navigator class="navigator" url="../index/index" open-type="switchTab"
-          >随便逛逛></navigator
+  <view class="cart-page">
+    <view class="cart-shell">
+      <view class="cart-heading">购物车</view>
+      <view v-if="loading" class="empty">正在加载购物车…</view>
+      <view v-else-if="loadFailed" class="empty">
+        <text class="empty-title">暂时无法加载购物车</text>
+        <button class="primary" @click="loadData">重新加载</button>
+      </view>
+      <view v-else-if="!hasLogin || !cartList.length" class="empty">
+        <view class="illustration">
+          <view class="bag"><JoyIcon name="bag" :size="56" color="#f63461" /></view>
+          <view class="spark"><JoyIcon name="sparkle" :size="26" color="#f63461" /></view>
+        </view>
+        <text class="empty-title">{{ hasLogin ? '购物车还是空的' : '登录后查看购物车' }}</text>
+        <text class="sub">{{
+          hasLogin ? '去挑一挑喜欢的数码好物吧' : '在不同设备上继续选购喜欢的商品'
+        }}</text>
+        <navigator v-if="hasLogin" class="primary" url="/pages/index/index" open-type="switchTab"
+          >去逛逛</navigator
+        >
+        <navigator v-else class="primary" url="/pages/public/login">去登录</navigator>
+        <navigator v-if="!hasLogin" class="continue" url="/pages/index/index" open-type="switchTab"
+          >先去逛逛</navigator
         >
       </view>
-      <view v-else class="empty-tips">
-        空空如也
-        <view class="navigator" @click="handleNavToLogin">去登陆</view>
-      </view>
-    </view>
-    <view v-else>
-      <!-- 列表 -->
-      <view class="cart-list">
-        <block v-for="(item, index) in cartList" :key="item.id">
-          <view class="cart-item" :class="{ 'b-b': index !== cartList.length - 1 }">
-            <view class="image-wrapper" @click="handleNavToProductDetail(item.productId)">
+      <view v-else class="cart-body">
+        <view class="cart-list">
+          <view class="list-head">
+            <text>全部商品 · {{ cartList.length }}</text>
+            <button class="clear-btn" :disabled="busy" @click="handleClearCart">清空购物车</button>
+          </view>
+          <view v-for="(item, index) in cartList" :key="item.id" class="cart-item">
+            <button
+              class="check-hit"
+              :aria-label="item.checked ? '取消选择' : '选择商品'"
+              @click="item.checked = !item.checked"
+            >
+              <view class="checkbox" :class="{ checked: item.checked }">
+                <JoyIcon v-if="item.checked" name="check" :size="13" color="#fff" />
+              </view>
+            </button>
+            <navigator class="image-wrapper" :url="'/pages/product/product?id=' + item.productId">
               <image
                 :src="item.productPic"
-                :class="[item.loaded]"
-                mode="aspectFill"
-                lazy-load
-                @load="handleImageLoad(index)"
-                @error="handleImageError(index)"
-              ></image>
-              <view
-                class="yticon icon-xuanzhong2 checkbox"
-                :class="{ checked: item.checked }"
-                @click.stop="handleCheck(index)"
-              ></view>
+                mode="aspectFit"
+                @error="item.productPic = '/static/errorImage.jpg'"
+              />
+            </navigator>
+            <view class="item-right">
+              <navigator :url="'/pages/product/product?id=' + item.productId">
+                <text class="title ellipsis">{{ item.productName }}</text>
+                <text class="attr">{{ item.spDataStr }}</text>
+              </navigator>
+              <view class="controls">
+                <text class="price">¥{{ item.price }}</text>
+                <uni-number-box
+                  :min="1"
+                  :max="100"
+                  :value="item.quantity"
+                  :index="index"
+                  :disabled="busy"
+                  @eventChange="handleNumberChange"
+                />
+              </view>
             </view>
-            <view class="item-right" @click="handleNavToProductDetail(item.productId)">
-              <text class="clamp title">{{ item.productName }}</text>
-              <text class="clamp attr">{{ item.spDataStr }}</text>
-              <text class="price">¥{{ item.price }}</text>
-              <uni-number-box
-                class="step"
-                :min="1"
-                :max="100"
-                :value="item.quantity"
-                :index="index"
-                @eventChange="handleNumberChange"
-                @click.stop
-              ></uni-number-box>
-            </view>
-            <text class="del-btn yticon icon-fork" @click.stop="handleDeleteCartItem(index)"></text>
+            <button
+              class="del-btn"
+              aria-label="移除商品"
+              :disabled="busy"
+              @click="handleDeleteCartItem(item)"
+            >
+              <JoyIcon name="trash" :size="17" color="#767b8c" />
+            </button>
           </view>
-        </block>
-      </view>
-      <!-- 底部菜单栏 -->
-      <view class="action-section">
-        <view class="checkbox">
-          <image
-            :src="allChecked ? '/static/selected.png' : '/static/select.png'"
-            mode="aspectFit"
-            @click="handleCheckAll"
-          ></image>
-          <view class="clear-btn" :class="{ show: allChecked }" @click="handleClearCart">清空</view>
         </view>
-        <view class="total-box">
-          <text class="price">¥{{ totalPrice }}元</text>
+        <view class="action-section">
+          <text class="summary-heading">结算明细</text>
+          <button class="select-all" @click="handleCheckAll">
+            <view class="checkbox" :class="{ checked: allChecked }">
+              <JoyIcon v-if="allChecked" name="check" :size="13" color="#fff" /> </view
+            >全选
+          </button>
+          <view class="total-box">
+            <text>合计</text><text class="price">¥{{ totalPrice }}</text>
+          </view>
+          <button
+            class="primary confirm-btn"
+            :disabled="!selected.length || busy"
+            @click="handleCreateOrder"
+          >
+            去结算{{ quantity ? ' (' + quantity + ')' : '' }}
+          </button>
         </view>
-        <button type="primary" class="no-border confirm-btn" @click="handleCreateOrder"
-          >去结算</button
-        >
       </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useMemberStore } from '@/stores/member'
 import { getCartListAPI, deleteCartAPI, updateCartQuantityAPI, clearCartAPI } from '@/apis/cart'
 import type { CartItem } from '@/types/cart'
 import uniNumberBox from '@/components/uni-number-box.vue'
+import JoyIcon from '@/components/JoyIcon.vue'
 
-// ===== Store 相关 =====
-// 获取会员store
-const memberStore = useMemberStore()
-// 是否登录
-const hasLogin = computed(() => !!memberStore.memberInfo)
-
-// ===== 页面数据 =====
-// 购物车中商品总价
-const totalPrice = ref(0)
-// 购物车中商品是否全部选中
-const allChecked = ref(false)
-// 购物车中商品是否为空
-const empty = ref(false)
-// 购物车中商品列表
+const member = useMemberStore()
+const hasLogin = computed(() => !!member.memberInfo)
 const cartList = ref<CartItem[]>([])
-// ===== 数据加载 =====
-// 加载购物车数据
-const loadData = async () => {
-  if (!hasLogin.value) {
-    return
+const selected = computed(() => cartList.value.filter((item) => item.checked))
+const allChecked = computed(() => selected.value.length === cartList.value.length)
+const quantity = computed(() =>
+  selected.value.reduce((sum, item) => sum + Number(item.quantity), 0),
+)
+const totalPrice = computed(() =>
+  Number(selected.value.reduce((sum, item) => sum + item.price * item.quantity, 0).toFixed(2)),
+)
+const loading = ref(false)
+const loadFailed = ref(false)
+const busy = ref(false)
+
+const formatSpecs = (raw: string) => {
+  try {
+    return JSON.parse(raw)
+      .map((attr: { value: string }) => attr.value)
+      .join(' / ')
+  } catch {
+    return raw || ''
   }
+}
+
+let requestId = 0
+const loadData = async () => {
+  const id = ++requestId
+  loading.value = hasLogin.value
+  loadFailed.value = false
+  cartList.value = []
+  if (!hasLogin.value) return
   try {
     const res = await getCartListAPI()
-    const list = res.data as CartItem[]
-    cartList.value = list.map((item) => {
-      item.checked = true
-      item.loaded = 'loaded'
-      const spDataArr = JSON.parse(item.productAttr)
-      let spDataStr = ''
-      for (const attr of spDataArr) {
-        spDataStr += attr.key
-        spDataStr += ':'
-        spDataStr += attr.value
-        spDataStr += ';'
-      }
-      item.spDataStr = spDataStr
-      return item
-    })
-    calcTotal()
-  } catch (e) {
-    console.error('加载购物车失败', e)
+    if (id !== requestId) return
+    cartList.value = (res.data || []).map((item) => ({
+      ...item,
+      checked: true,
+      spDataStr: formatSpecs(item.productAttr),
+    }))
+  } catch {
+    if (id === requestId) loadFailed.value = true
+  } finally {
+    if (id === requestId) loading.value = false
   }
 }
-
-// ===== 生命周期 =====
-// 监听购物车列表变化
-watch(
-  () => cartList.value.length,
-  (len) => {
-    empty.value = len === 0
-  },
-)
-
-// 页面显示时调用
 onShow(() => {
-  loadData()
+  void loadData()
 })
 
-// ===== 事件处理方法 =====
-// 图片加载完成
-const handleImageLoad = (index: number) => {
-  cartList.value[index].loaded = 'loaded'
-}
-
-// 图片加载失败
-const handleImageError = (index: number) => {
-  cartList.value[index].productPic = '/static/errorImage.jpg'
-}
-
-// 跳转登录
-const handleNavToLogin = () => {
-  uni.navigateTo({
-    url: '/pages/public/login',
-  })
-}
-
-// 选择商品
-const handleCheck = (index: number) => {
-  cartList.value[index].checked = !cartList.value[index].checked
-  calcTotal()
-}
-
-// 全选商品
 const handleCheckAll = () => {
   const checked = !allChecked.value
   cartList.value.forEach((item) => {
     item.checked = checked
   })
-  allChecked.value = checked
-  calcTotal()
 }
 
-// 修改商品数量
 const handleNumberChange = async (data: { number: number; index: number }) => {
-  const cartItem = cartList.value[data.index]
+  const item = cartList.value[data.index]
+  if (!item || busy.value) return
+  busy.value = true
   try {
-    await updateCartQuantityAPI({ id: cartItem.id, quantity: data.number })
-    cartItem.quantity = data.number
-    calcTotal()
-  } catch (e) {
-    console.error('更新数量失败', e)
+    await updateCartQuantityAPI({ id: item.id, quantity: data.number })
+    item.quantity = data.number
+  } catch {
+    uni.showToast({ title: '数量更新失败，请重试', icon: 'none' })
+  } finally {
+    busy.value = false
   }
 }
 
-// 删除商品
-const handleDeleteCartItem = async (index: number) => {
-  const row = cartList.value[index]
-  try {
-    await deleteCartAPI({ ids: row.id })
-    cartList.value.splice(index, 1)
-    calcTotal()
-    uni.hideLoading()
-  } catch (e) {
-    console.error('删除失败', e)
-  }
-}
-
-// 跳转到商品详情
-const handleNavToProductDetail = (productId: number) => {
-  uni.navigateTo({
-    url: `/pages/product/product?id=${productId}`,
-  })
-}
-
-// 清空购物车
-const handleClearCart = () => {
+const confirmRemoval = (item?: CartItem) => {
+  if (busy.value) return
   uni.showModal({
-    content: '清空购物车？',
-    success: async (e) => {
-      if (e.confirm) {
-        try {
+    title: item ? '移除这件商品？' : '清空购物车？',
+    content: item?.productName || '购物车内的全部商品都会被移除。',
+    confirmText: item ? '移除' : '清空',
+    confirmColor: '#f63461',
+    success: async (result) => {
+      if (!result.confirm || busy.value) return
+      busy.value = true
+      try {
+        if (item) {
+          await deleteCartAPI({ ids: item.id })
+          cartList.value = cartList.value.filter((row) => row.id !== item.id)
+        } else {
           await clearCartAPI()
           cartList.value = []
-        } catch (err) {
-          console.error('清空失败', err)
         }
+      } catch {
+        uni.showToast({ title: '操作失败，请重试', icon: 'none' })
+      } finally {
+        busy.value = false
       }
     },
   })
 }
-
-// 去结算
+const handleDeleteCartItem = (item: CartItem) => confirmRemoval(item)
+const handleClearCart = () => confirmRemoval()
 const handleCreateOrder = () => {
-  const list = cartList.value
-  const cartIds: string[] = []
-  list.forEach((item) => {
-    if (item.checked) {
-      cartIds.push(item.id)
-    }
-  })
-  if (cartIds.length === 0) {
-    uni.showToast({
-      title: '您还未选择要下单的商品！',
-      duration: 1000,
-    })
-    return
-  }
-  uni.navigateTo({
-    url: `/pages/order/createOrder?cartIds=${JSON.stringify(cartIds)}`,
-  })
-}
-
-// ===== 其他方法 =====
-// 计算商品总价
-const calcTotal = () => {
-  const list = cartList.value
-  if (list.length === 0) {
-    empty.value = true
-    totalPrice.value = 0
-    return
-  }
-  let sum = 0
-  let checked = true
-  list.forEach((item) => {
-    const price = item.price || 0
-    const quantity = item.quantity || 0
-    if (item.checked === true) {
-      sum += price * quantity
-    } else if (checked === true) {
-      checked = false
-    }
-  })
-  allChecked.value = checked
-  totalPrice.value = Number(sum.toFixed(2))
+  if (busy.value || !selected.value.length) return
+  const cartIds = selected.value.map((item) => item.id)
+  uni.navigateTo({ url: '/pages/order/createOrder?cartIds=' + JSON.stringify(cartIds) })
 }
 </script>
 
 <style lang="scss" scoped>
-.container {
-  padding-bottom: 134rpx;
-
-  .empty {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100vh;
-    padding-bottom: 100rpx;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    background: #fff;
-
-    image {
-      width: 240rpx;
-      height: 160rpx;
-      margin-bottom: 30rpx;
-    }
-
-    .empty-tips {
-      display: flex;
-      font-size: 26rpx;
-      color: #c0c4cc;
-
-      .navigator {
-        color: #fa436a;
-        margin-left: 16rpx;
-      }
-    }
-  }
+.cart-page {
+  background: #f5f6f8;
+  min-height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  color: #181a27;
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  font-size: 14px;
 }
-
-.cart-item {
+.cart-shell {
+  max-width: 1200px;
+  margin: auto;
+}
+.cart-heading,
+.summary-heading {
+  display: none;
+}
+button {
+  font-size: inherit;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+.empty,
+.cart-list {
+  border-radius: 18px;
+  background: white;
+}
+.empty {
+  min-height: 55vh;
   display: flex;
-  position: relative;
-  padding: 30rpx 40rpx;
-
-  .image-wrapper {
-    width: 230rpx;
-    height: 230rpx;
-    flex-shrink: 0;
-    position: relative;
-
-    image {
-      width: 100%;
-      height: 100%;
-      border-radius: 8rpx;
-    }
-  }
-
-  .checkbox {
-    position: absolute;
-    left: -16rpx;
-    top: -16rpx;
-    z-index: 8;
-    font-size: 44rpx;
-    line-height: 1;
-    padding: 4rpx;
-    color: #c0c4cc;
-    background: #fff;
-    border-radius: 50px;
-  }
-
-  .item-right {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    overflow: hidden;
-    position: relative;
-    padding-left: 30rpx;
-
-    .title,
-    .price {
-      font-size: 30rpx;
-      color: #303133;
-      height: 40rpx;
-      line-height: 40rpx;
-    }
-
-    .attr {
-      font-size: 26rpx;
-      color: #909399;
-      height: 50rpx;
-      line-height: 50rpx;
-    }
-
-    .price {
-      height: 50rpx;
-      line-height: 50rpx;
-    }
-  }
-
-  .del-btn {
-    padding: 4rpx 10rpx;
-    font-size: 34rpx;
-    height: 50rpx;
-    color: #909399;
-  }
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 16px;
 }
-
-.action-section {
-  /* #ifdef H5 */
-  margin-bottom: 100rpx;
-  /* #endif */
-  position: fixed;
-  left: 30rpx;
-  bottom: calc(30rpx + env(safe-area-inset-bottom));
-  z-index: 95;
+.illustration {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #ffecf2, #fff8fa);
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+}
+.bag {
+  padding: 14px;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 0 10px 22px #ed2b561a;
+  transform: rotate(-9deg);
+}
+.spark {
+  position: absolute;
+  right: 0;
+  top: 5px;
+}
+.empty-title {
+  font-weight: 700;
+  font-size: 21px;
+}
+.sub {
+  color: #727686;
+  margin-top: 9px;
+  font-size: 13px;
+}
+.continue {
+  margin-top: 20px;
+  color: #727686;
+}
+.primary {
+  background: #f63461;
+  color: white;
+  padding: 0 20px;
+  font-size: 15px;
+  line-height: 46px;
+  font-weight: 600;
+  border-radius: 40px;
+}
+.primary[disabled] {
+  background: #ecc0c9;
+  color: white;
+}
+.empty .primary {
+  margin-top: 28px;
+  min-width: 160px;
+}
+.list-head,
+.cart-item,
+.controls,
+.select-all,
+.action-section,
+.total-box {
   display: flex;
   align-items: center;
-  width: 690rpx;
-  height: 100rpx;
-  padding: 0 30rpx;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 20rpx 0 rgba(0, 0, 0, 0.5);
-  border-radius: 16rpx;
-
-  .checkbox {
-    height: 52rpx;
-    position: relative;
-
-    image {
-      width: 52rpx;
-      height: 100%;
-      position: relative;
-      z-index: 5;
-    }
+}
+.list-head,
+.controls {
+  justify-content: space-between;
+}
+.list-head {
+  padding: 16px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.clear-btn {
+  color: #727686;
+  font-weight: 400;
+  font-size: 13px;
+  padding: 4px;
+}
+.cart-item {
+  position: relative;
+  gap: 10px;
+  border-top: 1px solid #eff0f4;
+  padding: 18px 14px 18px 6px;
+}
+.check-hit {
+  width: 32px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-right: -7px;
+}
+.checkbox {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid #cbd0db;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.checked {
+  background: #f63461;
+  border-color: #f63461;
+}
+.image-wrapper {
+  width: clamp(68px, 21vw, 110px);
+  height: clamp(78px, 23vw, 110px);
+  flex: none;
+  background: #f7f8fa;
+  border-radius: 12px;
+}
+.image-wrapper image {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+}
+.item-right {
+  min-width: 0;
+  flex: 1;
+}
+.title {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  margin-right: 24px;
+}
+.attr {
+  color: #727686;
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.del-btn {
+  position: absolute;
+  top: 11px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.controls {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.price {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f63461;
+}
+.action-section {
+  position: fixed;
+  bottom: var(--window-bottom, 0px);
+  left: 0;
+  right: 0;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: white;
+  box-shadow: 0 -4px 20px #181a2708;
+  gap: 12px;
+  z-index: 8;
+}
+.select-all {
+  gap: 6px;
+  font-size: 13px;
+}
+.total-box {
+  gap: 5px;
+  margin-left: auto;
+  font-size: 13px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.total-box .price {
+  font-size: 20px;
+}
+@media (max-width: 365px) {
+  .action-section {
+    gap: 8px;
+    padding-inline: 11px;
   }
-
-  .clear-btn {
-    position: absolute;
-    left: 26rpx;
-    top: 0;
-    z-index: 4;
-    width: 0;
-    height: 52rpx;
-    line-height: 52rpx;
-    padding-left: 38rpx;
-    font-size: 28rpx;
-    color: #fff;
-    background: #c0c4cc;
-    border-radius: 0 50px 50px 0;
-    opacity: 0;
-    transition: 0.2s;
-
-    &.show {
-      opacity: 1;
-      width: 120rpx;
-    }
-  }
-
-  .total-box {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    text-align: right;
-    padding-right: 40rpx;
-
-    .price {
-      font-size: 32rpx;
-      color: #303133;
-    }
-  }
-
   .confirm-btn {
-    padding: 0 38rpx;
-    margin: 0;
-    border-radius: 100px;
-    height: 76rpx;
-    line-height: 76rpx;
-    font-size: 30rpx;
-    background: #fa436a;
-    box-shadow: 1px 2px 5px rgba(217, 60, 93, 0.72);
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .total-box .price {
+    font-size: 16px;
+  }
+  .cart-item {
+    gap: 6px;
   }
 }
-
-.action-section .checkbox.checked,
-.cart-item .checkbox.checked {
-  color: #fa436a;
+@media (min-width: 900px) {
+  .cart-page {
+    padding: 42px 32px 80px;
+    min-height: calc(100vh - var(--joy-top, 0px));
+  }
+  .cart-heading {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 26px;
+  }
+  .cart-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 24px;
+  }
+  .cart-list {
+    padding: 0 26px;
+  }
+  .list-head {
+    font-size: 18px;
+    padding: 21px 0;
+  }
+  .cart-item {
+    padding: 26px 0;
+    gap: 20px;
+  }
+  .del-btn {
+    right: 0;
+    top: 21px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .attr {
+    font-size: 14px;
+  }
+  .price {
+    font-size: 20px;
+  }
+  .controls {
+    margin-top: 20px;
+  }
+  .action-section {
+    position: sticky;
+    top: calc(var(--joy-top, 0px) + 24px);
+    bottom: auto;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: none;
+    padding: 26px;
+    border-radius: 18px;
+    gap: 21px;
+  }
+  .summary-heading {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .select-all {
+    width: fit-content;
+  }
+  .total-box {
+    margin: 0;
+    justify-content: space-between;
+    border-top: 1px solid #eff0f4;
+    padding-top: 22px;
+    font-size: 15px;
+  }
+  .total-box .price {
+    font-size: 24px;
+  }
 }
 </style>

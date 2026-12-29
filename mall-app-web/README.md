@@ -1,3 +1,45 @@
+# JoyMall 悦购商城
+
+[项目首页](../README.md) · [本地启动](../scripts/README.md) · [三分钟演示](../docs/demo/joymall.mp4) · [商品图册](../docs/catalog.md)
+
+同一套 uni-app、Vue 3 和 TypeScript 代码适配手机与桌面浏览器。屏幕宽度达到 900 像素后，商城切换为顶部导航，商品列表旁显示筛选条件，购物车和确认订单页分栏显示商品与金额。
+
+![JoyMall 桌面首页](../docs/demo/storefront.png)
+
+## 试用商城
+
+按[启动指南](../scripts/README.md)启动服务，打开[本机商城](http://127.0.0.1:5173/)。
+
+1. **查找商品**　在首页打开「AI 智能导购」，输入 `iPhone 17e`。点「展开对话」继续查看商品卡和召回来源。对话保存在当前页面会话中，刷新浏览器、切换账号或选择「新会话」会清空界面记录。
+2. **核对规格与金额**　登录演示会员，从推荐卡进入「选规格」。选择浅粉色和 256G，加购后修改数量，在确认订单页核对商品清单和预计应付金额。
+3. **观察独立秒杀**　在后台准备好活动，再从首页进入「限时秒杀」。未支付订单关闭后，页面显示回补后的库存。队列配置和验证方法见[演示脚本](../mall-master/docs/demo-script.md)。
+
+![移动端的导购、加购与秒杀流程](../docs/demo/preview.gif)
+
+演示使用模拟 AI 回答和向量结果。帮助中心提供本地常见问题搜索。演示不涉及真实付款。
+
+## 开发与验证
+
+在 `mall-app-web` 目录安装依赖后执行以下命令。
+
+```powershell
+npm run tsc
+node --experimental-strip-types --test tests/catalog.test.mjs tests/seckill.test.mjs
+npx vite build --emptyOutDir false
+```
+
+| 入口 | 代码 |
+| --- | --- |
+| 首页和桌面导航 | [首页](src/pages/index/index.vue) · [导航栏](src/windows/JoyHeader.vue) · [分类规则](src/utils/catalog.ts) |
+| 商品展示与筛选 | [商品卡](src/components/JoyProduct.vue) · [列表](src/pages/product/list.vue) · [分页](src/composables/useJoyFeed.ts) |
+| 导购会话 | [对话面板](src/components/JoyConversation.vue) · [会话状态](src/composables/useAiChat.ts) |
+| 交易与订单 | [购物车](src/pages/cart/cart.vue) · [确认订单](src/pages/order/createOrder.vue) · [秒杀](src/pages/seckill/index.vue) |
+
+本项目基于 [macrozheng/mall-app-web](https://github.com/macrozheng/mall-app-web) 二次开发，沿用 [Apache License 2.0](LICENSE.txt)。
+
+<details>
+<summary>上游项目原始说明及原版界面</summary>
+
 # mall-app-web
 
 <p>
@@ -96,3 +138,5 @@ src -- 源码目录
 [Apache License 2.0](https://github.com/macrozheng/mall-app-web/blob/master/LICENSE)
 
 Copyright (c) 2020-2026 macrozheng
+
+</details>

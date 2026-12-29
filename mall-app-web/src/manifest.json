@@ -1,7 +1,7 @@
 {
-  "name": "mall-app-web",
+  "name": "JoyMall 悦购商城",
   "appid": "",
-  "description": "",
+  "description": "JoyMall 数码商城，支持智能导购与限时秒杀。",
   "versionName": "3.0.0",
   "versionCode": 3,
   "transformPx": false,

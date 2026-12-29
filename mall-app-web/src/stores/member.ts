@@ -28,7 +28,6 @@ export const useMemberStore = defineStore(
       const token = `${loginData.tokenHead}${loginData.token}`
       uni.setStorageSync('token', token)
       uni.setStorageSync('username', username)
-      uni.setStorageSync('password', password)
 
       // 3. 获取用户信息
       const memberRes = await getMemberInfoAPI()

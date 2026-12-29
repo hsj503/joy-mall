@@ -1,80 +1,109 @@
 <template>
   <view class="content">
+    <view class="section-title">我的订单</view>
     <view class="navbar">
-      <view
+      <button
         v-for="(item, index) in navList"
-        :key="index"
+        :key="item.state"
         class="nav-item"
         :class="{ current: tabCurrentIndex === index }"
-        @click="handleTabClick(index)"
+        @click="changeTab(index)"
       >
         {{ item.text }}
-      </view>
+      </button>
     </view>
-
     <swiper
       :current="tabCurrentIndex"
       class="swiper-box"
-      :duration="300"
+      :duration="240"
       @change="handleSwiperChange"
     >
-      <swiper-item v-for="(tabItem, tabIndex) in navList" :key="tabIndex" class="tab-content">
-        <scroll-view class="list-scroll-content" scroll-y @scrolltolower="loadData('add')">
-          <!-- 空白页 -->
-          <empty v-if="orderList == null || orderList.length === 0"></empty>
-
-          <!-- 订单列表 -->
-          <view v-for="(item, index) in orderList" :key="index" class="order-item">
-            <view class="i-top b-b">
+      <swiper-item v-for="(tab, index) in navList" :key="tab.state">
+        <scroll-view
+          v-if="tabCurrentIndex === index"
+          class="list-scroll-content"
+          scroll-y
+          @scrolltolower="loadData('add')"
+        >
+          <view v-if="!orderList.length" class="empty">
+            <view class="empty-icon"><JoyIcon name="bag" :size="37" color="#f63461" /></view>
+            <text>{{
+              failed
+                ? '订单加载失败'
+                : loadingType === 'loading'
+                ? '正在获取订单'
+                : '还没有相关订单'
+            }}</text>
+            <button v-if="failed" class="action-btn" @click="loadData()">重新加载</button>
+            <button v-else-if="loadingType !== 'loading'" class="action-btn recom" @click="shop"
+              >去逛逛</button
+            >
+          </view>
+          <view v-for="item in orderList" :key="item.id" class="order-item">
+            <view class="i-top">
               <text class="time">{{ formatDateTime(item.createTime) }}</text>
-              <text class="state" :style="{ color: '#fa436a' }">{{
-                formatStatus(item.status)
-              }}</text>
-              <text
+              <text class="state">{{ formatStatus(item.status) }}</text>
+              <button
                 v-if="item.status === 3 || item.status === 4"
-                class="del-btn yticon icon-iconfontshanchu1"
+                class="delete"
+                aria-label="删除订单"
                 @click="handleDeleteOrder(item.id)"
-              ></text>
+              >
+                <JoyIcon name="trash" :size="18" color="#727686" />
+              </button>
             </view>
             <view
-              v-for="(orderItem, itemIndex) in item.orderItemList"
-              :key="itemIndex"
+              v-for="line in item.orderItemList"
+              :key="line.id"
               class="goods-box-single"
               @click="handleShowOrderDetail(item.id)"
             >
-              <image class="goods-img" :src="orderItem.productPic" mode="aspectFill"></image>
+              <image class="goods-img" :src="line.productPic" mode="aspectFit" />
               <view class="right">
-                <text class="title clamp">{{ orderItem.productName }}</text>
-                <text class="attr-box"
-                  >{{ formatProductAttr(orderItem.productAttr) }} x
-                  {{ orderItem.productQuantity }}</text
+                <text class="title ellipsis">{{ line.productName }}</text>
+                <text class="attr-box clamp">{{ formatProductAttr(line.productAttr) }}</text>
+                <view class="price-line"
+                  ><text>¥{{ line.productPrice }}</text
+                  >× {{ line.productQuantity }}</view
                 >
-                <text class="price">{{ orderItem.productPrice }}</text>
               </view>
             </view>
-
             <view class="price-box">
-              共
-              <text class="num">{{ calcTotalQuantity(item) }}</text>
-              件商品 实付款
-              <text class="price">{{ item.payAmount }}</text>
+              共 {{ calcTotalQuantity(item) }} 件
+              <text>{{
+                item.status === 0 ? '应付款' : item.status === 4 ? '订单金额' : '实付款'
+              }}</text>
+              <text class="price">¥{{ item.payAmount }}</text>
             </view>
-            <view v-if="item.status === 0" class="action-box b-t">
-              <button class="action-btn" @click="handleCancelOrder(item.id)">取消订单</button>
-              <button class="action-btn recom" @click="handlePayOrder(item.id)">立即付款</button>
-            </view>
-            <view v-if="item.status === 2" class="action-box b-t">
-              <button class="action-btn">查看物流</button>
-              <button class="action-btn recom" @click="handleReceiveOrder(item.id)">
-                确认收货
-              </button>
-            </view>
-            <view v-if="item.status === 3" class="action-box b-t">
-              <button class="action-btn recom">评价商品</button>
+            <view class="action-box">
+              <button class="action-btn" @click="handleShowOrderDetail(item.id)">订单详情</button>
+              <button
+                v-if="item.status === 0"
+                class="action-btn"
+                @click="handleCancelOrder(item.id)"
+                >取消订单</button
+              >
+              <button
+                v-if="item.status === 0"
+                class="action-btn recom"
+                @click="handlePayOrder(item.id)"
+                >立即付款</button
+              >
+              <button
+                v-if="item.status === 2"
+                class="action-btn recom"
+                @click="handleReceiveOrder(item.id)"
+                >确认收货</button
+              >
             </view>
           </view>
-
-          <uni-load-more :status="loadingType"></uni-load-more>
+          <button
+            v-if="orderList.length && loadingType !== 'noMore'"
+            class="load"
+            @click="loadData('add')"
+          >
+            {{ loadingType === 'loading' ? '加载中…' : '加载更多' }}
+          </button>
         </scroll-view>
       </swiper-item>
     </swiper>
@@ -83,7 +112,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { onLoad, onPullDownRefresh } from '@dcloudio/uni-app'
+import { onLoad, onShow, onPullDownRefresh } from '@dcloudio/uni-app'
 import { formatDate } from '@/utils/date'
 import {
   getOrderListAPI,
@@ -92,105 +121,68 @@ import {
   deleteOrderAPI,
 } from '@/apis/order'
 import type { OmsOrderDetail } from '@/types/order'
-import type { PageParam } from '@/types/common'
+import JoyIcon from '@/components/JoyIcon.vue'
 
-// ===== 导航数据 =====
-// Tab 导航列表
+// state 是旧入口使用的下标，新增待发货时保留已有链接。
 const navList = [
-  { state: -1, text: '全部' },
-  { state: 0, text: '待付款' },
-  { state: 2, text: '待收货' },
-  { state: 3, text: '已完成' },
-  { state: 4, text: '已取消' },
+  { state: 0, status: -1, text: '全部' },
+  { state: 1, status: 0, text: '待付款' },
+  { state: 5, status: 1, text: '待发货' },
+  { state: 2, status: 2, text: '待收货' },
+  { state: 3, status: 3, text: '已完成' },
+  { state: 4, status: 4, text: '已关闭' },
 ]
-
-// ===== 页面数据 =====
-// 当前选中的Tab索引
 const tabCurrentIndex = ref(0)
-// 订单列表
 const orderList = ref<OmsOrderDetail[]>([])
-// 加载状态：more-加载更多 / loading-加载中 / nomore-没有更多
 const loadingType = ref<'more' | 'loading' | 'noMore'>('more')
-// 分页请求参数
-const searchParam = ref<PageParam & { status: number }>({
-  status: -1,
-  pageNum: 1,
-  pageSize: 5,
-})
+const failed = ref(false)
+let requestId = 0
+let page = 0
+const shop = () => uni.switchTab({ url: '/pages/index/index' })
 
-// ===== loadData =====
-// 加载订单列表数据
-const loadData = async (type: 'refresh' | 'add' = 'refresh') => {
-  if (type === 'refresh') {
-    searchParam.value.pageNum = 1
-  } else {
-    searchParam.value.pageNum++
-  }
-
-  const index = tabCurrentIndex.value
-  const navItem = navList[index]
-
-  if (loadingType.value === 'loading') {
-    // 防止重复加载
-    return
-  }
-
-  searchParam.value.status = navItem.state
+const loadData = async (type: 'add' | 'refresh' = 'refresh') => {
+  if (type === 'add' && loadingType.value !== 'more') return
+  const id = ++requestId
+  const pageNum = type === 'add' ? page + 1 : 1
   loadingType.value = 'loading'
-
+  failed.value = false
   try {
-    const res = await getOrderListAPI(searchParam.value)
-    const list = res.data.list
-    if (type === 'refresh') {
-      orderList.value = list
-      loadingType.value = 'more'
-    } else {
-      if (list != null && list.length > 0) {
-        orderList.value = orderList.value.concat(list)
-        loadingType.value = 'more'
-      } else {
-        searchParam.value.pageNum--
-        loadingType.value = 'noMore'
-      }
-    }
-  } catch (e) {
-    console.error('加载订单列表失败', e)
+    const { data } = await getOrderListAPI({
+      status: navList[tabCurrentIndex.value].status,
+      pageNum,
+      pageSize: 5,
+    })
+    if (id !== requestId) return
+    page = pageNum
+    orderList.value = page === 1 ? data.list : [...orderList.value, ...data.list]
+    loadingType.value = page >= data.totalPage || data.list.length < 5 ? 'noMore' : 'more'
+  } catch {
+    if (id !== requestId) return
+    failed.value = true
     loadingType.value = 'more'
-  }
-
-  // 下拉刷新时停止刷新动画
-  if (type === 'refresh') {
-    uni.stopPullDownRefresh()
+  } finally {
+    if (type === 'refresh') uni.stopPullDownRefresh()
   }
 }
 
-// ===== onLoad =====
-// 页面加载时执行
 onLoad((options) => {
-  if (options?.state != null) {
-    tabCurrentIndex.value = +options.state
-  }
-  loadData()
+  tabCurrentIndex.value = Math.max(
+    0,
+    navList.findIndex((tab) => tab.state === Number(options?.state)),
+  )
 })
+onShow(() => loadData())
+onPullDownRefresh(() => loadData())
 
-// ===== onPullDownRefresh =====
-// 下拉刷新
-onPullDownRefresh(() => {
-  loadData('refresh')
-})
-
-// ===== 事件处理方法 =====
-
-// Swiper切换
-const handleSwiperChange = (e: { detail: { current: number } }) => {
-  tabCurrentIndex.value = e.detail.current
-  loadData()
-}
-
-// 顶部Tab点击
-const handleTabClick = (index: number) => {
+const changeTab = (index: number) => {
+  if (tabCurrentIndex.value === index) return
   tabCurrentIndex.value = index
+  orderList.value = []
+  page = 0
+  loadData()
 }
+const handleSwiperChange = (event: { detail: { current: number } }) =>
+  changeTab(event.detail.current)
 
 // 删除订单
 const handleDeleteOrder = (orderId: number) => {
@@ -286,15 +278,9 @@ const formatStatus = (status: number): string => {
 // 格式化商品属性
 const formatProductAttr = (jsonAttr: string): string => {
   try {
-    const attrArr = JSON.parse(jsonAttr)
-    let attrStr = ''
-    for (const attr of attrArr) {
-      attrStr += attr.key
-      attrStr += ':'
-      attrStr += attr.value
-      attrStr += ';'
-    }
-    return attrStr
+    return JSON.parse(jsonAttr)
+      .map((attr: { value: string }) => attr.value)
+      .join(' · ')
   } catch {
     return jsonAttr
   }
@@ -303,7 +289,7 @@ const formatProductAttr = (jsonAttr: string): string => {
 // 格式化日期时间
 const formatDateTime = (time: string | null | undefined): string => {
   if (time == null || time === '') {
-    return 'N/A'
+    return '—'
   }
   const date = new Date(time)
   return formatDate(date, 'yyyy-MM-dd hh:mm:ss')
@@ -321,241 +307,213 @@ const calcTotalQuantity = (order: OmsOrderDetail): number => {
 }
 </script>
 
-<style lang="scss">
-page {
-  background: $page-color-base;
-  height: 100%;
-}
-</style>
-
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .content {
-  background: $page-color-base;
-  height: 100%;
-}
-
-.swiper-box {
-  height: calc(100% - 40px);
-}
-
-.list-scroll-content {
-  height: 100%;
-}
-
-.navbar {
-  display: flex;
-  height: 40px;
-  padding: 0 5px;
-  background: #fff;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
-  position: relative;
-  z-index: 10;
-
-  .nav-item {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    font-size: 15px;
-    color: $font-color-dark;
-    position: relative;
-
-    &.current {
-      color: $base-color;
-
-      &::after {
-        content: '';
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        transform: translateX(-50%);
-        width: 44px;
-        height: 0;
-        border-bottom: 2px solid $base-color;
-      }
-    }
-  }
-}
-
-.uni-swiper-item {
-  height: auto;
-}
-
-.order-item {
   display: flex;
   flex-direction: column;
-  padding-left: 30rpx;
-  background: #fff;
-  margin-top: 16rpx;
-
-  .i-top {
-    display: flex;
-    align-items: center;
-    height: 80rpx;
-    padding-right: 30rpx;
-    font-size: $font-base;
-    color: $font-color-dark;
-    position: relative;
-
-    .time {
-      flex: 1;
-    }
-
-    .state {
-      color: $base-color;
-    }
-
-    .del-btn {
-      padding: 10rpx 0 10rpx 36rpx;
-      font-size: $font-lg;
-      color: $font-color-light;
-      position: relative;
-
-      &::after {
-        content: '';
-        width: 0;
-        height: 30rpx;
-        border-left: 1px solid $border-color-dark;
-        position: absolute;
-        left: 20rpx;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-    }
-  }
-
-  /* 多条商品 */
-  .goods-box {
-    height: 160rpx;
-    padding: 20rpx 0;
-    white-space: nowrap;
-
-    .goods-item {
-      width: 120rpx;
-      height: 120rpx;
-      display: inline-block;
-      margin-right: 24rpx;
-    }
-
-    .goods-img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  }
-
-  /* 单条商品 */
-  .goods-box-single {
-    display: flex;
-    padding: 20rpx 0;
-
-    .goods-img {
-      display: block;
-      width: 120rpx;
-      height: 120rpx;
-    }
-
-    .right {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 0 30rpx 0 24rpx;
-      overflow: hidden;
-
-      .title {
-        font-size: $font-base + 2rpx;
-        color: $font-color-dark;
-        line-height: 1;
-      }
-
-      .attr-box {
-        font-size: $font-sm + 2rpx;
-        color: $font-color-light;
-        padding: 10rpx 12rpx;
-      }
-
-      .price {
-        font-size: $font-base + 2rpx;
-        color: $font-color-dark;
-
-        &::before {
-          content: '￥';
-          font-size: $font-sm;
-          margin: 0 2rpx 0 8rpx;
-        }
-      }
-    }
-  }
-
-  .price-box {
-    display: flex;
-    justify-content: flex-end;
-    align-items: baseline;
-    padding: 20rpx 30rpx;
-    font-size: $font-sm + 2rpx;
-    color: $font-color-light;
-
-    .num {
-      margin: 0 8rpx;
-      color: $font-color-dark;
-    }
-
-    .price {
-      font-size: $font-lg;
-      color: $font-color-dark;
-
-      &::before {
-        content: '￥';
-        font-size: $font-sm;
-        margin: 0 2rpx 0 8rpx;
-      }
-    }
-  }
-
-  .action-box {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    height: 100rpx;
-    position: relative;
-    padding-right: 30rpx;
-  }
-
-  .action-btn {
-    width: 160rpx;
-    height: 60rpx;
-    margin: 0;
-    margin-left: 24rpx;
-    padding: 0;
-    text-align: center;
-    line-height: 60rpx;
-    font-size: $font-sm + 2rpx;
-    color: $font-color-dark;
-    background: #fff;
-    border-radius: 100px;
-
-    &::after {
-      border-radius: 100px;
-    }
-
-    &.recom {
-      background: #fff9f9;
-      color: $base-color;
-
-      &::after {
-        border-color: #f7bcc8;
-      }
-    }
-  }
+  height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  background: #f5f6f8;
+  color: #181a27;
 }
-
-/* load-more */
-:deep(.uni-load-more) {
+.section-title {
+  display: none;
+}
+button {
+  margin: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+  line-height: 1.4;
+  font-size: 13px;
+  cursor: pointer;
+}
+.navbar {
   display: flex;
-  flex-direction: row;
-  height: 80rpx;
+  padding: 8px;
+  background: white;
+  gap: 2px;
+}
+.nav-item {
+  flex: 1;
+  height: 36px;
+  color: #727686;
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: clamp(12px, 3.35vw, 14px);
+}
+.current {
+  background: #181a27;
+  color: white;
+  font-weight: 600;
+}
+.swiper-box {
+  height: 0;
+  flex: 1;
+  width: 100%;
+}
+.list-scroll-content {
+  height: 100%;
+  width: 100%;
+}
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin: 12vh auto 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+.empty-icon {
+  display: grid;
+  place-items: center;
+  background: #fff0f4;
+  border-radius: 50%;
+  width: 82px;
+  height: 82px;
+}
+.order-item {
+  background: white;
+  border-radius: 18px;
+  margin: 14px 16px;
+  padding: 17px;
+  font-size: 13px;
+}
+.i-top,
+.goods-box-single,
+.price-line,
+.price-box,
+.action-box {
+  display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+}
+.time,
+.attr-box,
+.price-box,
+.price-line {
+  color: #727686;
+}
+.state {
+  margin-left: auto;
+  font-weight: 600;
+  color: #dc2851;
+}
+.delete {
+  display: flex;
+  padding: 4px;
+}
+.goods-box-single {
+  margin-top: 16px;
+  gap: 14px;
+  cursor: pointer;
+}
+.goods-img {
+  width: 88px;
+  height: 88px;
+  background: #f5f6f8;
+  border-radius: 12px;
+  flex: none;
+}
+.right {
+  min-width: 0;
+  flex: 1;
+}
+.title {
+  font-size: 15px;
+  font-weight: 600;
+}
+.attr-box {
+  font-size: 12px;
+  margin: 6px 0;
+}
+.price-line {
+  justify-content: space-between;
+}
+.price-line text,
+.price {
+  color: #181a27;
+  font-weight: 700;
+  font-size: 16px;
+}
+.price-box,
+.action-box {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.price-box {
+  margin: 16px 0;
+  padding-top: 14px;
+  border-top: 1px solid #efeff3;
+}
+.price {
+  font-size: 19px;
+}
+.action-btn {
+  border: 1px solid #e1e2e7;
+  border-radius: 24px;
+  padding: 9px 13px;
+}
+.recom {
+  border-color: #f63461;
+  background: #f63461;
+  color: white;
+  font-weight: 600;
+}
+.empty .action-btn {
+  padding: 12px 28px;
+  font-size: 15px;
+}
+.load {
+  margin: 16px auto 28px;
+  color: #727686;
+}
+@media (min-width: 900px) {
+  .content {
+    height: calc(100vh - var(--joy-top, 76px));
+    padding: 0 32px;
+  }
+  .section-title,
+  .navbar,
+  .order-item {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .section-title {
+    display: block;
+    font-size: 29px;
+    font-weight: 750;
+    padding: 30px 0 22px;
+  }
+  .navbar {
+    border-radius: 18px;
+    padding: 11px;
+    gap: 8px;
+  }
+  .nav-item {
+    height: 39px;
+    font-size: 15px;
+  }
+  .order-item {
+    margin: 18px auto;
+    padding: 24px 30px;
+    font-size: 14px;
+  }
+  .goods-img {
+    width: 102px;
+    height: 102px;
+  }
+  .title,
+  .price-line text {
+    font-size: 17px;
+  }
+  .attr-box,
+  .action-btn {
+    font-size: 14px;
+  }
+  .action-btn {
+    padding-inline: 20px;
+  }
 }
 </style>

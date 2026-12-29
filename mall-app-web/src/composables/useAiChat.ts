@@ -2,7 +2,9 @@
  * AI 导购会话状态与发送逻辑（浮窗组件与对话页共用）。
  * 统一处理 sessionId 续接、降级标记与错误兜底，避免两处重复实现。
  */
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { defineStore, storeToRefs } from 'pinia'
+import { useMemberStore } from '@/stores/member'
 import { aiChatAPI, isAiBusinessError } from '@/apis/ai'
 import type { RecommendItem } from '@/apis/ai'
 
@@ -13,15 +15,14 @@ export interface ChatMessage {
   source?: string
   degraded?: boolean
   requestId?: string
+  keyword?: string
 }
 
-const GREETING =
-  '您好，我是 AI 导购助手～可以告诉我预算和使用场景，例如「2000 元以内拍照手机」，我会为您推荐商品。'
-
-export const useAiChat = () => {
-  const messages = ref<ChatMessage[]>([
-    { role: 'assistant', content: GREETING, items: [], degraded: false },
-  ])
+// 仅在当前应用会话内共享，不持久化到设备。
+const useConversation = defineStore('joy-conversation', () => {
+  const member = useMemberStore()
+  let generation = 0
+  const messages = ref<ChatMessage[]>([])
   const sessionId = ref<number>(0)
   const input = ref<string>('')
   const loading = ref<boolean>(false)
@@ -34,6 +35,7 @@ export const useAiChat = () => {
     if (!text || loading.value) {
       return
     }
+    const current = generation
     messages.value.push({ role: 'user', content: text, items: [] })
     input.value = ''
     loading.value = true
@@ -44,6 +46,7 @@ export const useAiChat = () => {
         question: text,
         topN: 3,
       })
+      if (generation !== current) return
       sessionId.value = Number(res.sessionId || 0)
       lastSource.value = res.source || ''
       lastDegraded.value = Boolean(res.degraded)
@@ -54,15 +57,18 @@ export const useAiChat = () => {
         source: res.source,
         degraded: res.degraded,
         requestId: res.requestId,
+        keyword: text,
       })
     } catch (e) {
+      if (generation !== current) return
+      lastSource.value = ''
       // 后端已明确回业务错误（限流 10003 / 空问题 10004 / 参数非法 10005）：
       // 直接展示后端提示与码，不伪装成「服务不可用」，避免演示时看不到限流与双轨错误码。
       if (isAiBusinessError(e)) {
         lastDegraded.value = true
         messages.value.push({
           role: 'assistant',
-          content: `${e.message}（code=${e.code}）`,
+          content: `${e.message}（${e.code}）`,
           items: [],
           degraded: true,
           source: `ai_business_error:${e.code}`,
@@ -71,28 +77,29 @@ export const useAiChat = () => {
         lastDegraded.value = true
         messages.value.push({
           role: 'assistant',
-          content: 'AI 导购服务暂时不可用（已降级），请稍后重试或检查 mall-ai(8083) 是否已启动。',
+          content: '暂时无法连接导购，请稍后重试。你也可以直接搜索商品。',
           items: [],
           degraded: true,
           source: 'frontend_fallback',
         })
       }
     } finally {
-      loading.value = false
+      if (generation === current) loading.value = false
     }
   }
 
   /** 开启新会话 */
   const reset = (): void => {
-    messages.value = [
-      { role: 'assistant', content: GREETING, items: [], degraded: false },
-    ]
+    generation++
+    loading.value = false
+    messages.value = []
     sessionId.value = 0
     input.value = ''
     lastSource.value = ''
     lastDegraded.value = false
   }
 
+  watch(() => member.memberInfo?.id, reset, { flush: 'sync' })
   return {
     messages,
     sessionId,
@@ -103,4 +110,9 @@ export const useAiChat = () => {
     send,
     reset,
   }
+})
+
+export function useAiChat() {
+  const store = useConversation()
+  return { ...storeToRefs(store), send: store.send, reset: store.reset }
 }

@@ -1,18 +1,18 @@
 <template>
-  <view class="product-card" @click="handleView">
-    <image class="thumb" :src="thumb" mode="aspectFill" />
+  <view
+    class="product-card"
+    role="link"
+    tabindex="0"
+    @click="handleView"
+    @keyup.enter.self="handleView"
+  >
+    <image class="thumb" :src="thumb" mode="aspectFit" />
     <view class="card-body">
-      <text class="name clamp">{{ item.name || ('商品 ' + item.skuId) }}</text>
+      <text class="name ellipsis">{{ item.name || '商品 ' + item.skuId }}</text>
+      <text class="source clamp">{{ sourceText }}{{ item.reason ? ' · ' + item.reason : '' }}</text>
       <view class="meta-row">
-        <text class="price">¥{{ priceText }}</text>
-        <text class="source" :class="'source-' + (item.source || 'es')">
-          {{ sourceText }}
-        </text>
-      </view>
-      <text class="reason clamp">{{ item.reason || 'AI 混合检索推荐' }}</text>
-      <view class="card-actions">
-        <button class="btn-detail" size="mini" @click.stop="handleView">查看详情</button>
-        <button class="btn-cart" size="mini" @click.stop="handleCart">选规格</button>
+        <text class="price">{{ priceText }}</text>
+        <button class="btn-cart" @click.stop="handleCart">选规格</button>
       </view>
     </view>
   </view>
@@ -33,7 +33,9 @@ const thumb = computed(() => props.item.pic || '/static/errorImage.jpg')
 
 const priceText = computed(() => {
   const price = props.item.price
-  return price === undefined || price === null ? '—' : String(price)
+  return price === undefined || price === null
+    ? '查看价格'
+    : '¥' + Number(price).toLocaleString('zh-CN')
 })
 
 const sourceText = computed(() => {
@@ -72,90 +74,74 @@ const handleCart = () => {
 <style scoped>
 .product-card {
   display: flex;
-  background: #ffffff;
-  border-radius: 16rpx;
-  padding: 16rpx;
-  margin: 12rpx 0;
-  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #eeeef4;
+  border-radius: 16px;
+  padding: 12px;
+}
+.product-card:hover {
+  border-color: #cdc4fb;
 }
 .thumb {
-  width: 150rpx;
-  height: 150rpx;
-  border-radius: 12rpx;
-  background: #f2f3f5;
-  flex-shrink: 0;
+  width: 86px;
+  height: 86px;
+  border-radius: 12px;
+  background: #f5f6f8;
+  flex: none;
 }
 .card-body {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  padding-left: 16rpx;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
 }
 .name {
-  font-size: 28rpx;
-  color: #303133;
-  font-weight: 500;
+  font-size: 14px;
+  color: #181a27;
+  font-weight: 650;
+  line-height: 1.4;
 }
 .meta-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 6rpx 0;
-}
-.price {
-  font-size: 32rpx;
-  color: #fa436a;
-  font-weight: bold;
+  gap: 4px;
+  margin-top: 6px;
 }
 .source {
-  font-size: 20rpx;
-  color: #909399;
-  background: #f2f3f5;
-  padding: 2rpx 10rpx;
-  border-radius: 20rpx;
+  font-size: 11px;
+  color: #727686;
+  margin-top: 3px;
 }
-.source-both {
-  color: #409eff;
-  background: #ecf5ff;
+.price {
+  font-size: 17px;
+  color: #f63461;
+  font-weight: 700;
 }
-.source-vector {
-  color: #67c23a;
-  background: #f0f9eb;
-}
-.reason {
-  font-size: 22rpx;
-  color: #909399;
-}
-.card-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12rpx;
-  margin-top: 8rpx;
-}
-.btn-detail,
 .btn-cart {
-  font-size: 22rpx;
-  line-height: 48rpx;
-  height: 48rpx;
-  padding: 0 20rpx;
   margin: 0;
-  border-radius: 24rpx;
+  background: #fff0f3;
+  border-radius: 16px;
+  color: #dc204e;
+  padding: 0 14px;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 30px;
 }
-.btn-detail {
-  background: #f2f3f5;
-  color: #606266;
+.btn-cart:hover {
+  background: #f63461;
+  color: white;
 }
-.btn-cart {
-  background: #fa436a;
-  color: #ffffff;
-}
-.clamp {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  display: block;
+@media (max-width: 359px) {
+  .thumb {
+    width: 68px;
+    height: 68px;
+  }
+  .btn-cart {
+    padding: 0 9px;
+  }
+  .price {
+    font-size: 15px;
+  }
 }
 </style>

@@ -1,214 +1,149 @@
 <template>
-  <view class="content">
-    <!-- 顶部 Banner -->
-    <image src="/static/recommend_brand_banner.png" mode="widthFix" class="banner-image"></image>
-    <!-- 板块标题 -->
-    <view class="section-tit">相关品牌</view>
-    <!-- 品牌列表 -->
-    <view class="goods-list">
-      <view
-        v-for="(item, index) in brandList"
-        :key="index"
-        class="goods-item"
-        @click="handleNavToDetail(item)"
-      >
-        <view class="image-wrapper">
-          <image :src="item.logo" mode="aspectFit"></image>
+  <view class="brand-page">
+    <text class="title">精选品牌</text>
+    <view class="brand-grid">
+      <button v-for="item in items" :key="item.id" class="brand" @click="open(item.id)">
+        <view class="copy">
+          <text class="name">{{ item.name }}</text>
+          <text class="count">{{ item.productCount }} 件商品</text>
+          <view class="detail">探索品牌 <JoyIcon name="arrow-right" :size="15" /></view>
         </view>
-        <text class="title clamp">{{ item.name }}</text>
-        <text class="title2">商品数量：{{ item.productCount }}</text>
-      </view>
+        <view class="art">
+          <image :src="cover[item.id] || item.logo" mode="aspectFit" />
+        </view>
+      </button>
     </view>
-    <!-- 加载状态 -->
-    <view v-if="loadingType === 'more'" class="load-more">上拉加载更多</view>
-    <view v-else-if="loadingType === 'loading'" class="load-more">加载中...</view>
-    <view v-else class="load-more">没有更多了</view>
+    <view class="foot">
+      <text v-if="status === 'loading'">正在加载品牌…</text>
+      <text v-else-if="status === 'done' && !items.length">暂无推荐品牌</text>
+      <button v-else-if="status !== 'done'" @click="load">{{
+        status === 'error' ? '加载失败，点击重试' : '加载更多'
+      }}</button>
+    </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { onLoad, onPullDownRefresh, onReachBottom } from '@dcloudio/uni-app'
+import { onLoad } from '@dcloudio/uni-app'
 import { getBrandRecommendListAPI } from '@/apis/brand'
+import { useJoyFeed } from '@/composables/useJoyFeed'
+import JoyIcon from '@/components/JoyIcon.vue'
 import type { PmsBrand } from '@/types/brand'
-import type { PageParam } from '@/types/common'
 
-// ===== 页面数据 =====
-// 加载更多状态
-const loadingType = ref<'more' | 'loading' | 'nomore'>('more')
-// 推荐品牌列表
-const brandList = ref<PmsBrand[]>([])
-// 分页请求参数
-const searchParam = ref<PageParam>({
-  pageNum: 1,
-  pageSize: 6,
-})
-
-// ===== loadData =====
-// 加载品牌列表，带下拉刷新和上滑加载
-const loadData = async (type: 'refresh' | 'add' = 'add') => {
-  // 没有更多直接返回
-  if (type === 'add') {
-    if (loadingType.value === 'nomore') {
-      return
-    }
-    loadingType.value = 'loading'
-  } else {
-    loadingType.value = 'more'
-  }
-
-  // 下拉刷新时重置
-  if (type === 'refresh') {
-    searchParam.value.pageNum = 1
-    brandList.value = []
-  }
-
-  try {
-    const res = await getBrandRecommendListAPI(searchParam.value)
-    const brandListData = res.data
-
-    if (brandListData.length === 0) {
-      // 没有更多了
-      loadingType.value = 'nomore'
-      searchParam.value.pageNum = Math.max(1, searchParam.value.pageNum - 1)
-    } else {
-      if (brandListData.length < searchParam.value.pageSize) {
-        loadingType.value = 'nomore'
-        searchParam.value.pageNum = Math.max(1, searchParam.value.pageNum - 1)
-      } else {
-        loadingType.value = 'more'
-      }
-      brandList.value = brandList.value.concat(brandListData)
-    }
-
-    // 下拉刷新完成后停止
-    if (type === 'refresh') {
-      uni.stopPullDownRefresh()
-    }
-  } catch (e) {
-    console.error('加载推荐品牌失败', e)
-    if (type === 'refresh') {
-      uni.stopPullDownRefresh()
-    }
-  }
+const cover: Record<number, string> = {
+  3: '/static/catalog/26.webp',
+  51: '/static/catalog/39.webp',
 }
-
-// ===== onLoad =====
-// 页面加载时执行
+const { items, status, load } = useJoyFeed<PmsBrand>(async (page) => ({
+  list: (await getBrandRecommendListAPI(page)).data,
+}))
+const open = (id: number) => uni.navigateTo({ url: '/pages/brand/brandDetail?id=' + id })
 onLoad(() => {
-  loadData()
+  void load()
 })
-
-// ===== onPullDownRefresh =====
-// 下拉刷新
-onPullDownRefresh(() => {
-  loadData('refresh')
-})
-
-// ===== onReachBottom =====
-// 上拉加载更多
-onReachBottom(() => {
-  searchParam.value.pageNum++
-  loadData()
-})
-
-// ===== 事件处理方法 =====
-// 跳转品牌详情页
-const handleNavToDetail = (item: PmsBrand) => {
-  uni.navigateTo({
-    url: `/pages/brand/brandDetail?id=${item.id}`,
-  })
-}
 </script>
 
 <style lang="scss" scoped>
-page,
-.content {
-  background: $page-color-base;
+.brand-page {
+  color: #181a27;
+  padding: 16px;
+  margin: auto;
+  max-width: 1264px;
 }
-
-.banner-image {
-  width: 100%;
+.title {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0 18px;
 }
-
-.section-tit {
-  font-size: $font-base + 2rpx;
-  color: $font-color-dark;
-  background: #fff;
-  margin-top: 16rpx;
-  text-align: center;
-  padding-top: 20rpx;
-  padding-bottom: 20rpx;
+.brand-grid {
+  display: grid;
+  gap: 16px;
 }
-
-/* 品牌列表 */
-.goods-list {
+button {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.brand {
   display: flex;
-  flex-wrap: wrap;
-  padding: 0 30rpx;
-  background: #fff;
-
-  .goods-item {
-    display: flex;
-    flex-direction: column;
-    width: 48%;
-    padding-bottom: 40rpx;
-
-    &:nth-child(2n + 1) {
-      margin-right: 4%;
-    }
+  width: 100%;
+  background: linear-gradient(115deg, #ffe9dc, #ffe1db);
+  border-radius: 22px;
+  padding: 24px;
+  text-align: left;
+  align-items: center;
+  overflow: hidden;
+  &:nth-child(even) {
+    background: linear-gradient(120deg, #e6ebff, #eee0fa);
   }
-
-  .image-wrapper {
-    width: 100%;
-    height: 150rpx;
-    border-radius: 3px;
-    overflow: hidden;
-    background-color: #fff;
-
-    image {
-      width: 100%;
-      height: 100%;
-      opacity: 1;
-    }
-  }
-
-  .title {
-    font-size: $font-lg;
-    color: $font-color-dark;
-    line-height: 80rpx;
-  }
-
-  .title2 {
-    font-size: $font-sm;
-    color: $font-color-light;
-    line-height: 40rpx;
-    height: 80rpx;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
-  }
-
-  .price-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-right: 10rpx;
-    font-size: 24rpx;
-    color: $font-color-light;
-  }
-
-  .price {
-    font-size: $font-lg;
-    color: $uni-color-primary;
-    line-height: 1;
+  &:hover image {
+    transform: translateY(-4px) rotate(3deg);
   }
 }
-
-.load-more {
+.copy {
+  flex: 1;
+}
+.name {
+  font-size: 26px;
+  font-weight: 700;
+}
+.count {
+  font-size: 14px;
+  display: block;
+  margin-top: 4px;
+  color: #55586a;
+}
+.detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 24px;
+  background: #fff;
+}
+.art {
+  width: 50%;
+  height: 144px;
+  mix-blend-mode: multiply;
+  image {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.25s;
+  }
+}
+.foot {
+  padding: 24px;
+  font-size: 13px;
+  color: #727686;
   text-align: center;
-  padding: 20rpx;
-  font-size: 28rpx;
-  color: $font-color-light;
+}
+@media (min-width: 780px) {
+  .brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .brand-page {
+    padding: 32px;
+  }
+  .title {
+    font-size: 30px;
+    margin: 0 0 30px;
+  }
+  .name {
+    font-size: 36px;
+  }
+  .brand {
+    padding: 32px;
+  }
+  .art {
+    height: 224px;
+  }
 }
 </style>

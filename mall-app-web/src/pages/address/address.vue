@@ -1,32 +1,43 @@
 <template>
-  <view class="content b-t">
-    <view
-      v-for="(item, index) in addressList"
-      :key="index"
-      class="list b-b"
-      @click="handleCheckAddress(item)"
-    >
-      <view class="wrapper">
-        <view class="address-box">
-          <text v-if="item.defaultStatus === 1" class="tag">默认</text>
-          <text class="address">
-            {{ item.province }} {{ item.city }} {{ item.region }} {{ item.detailAddress }}
-          </text>
+  <view class="content"
+    ><view class="inner">
+      <view class="heading">{{ source === 1 ? '选择收货地址' : '收货地址' }}</view>
+      <view v-if="!addressList.length" class="empty"
+        ><JoyIcon name="location" color="#f63461" :size="36" />还没有收货地址</view
+      >
+      <view
+        v-for="(item, index) in addressList"
+        :key="index"
+        class="list"
+        @click="handleCheckAddress(item)"
+      >
+        <view class="wrapper">
+          <view class="address-box">
+            <text v-if="item.defaultStatus === 1" class="tag">默认</text>
+            <text class="address">
+              {{ item.province }} {{ item.city }} {{ item.region }} {{ item.detailAddress }}
+            </text>
+          </view>
+          <view class="u-box">
+            <text class="name">{{ item.name }}</text>
+            <text class="mobile">{{ item.phoneNumber }}</text>
+          </view>
         </view>
-        <view class="u-box">
-          <text class="name">{{ item.name }}</text>
-          <text class="mobile">{{ item.phoneNumber }}</text>
-        </view>
+        <button aria-label="编辑地址" @click.stop="handleAddAddress('edit', item)"
+          ><JoyIcon name="edit" :size="19"
+        /></button>
+        <button aria-label="删除地址" @click.stop="handleDeleteAddress(item.id)"
+          ><JoyIcon name="trash" :size="19" color="#727686"
+        /></button>
       </view>
-      <text class="yticon icon-bianji" @click.stop="handleAddAddress('edit', item)"></text>
-      <text class="yticon icon-iconfontshanchu1" @click.stop="handleDeleteAddress(item.id)"></text>
-    </view>
 
-    <button class="add-btn" @click="handleAddAddress('add')">新增地址</button>
-  </view>
-</template>
+      <button class="add-btn" @click="handleAddAddress('add')">新增地址</button>
+    </view>
+  </view></template
+>
 
 <script setup lang="ts">
+import JoyIcon from '@/components/JoyIcon.vue'
 import { ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { fetchAddressListAPI, deleteAddressAPI } from '@/apis/address'
@@ -125,95 +136,98 @@ defineExpose({
 })
 </script>
 
-<style lang="scss">
-page {
-  padding-bottom: 120rpx;
-}
-</style>
-
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .content {
-  position: relative;
+  min-height: calc(100vh - var(--joy-top, 0px) - var(--window-top, 0px));
+  background: #f5f6f8;
+  padding: 16px;
+  color: #181a27;
 }
-
+.inner {
+  max-width: 720px;
+  margin: auto;
+}
+.heading {
+  display: none;
+  font-size: 28px;
+  font-weight: 750;
+  margin-bottom: 22px;
+}
+button {
+  margin: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  line-height: 1.5;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .content {
+    padding: 36px 32px;
+  }
+  .heading {
+    display: block;
+  }
+}
 .list {
   display: flex;
   align-items: center;
-  padding: 20rpx 30rpx;
-  background: #fff;
-  position: relative;
+  background: white;
+  padding: 18px 12px 18px 20px;
+  border-radius: 18px;
+  margin-bottom: 14px;
 }
-
 .wrapper {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+  gap: 8px;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-
-.address-box {
-  display: flex;
-  align-items: center;
-
-  .tag {
-    font-size: 24rpx;
-    color: $base-color;
-    margin-right: 10rpx;
-    background: #fffafb;
-    border: 1px solid #ffb4c7;
-    border-radius: 4rpx;
-    padding: 4rpx 10rpx;
-    line-height: 1;
-  }
-
-  .address {
-    font-size: 30rpx;
-    color: $font-color-dark;
-  }
-}
-
 .u-box {
-  font-size: 28rpx;
-  color: $font-color-light;
-  margin-top: 16rpx;
-
-  .name {
-    margin-right: 30rpx;
-  }
+  font-size: 16px;
+  font-weight: 650;
 }
-
-.icon-bianji {
-  display: flex;
-  align-items: center;
-  height: 80rpx;
-  font-size: 40rpx;
-  color: $font-color-light;
-  padding-left: 30rpx;
+.mobile {
+  font-size: 14px;
+  margin-left: 8px;
+  font-weight: 500;
 }
-
-.icon-iconfontshanchu1 {
-  display: flex;
-  align-items: center;
-  height: 80rpx;
-  font-size: 40rpx;
-  color: $font-color-light;
-  padding-left: 30rpx;
+.address-box {
+  font-size: 14px;
+  color: #727686;
+  line-height: 1.6;
 }
-
+.tag {
+  padding: 3px 8px;
+  font-size: 12px;
+  background: #fff0f4;
+  color: #ce1e44;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+.empty {
+  padding: 90px 0 25px;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  gap: 16px;
+}
+.list button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
 .add-btn {
-  position: fixed;
-  left: 30rpx;
-  right: 30rpx;
-  bottom: 16rpx;
-  z-index: 95;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 690rpx;
-  height: 80rpx;
-  font-size: 32rpx;
-  color: #fff;
-  background-color: $base-color;
-  border-radius: 10rpx;
-  box-shadow: 1px 2px 5px rgba(219, 63, 96, 0.4);
+  margin: 22px auto;
+  background: #f63461;
+  color: white;
+  line-height: 48px;
+  font-size: 16px;
+  border-radius: 30px;
+  max-width: 360px;
 }
 </style>

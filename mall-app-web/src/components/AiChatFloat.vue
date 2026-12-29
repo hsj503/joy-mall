@@ -1,284 +1,103 @@
 <template>
-  <view class="ai-float-root">
-    <!-- 悬浮入口按钮 -->
-    <view v-if="!open" class="float-button" @click="open = true">
-      <text class="float-icon">AI</text>
-      <text class="float-label">导购</text>
-    </view>
-
-    <!-- 浮窗对话面板 -->
-    <view v-else class="float-panel">
+  <view v-if="open" class="ai-float-root" @click.self="open = false" @keyup.esc="open = false">
+    <view class="float-panel" role="dialog" aria-label="AI 智能导购">
       <view class="panel-header">
-        <view class="header-left">
-          <text class="panel-title">AI 智能导购</text>
-          <text v-if="lastDegraded" class="badge badge-warn">降级</text>
-          <text v-else-if="lastSource" class="badge">{{ lastSource }}</text>
-        </view>
-        <text class="panel-close" @click="open = false">×</text>
+        <JoyIcon name="sparkle" color="#6541cb" :size="23" />AI 智能导购
+        <button aria-label="关闭" class="panel-close" @click="open = false"
+          ><JoyIcon name="close" :size="20"
+        /></button>
       </view>
-
-      <scroll-view class="panel-body" scroll-y :scroll-top="scrollTop" :scroll-with-animation="true">
-        <view v-for="(msg, index) in messages" :key="index" class="msg-row" :class="'msg-' + msg.role">
-          <view class="bubble">
-            <text class="bubble-text">{{ msg.content }}</text>
-            <view v-if="msg.items && msg.items.length" class="item-list">
-              <ProductCard
-                v-for="(item, itemIndex) in msg.items"
-                :key="itemIndex"
-                :item="item"
-                :request-id="msg.requestId"
-                :keyword="lastKeyword"
-              />
-            </view>
-            <text v-if="msg.degraded" class="degraded-tip">已启用降级检索</text>
-          </view>
-        </view>
-        <view v-if="loading" class="msg-row msg-assistant">
-          <view class="bubble"><text class="bubble-text">正在为您挑选商品…</text></view>
-        </view>
-      </scroll-view>
-
-      <view class="quick-row">
-        <text
-          v-for="(tip, tipIndex) in quickTips"
-          :key="tipIndex"
-          class="quick-chip"
-          @click="handleQuick(tip)"
-        >{{ tip }}</text>
-      </view>
-
-      <view class="panel-footer">
-        <input
-          class="chat-input"
-          v-model="input"
-          placeholder="说说你想买什么…"
-          confirm-type="send"
-          :disabled="loading"
-          @confirm="handleSend"
-        />
-        <button class="send-btn" size="mini" :disabled="loading || !input.trim()" @click="handleSend">
-          发送
-        </button>
-      </view>
-
+      <JoyConversation compact />
       <view class="panel-links">
-        <text class="link" @click="goAssistant">打开完整对话页</text>
-        <text class="link" @click="goHelp">帮助中心</text>
-        <text class="link" @click="reset">新会话</text>
+        <button class="link" @click="go('ai/assistant')">展开对话</button>
+        <button class="link" @click="go('help/index')">帮助中心</button>
+        <button class="link" @click="reset">新会话</button>
       </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import ProductCard from '@/components/ProductCard.vue'
+import { ref } from 'vue'
+import JoyConversation from '@/components/JoyConversation.vue'
+import JoyIcon from '@/components/JoyIcon.vue'
 import { useAiChat } from '@/composables/useAiChat'
-
-const open = ref<boolean>(false)
-const scrollTop = ref<number>(0)
-const lastKeyword = ref<string>('')
-const quickTips = ['2000 元以内拍照手机', '再便宜点', '适合送人的手机']
-
-const { messages, input, loading, lastSource, lastDegraded, send, reset } = useAiChat()
-
-// 消息变化时把滚动条推到底部（H5 / 小程序均生效）
-watch(
-  () => messages.value.length,
-  () => {
-    scrollTop.value = scrollTop.value === 999999 ? 999998 : 999999
-  }
-)
-
-const questionOf = computed(() => {
-  for (let i = messages.value.length - 1; i >= 0; i--) {
-    if (messages.value[i].role === 'user') {
-      return messages.value[i].content
-    }
-  }
-  return ''
+const { reset } = useAiChat()
+const open = ref(false)
+defineExpose({
+  show: () => {
+    open.value = true
+  },
 })
-
-const handleSend = () => {
-  lastKeyword.value = input.value.trim() || questionOf.value
-  void send(input.value)
-}
-
-const handleQuick = (tip: string) => {
-  lastKeyword.value = tip
-  void send(tip)
-}
-
-const goAssistant = () => {
+function go(path: string) {
   open.value = false
-  uni.navigateTo({ url: '/pages/ai/assistant' })
-}
-
-const goHelp = () => {
-  open.value = false
-  uni.navigateTo({ url: '/pages/help/index' })
+  uni.navigateTo({ url: '/pages/' + path })
 }
 </script>
 
 <style scoped>
 .ai-float-root {
   position: fixed;
-  right: 24rpx;
-  bottom: 140rpx;
-  z-index: 999;
-}
-.float-button {
-  width: 108rpx;
-  height: 108rpx;
-  border-radius: 54rpx;
-  background: #fa436a;
-  color: #ffffff;
+  z-index: 997;
+  inset: var(--joy-top, 0px) 0 var(--window-bottom, 0px);
+  background: #15142b50;
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  align-items: end;
   justify-content: center;
-  box-shadow: 0 6rpx 20rpx rgba(250, 67, 106, 0.4);
-}
-.float-icon {
-  font-size: 32rpx;
-  font-weight: bold;
-  line-height: 36rpx;
-}
-.float-label {
-  font-size: 20rpx;
-  line-height: 28rpx;
+  overscroll-behavior: contain;
 }
 .float-panel {
-  width: 620rpx;
-  max-height: 900rpx;
-  background: #f8f8f8;
-  border-radius: 20rpx;
-  box-shadow: 0 8rpx 40rpx rgba(0, 0, 0, 0.18);
+  width: min(100%, 434px);
+  height: min(100%, 648px);
+  background: #fff;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 12px 68px #181a2726;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+}
+.panel-header,
+.panel-links,
+.panel-close {
+  display: flex;
+  align-items: center;
 }
 .panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20rpx 24rpx;
-  background: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  gap: 8px;
+  padding: 10px 16px;
 }
-.header-left {
-  display: flex;
-  align-items: center;
-}
-.panel-title {
-  font-size: 30rpx;
-  font-weight: bold;
-  color: #303133;
-}
-.badge {
-  margin-left: 12rpx;
-  font-size: 20rpx;
-  color: #409eff;
-  background: #ecf5ff;
-  padding: 2rpx 12rpx;
-  border-radius: 20rpx;
-}
-.badge-warn {
-  color: #e6a23c;
-  background: #fdf6ec;
+button {
+  background: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: #555868;
 }
 .panel-close {
-  font-size: 44rpx;
-  color: #909399;
-  line-height: 44rpx;
-}
-.panel-body {
-  height: 560rpx;
-  box-sizing: border-box;
-  padding: 16rpx;
-}
-.msg-row {
-  display: flex;
-  margin-bottom: 16rpx;
-}
-.msg-user {
-  justify-content: flex-end;
-}
-.msg-assistant {
-  justify-content: flex-start;
-}
-.bubble {
-  max-width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-  background: #ffffff;
-  border-radius: 16rpx;
-  padding: 16rpx;
-}
-.msg-user .bubble {
-  background: #fa436a;
-}
-.msg-user .bubble-text {
-  color: #ffffff;
-}
-.bubble-text {
-  font-size: 26rpx;
-  color: #303133;
-  line-height: 38rpx;
-}
-.item-list {
-  margin-top: 12rpx;
-}
-.degraded-tip {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 20rpx;
-  color: #e6a23c;
-}
-.quick-row {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 8rpx 16rpx;
-  background: #ffffff;
-}
-.quick-chip {
-  font-size: 22rpx;
-  color: #606266;
-  border: 1rpx solid #dcdfe6;
-  border-radius: 24rpx;
-  padding: 4rpx 16rpx;
-  margin: 6rpx 8rpx 6rpx 0;
-}
-.panel-footer {
-  display: flex;
-  align-items: center;
-  padding: 12rpx 16rpx;
-  background: #ffffff;
-}
-.chat-input {
-  flex: 1;
-  height: 64rpx;
-  background: #f2f3f5;
-  border-radius: 32rpx;
-  padding: 0 20rpx;
-  font-size: 26rpx;
-}
-.send-btn {
-  margin: 0 0 0 12rpx;
-  background: #fa436a;
-  color: #ffffff;
-  border-radius: 32rpx;
-  font-size: 24rpx;
+  width: 34px;
+  height: 34px;
+  background: #f5f6f8;
+  justify-content: center;
+  border-radius: 50%;
+  margin-left: auto;
 }
 .panel-links {
-  display: flex;
-  justify-content: space-around;
-  padding: 12rpx 8rpx;
-  background: #ffffff;
-  border-top: 1rpx solid #f2f3f5;
+  justify-content: space-evenly;
+  padding: 0 0 10px;
 }
-.link {
-  font-size: 22rpx;
-  color: #409eff;
+.link:hover {
+  color: #6541cb;
+}
+@media (min-width: 900px) {
+  .ai-float-root {
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px max(32px, calc(50vw - 600px));
+  }
+  .float-panel {
+    border-radius: 24px;
+  }
 }
 </style>

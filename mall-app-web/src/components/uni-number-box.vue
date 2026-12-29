@@ -1,178 +1,100 @@
 <template>
-  <view class="uni-numbox">
-    <view class="uni-numbox-minus" @click="_calcValue('subtract')">
-      <text class="yticon icon-jianhao" :class="minDisabled ? 'uni-numbox-disabled' : ''"></text>
-    </view>
+  <view class="uni-numbox" @click.stop>
+    <button
+      class="uni-numbox-minus"
+      aria-label="减少数量"
+      :disabled="disabled || isMin || current <= min"
+      @click="change(current - step)"
+    >
+      <JoyIcon name="minus" :size="14" />
+    </button>
     <input
+      :key="inputKey"
       class="uni-numbox-value"
       type="number"
       :disabled="disabled"
-      :value="String(inputValue)"
-      @blur="_onBlur"
+      :value="String(current)"
+      @blur="onBlur"
     />
-    <view class="uni-numbox-plus" @click="_calcValue('add')">
-      <text class="yticon icon-jia" :class="maxDisabled ? 'uni-numbox-disabled' : ''"></text>
-    </view>
+    <button
+      class="uni-numbox-plus"
+      aria-label="增加数量"
+      :disabled="disabled || isMax || current >= max"
+      @click="change(current + step)"
+    >
+      <JoyIcon name="plus" :size="14" />
+    </button>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref } from 'vue'
+import JoyIcon from '@/components/JoyIcon.vue'
 
-const props = defineProps<{
-  isMax?: boolean
-  isMin?: boolean
-  index?: number
-  value?: number
-  min?: number
-  max?: number
-  step?: number
-  disabled?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    isMax?: boolean
+    isMin?: boolean
+    index?: number
+    value?: number
+    min?: number
+    max?: number
+    step?: number
+    disabled?: boolean
+  }>(),
+  { min: -Infinity, max: Infinity, step: 1, index: 0, value: 0 },
+)
 
 const emit = defineEmits<{
   eventChange: [{ number: number; index: number }]
 }>()
+const current = computed(() => Number(props.value))
+const inputKey = ref(0)
 
-const inputValue = ref(props.value || 0)
-const minDisabled = ref(false)
-const maxDisabled = ref(false)
-
-watch(
-  () => props.isMax,
-  (val) => {
-    maxDisabled.value = val || false
-  },
-  { immediate: true },
-)
-
-watch(
-  () => props.isMin,
-  (val) => {
-    minDisabled.value = val || false
-  },
-  { immediate: true },
-)
-
-watch(inputValue, (number) => {
-  const data = {
-    number,
-    index: props.index || 0,
-  }
-  emit('eventChange', data)
-})
-
-const _calcValue = (type: 'subtract' | 'add') => {
-  const scale = _getDecimalScale()
-  let value = inputValue.value * scale
-  let newValue = 0
-  const step = (props.step || 1) * scale
-
-  if (type === 'subtract') {
-    newValue = value - step
-    if (newValue <= (props.min ?? -Infinity)) {
-      minDisabled.value = true
-    }
-    if (newValue < (props.min ?? -Infinity)) {
-      newValue = props.min ?? -Infinity
-    }
-    if (newValue < (props.max ?? Infinity) && maxDisabled.value === true) {
-      maxDisabled.value = false
-    }
-  } else if (type === 'add') {
-    newValue = value + step
-    if (newValue >= (props.max ?? Infinity)) {
-      maxDisabled.value = true
-    }
-    if (newValue > (props.max ?? Infinity)) {
-      newValue = props.max ?? Infinity
-    }
-    if (newValue > (props.min ?? -Infinity) && minDisabled.value === true) {
-      minDisabled.value = false
-    }
-  }
-
-  if (newValue === value) {
-    return
-  }
-  inputValue.value = newValue / scale
+const change = (raw: number) => {
+  if (props.disabled || !Number.isFinite(raw)) return
+  const precision = String(props.step).split('.')[1]?.length || 0
+  const number = Math.min(props.max, Math.max(props.min, Number(raw.toFixed(precision))))
+  if (number !== current.value) emit('eventChange', { number, index: props.index })
 }
 
-const _getDecimalScale = () => {
-  let scale = 1
-  const step = props.step || 1
-  // 浮点型
-  if (~~step !== step) {
-    scale = Math.pow(10, (step + '').split('.')[1].length)
-  }
-  return scale
-}
-
-const _onBlur = (event: { detail: { value: string } }) => {
-  let value = Number(event.detail.value)
-  if (!Number.isFinite(value)) value = inputValue.value
-  if (value > (props.max ?? Infinity)) {
-    value = props.max ?? Infinity
-  } else if (value < (props.min ?? -Infinity)) {
-    value = props.min ?? -Infinity
-  }
-  inputValue.value = value
+// 数量以服务器确认值为准，输入为空、越界或请求失败时恢复显示。
+const onBlur = (event: { detail: { value: string } }) => {
+  if (event.detail.value.trim()) change(Number(event.detail.value))
+  inputKey.value++
 }
 </script>
 
 <style scoped>
 .uni-numbox {
-  position: absolute;
-  left: 30rpx;
-  bottom: 0;
-  display: flex;
-  justify-content: flex-start;
+  display: inline-flex;
   align-items: center;
-  width: 230rpx;
-  height: 70rpx;
-  background: #f5f5f5;
+  background: #f5f6f8;
+  border-radius: 20px;
+  padding: 2px;
+  color: #181a27;
 }
-
 .uni-numbox-minus,
 .uni-numbox-plus {
-  margin: 0;
-  background-color: #f5f5f5;
-  width: 70rpx;
-  height: 100%;
-  line-height: 70rpx;
-  text-align: center;
-  position: relative;
-}
-
-.uni-numbox-minus .yticon,
-.uni-numbox-plus .yticon {
-  font-size: 36rpx;
-  color: #555;
-}
-
-.uni-numbox-minus {
-  border-right: none;
-  border-top-left-radius: 6rpx;
-  border-bottom-left-radius: 6rpx;
-}
-
-.uni-numbox-plus {
-  border-left: none;
-  border-top-right-radius: 6rpx;
-  border-bottom-right-radius: 6rpx;
-}
-
-.uni-numbox-value {
-  position: relative;
-  background-color: #f5f5f5;
-  width: 90rpx;
-  height: 50rpx;
-  text-align: center;
+  background: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0;
-  font-size: 30rpx;
+  box-shadow: 0 1px 3px #181a2710;
 }
-
-.uni-numbox-disabled.yticon {
-  color: #d6d6d6;
+.uni-numbox-minus[disabled],
+.uni-numbox-plus[disabled] {
+  opacity: 0.4;
+}
+.uni-numbox-value {
+  width: 30px;
+  height: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
 }
 </style>

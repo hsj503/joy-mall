@@ -1,65 +1,69 @@
 <template>
-  <view class="content">
-    <view class="row b-b">
-      <text class="tit">姓名</text>
-      <input
-        class="input"
-        type="text"
-        v-model="addressData.name"
-        placeholder="收货人姓名"
-        placeholder-class="placeholder"
-      />
-    </view>
-    <view class="row b-b">
-      <text class="tit">手机号码</text>
-      <input
-        class="input"
-        type="number"
-        v-model="addressData.phoneNumber"
-        placeholder="收货人手机号码"
-        placeholder-class="placeholder"
-      />
-    </view>
-    <view class="row b-b">
-      <text class="tit">邮政编码</text>
-      <input
-        class="input"
-        type="number"
-        v-model="addressData.postCode"
-        placeholder="收货人邮政编码"
-        placeholder-class="placeholder"
-      />
-    </view>
-    <view class="row b-b">
-      <text class="tit">所在区域</text>
-      <input
-        class="input"
-        type="text"
-        v-model="addressData.prefixAddress"
-        placeholder="所在区域"
-        placeholder-class="placeholder"
-      />
-    </view>
-    <view class="row b-b">
-      <text class="tit">详细地址</text>
-      <input
-        class="input"
-        type="text"
-        v-model="addressData.detailAddress"
-        placeholder="详细地址"
-        placeholder-class="placeholder"
-      />
-    </view>
+  <view class="content"
+    ><view class="inner">
+      <view class="heading">{{ manageType === 'edit' ? '编辑收货地址' : '新增收货地址' }}</view>
+      <view class="fields">
+        <view class="row">
+          <text class="tit">姓名</text>
+          <input
+            class="input"
+            type="text"
+            v-model="addressData.name"
+            placeholder="收货人姓名"
+            placeholder-class="placeholder"
+          />
+        </view>
+        <view class="row">
+          <text class="tit">手机号码</text>
+          <input
+            class="input"
+            type="number"
+            v-model="addressData.phoneNumber"
+            placeholder="收货人手机号码"
+            placeholder-class="placeholder"
+          />
+        </view>
+        <view class="row">
+          <text class="tit">邮政编码</text>
+          <input
+            class="input"
+            type="number"
+            v-model="addressData.postCode"
+            placeholder="收货人邮政编码"
+            placeholder-class="placeholder"
+          />
+        </view>
+        <view class="row">
+          <text class="tit">所在区域</text>
+          <input
+            class="input"
+            type="text"
+            v-model="addressData.prefixAddress"
+            placeholder="省、市、区县"
+            placeholder-class="placeholder"
+          />
+        </view>
+        <view class="row">
+          <text class="tit">详细地址</text>
+          <input
+            class="input"
+            type="text"
+            v-model="addressData.detailAddress"
+            placeholder="详细地址"
+            placeholder-class="placeholder"
+          />
+        </view>
 
-    <view class="row default-row">
-      <text class="tit">设为默认</text>
-      <switch
-        :checked="addressData.defaultStatus === 1"
-        color="#fa436a"
-        @change="handleSwitchChange"
-      />
-    </view>
-    <button class="add-btn" @click="handleConfirm">提交</button>
+        <view class="row default-row">
+          <text class="tit">设为默认</text>
+          <switch
+            :checked="addressData.defaultStatus === 1"
+            color="#f63461"
+            @change="handleSwitchChange"
+          />
+        </view> </view
+      ><button class="add-btn" @click="handleConfirm">保存地址</button></view
+    >
   </view>
 </template>
 
@@ -88,7 +92,6 @@ const addressData = ref<MemberReceiveAddress>({
 // ===== 辅助方法 =====
 // 将省市区字符串解析为 province/city/region
 const covertAddress = (address: string) => {
-  console.log('covertAddress', address)
   if (address.indexOf('省') !== -1) {
     addressData.value.province = address.substr(0, address.indexOf('省') + 1)
     address = address.replace(addressData.value.province, '')
@@ -142,7 +145,7 @@ const handleConfirm = async () => {
     uni.showToast({ title: '请填写收货人姓名', icon: 'none' })
     return
   }
-  if (!/(^1[3|4|5|7|8][0-9]{9}$)/.test(data.phoneNumber)) {
+  if (!/^1[3-9][0-9]{9}$/.test(data.phoneNumber)) {
     uni.showToast({ title: '请输入正确的手机号码', icon: 'none' })
     return
   }
@@ -183,64 +186,74 @@ const handleConfirm = async () => {
 }
 </script>
 
-<style lang="scss">
-page {
-  background: $page-color-base;
-  padding-top: 16rpx;
+<style scoped lang="scss">
+.content {
+  min-height: calc(100vh - var(--joy-top, 0px) - var(--window-top, 0px));
+  background: #f5f6f8;
+  padding: 16px;
+  color: #181a27;
 }
-</style>
-
-<style lang="scss" scoped>
+.inner {
+  max-width: 720px;
+  margin: auto;
+}
+.heading {
+  display: none;
+  font-size: 28px;
+  font-weight: 750;
+  margin-bottom: 22px;
+}
+button {
+  margin: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  line-height: 1.5;
+  font-size: 14px;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .content {
+    padding: 36px 32px;
+  }
+  .heading {
+    display: block;
+  }
+}
+.fields {
+  background: white;
+  padding: 6px 20px;
+  border-radius: 18px;
+}
 .row {
   display: flex;
   align-items: center;
-  position: relative;
-  padding: 0 30rpx;
-  height: 110rpx;
-  background: #fff;
-
-  .tit {
-    flex-shrink: 0;
-    width: 150rpx;
-    font-size: 30rpx;
-    color: $font-color-dark;
-  }
-
-  .input {
-    flex: 1;
-    font-size: 30rpx;
-    color: $font-color-dark;
-  }
-
-  .icon-shouhuodizhi {
-    font-size: 36rpx;
-    color: $font-color-light;
-  }
+  gap: 14px;
+  min-height: 62px;
+  font-size: 15px;
 }
-
+.row + .row {
+  border-top: 1px solid #eff0f4;
+}
+.tit {
+  width: 74px;
+  font-weight: 600;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+}
 .default-row {
-  margin-top: 16rpx;
-
-  .tit {
-    flex: 1;
-  }
-
-  switch {
-    transform: translateX(16rpx) scale(0.9);
-  }
+  justify-content: space-between;
 }
-
 .add-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 690rpx;
-  height: 80rpx;
-  margin: 60rpx auto;
-  font-size: $font-lg;
-  color: #fff;
-  background-color: $base-color;
-  border-radius: 10rpx;
-  box-shadow: 1px 2px 5px rgba(219, 63, 96, 0.4);
+  margin: 24px auto;
+  background: #f63461;
+  color: white;
+  line-height: 48px;
+  font-size: 16px;
+  border-radius: 30px;
+  max-width: 360px;
 }
 </style>

@@ -105,7 +105,9 @@ export type PmsProductCategory = {
 }
 
 /** 商品分类树节点 */
-export type CategoryTreeNode = {
+export type CategoryTreeNode = Partial<
+  Pick<PmsProductCategory, 'icon' | 'productCount' | 'showStatus'>
+> & {
   /** 分类ID */
   id: number
   /** 分类名称 */
