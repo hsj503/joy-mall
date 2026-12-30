@@ -235,8 +235,8 @@ flowchart LR
   - **向量通道**使用 `VectorStoreClient`。模拟模式重排同一候选池，真实模式可启用本机 BGE-M3 与 Qdrant，未开启时保留原有 Dify 知识库配置。
   - **融合**：用 **RRF（Reciprocal Rank Fusion）** `score = Σ 1/(k + rank_i)`，`k=60`（设计文档 §4.1 与 AGENT.md Phase 4 一致），再按销量/库存做轻量加权；结果封装为 `HybridSearchResult{keyword, requestId, items, source, degraded, esCount, vectorCount, rrfK, message}`，Service 层 `List<HybridItem> hybridSearch(keyword, topN, k)` 签名仍保留可用。
 - **为什么选 RRF 而不是分数加权**：两路的原始分数**量纲完全不同**（ES 的 BM25 分 vs 向量余弦相似度），直接加权需要先做归一化、调参且对分布敏感。RRF 只依赖**排名**，不需要分数可比，也不需要训练，对异常分数鲁棒，是工业界混合检索的低成本默认方案。结果携带 `source(both / es / vector / keyword_search / empty_result)`，便于评估与前端解释。
-- **检索评估**　`POST /ai/feedback` 记录反馈，混合检索结果返回 `esCount` 与 `vectorCount`。计算 recall@10 仍需标注集和评估脚本。
-- [T12](phase-12.md) 已用现有商品验证双路与纯向量召回。标注集评估仍待完成。
+- **检索评估**　`POST /ai/feedback` 记录行为反馈。[T14](phase-14.md) 用公开目录的独立合成标注计算商品 Recall@10，另计没有匹配商品时返回空列表的比例。
+- [T12](phase-12.md) 验证了双路和纯向量召回。[逐题表](perf/t14/cases.md)给出两种 ES 搜索和混合检索的商品排名。
 
 ### 5.6 为什么 AI 调用一律 8s 超时 + `degraded` / `source` 标记
 
@@ -290,7 +290,7 @@ flowchart LR
 | `ai_call_log` | A/B 共用 | `module`、`provider`、`cost_ms`、`tokens`、`success`、`fallback`、`error_msg`；索引 `idx_module_created` | 每次 AI 调用与秒杀关键节点埋点 |
 | `ai_chat_session` | A | `member_id`、`updated_at`；`idx_member` | 导购会话 |
 | `ai_chat_message` | A | `session_id`、`role`、`content`、`sku_ids`（JSON 数组）；`idx_session` | 上下文追问 |
-| `ai_search_feedback` | A | `request_id`、`sku_id`、`action(view/cart/buy)`、`score` | `recall@10` 评估 |
+| `ai_search_feedback` | A | `request_id`、`sku_id`、`action(view/cart/buy)`、`score` | 行为反馈，T14 不使用顾客记录 |
 | `seckill_activity` | B | `sku_id`、`seckill_price`、`stock`、`start_time`、`end_time`、`status`；`idx_sku_time` | 秒杀活动 |
 | `seckill_order` | B | `activity_id`、`member_id`、`order_no`、`status`；**`UNIQUE uk_activity_member`**、`uk_order_no` | 一人一单幂等 |
 
@@ -355,7 +355,7 @@ flowchart LR
 | 12 | DTO 字段：`RecommendItemDTO{skuId, reason, score}`、`HybridItem{skuId, score, source}`、`AiChatResponse{sessionId, answer, items, source, degraded}` | 三者设计字段全部保留；另补 `name/price/pic/source`（供前端商品卡）、`HybridItem` 补 `name/price/pic/reason`、`AiChatResponse` 补 `provider/gatewaySource/searchSource/requestId` | 讲「保留设计 + 补可观测字段」，不要说改了契约 |
 | 13 | §2.7 写 `src/api/ai.js`；`help/index.vue` 标注为「修改」 | 前端实际是 TypeScript + `src/apis/`，落地为 `src/apis/ai.ts`、`src/composables/useAiChat.ts`；仓库原本没有帮助中心，故 `src/pages/help/index.vue` 是**新增**而非修改 | 以各前端仓库实际文件名为准；`.env` 新增 `VITE_AI_API_BASE_URL=http://localhost:8083` |
 | 14 | §3.2 `/portal/ai/chat` 描述为「透传 + 会话落库」 | `mall-portal` 用 RestTemplate 轻量转发到 `http://localhost:8083/ai/chat`（连接 2s / 读 8s），返回 `CommonResult<JsonNode>`；**会话与消息由 `mall-ai` 落库，portal 不落库** | 讲清聚合层只做转发与超时降级，避免说反 |
-| 15 | 原设计 §8 的外部依赖与待测项 | [DeepSeek Flash](phase-11.md) 与 [BGE-M3、Qdrant](phase-12.md) 均已联调。[T13](phase-13.md) 已接入公开操作说明，正式售后条款待提供 | T08 的性能数据来自模拟向量，真实模型吞吐与召回率待测 |
+| 15 | 原设计 §8 的外部依赖与待测项 | [DeepSeek Flash](phase-11.md) 与 [BGE-M3、Qdrant](phase-12.md) 均已联调。[T13](phase-13.md) 已接入公开操作说明，正式售后条款待提供 | T08 使用模拟向量，[T14](phase-14.md) 实测本机向量和商品召回率，外部生成模型吞吐待测 |
 
 ### 7.1 最后一轮落地口径与建议级已知限制
 

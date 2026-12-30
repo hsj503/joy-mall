@@ -43,7 +43,7 @@
 | ES 异步同步 | 手动导入 `importAll` | `EsSyncConsumer` 异步 UPSERT→create / DELETE→delete，失败进 `mall.es.retry.queue`（TTL 30000、超 3 次丢弃） | `已实现`（T05，QA 实测 found:true→false） |
 | 商品详情多级缓存 | 无 | Caffeine → Redis → 互斥锁 → DB。T06 起缓存商品静态属性，库存单独读取。锁不进入 Lua 预扣路径 | `已实现` |
 | 后台对账看板 / 文案按钮 | 无 | 活动管理页可进入对账看板，商品编辑页使用当前商品生成可编辑文案 | `已实现`（T05） |
-| 检索效果评估 | 无 | `ai_search_feedback` 表 + 纯 ES 基线 vs 混合检索 `recall@10` 对比 | 评估脚本待明确，数值 `TODO` |
+| 检索效果评估 | 无 | [独立标注与离线复核](perf/t14/README.md)，覆盖两种 ES 搜索与混合检索 | [T14 已实测](phase-14.md) |
 | 压测报告 | 无 | [本机秒杀与复测](phase-7.1.md)、[导购与检索](phase-8.md)、[原始结果与口径](performance-report.md) | 持续容量、真实 AI 性能与召回率待验收 |
 
 ---
@@ -74,7 +74,7 @@
 | `ai_call_log` | A/B 共用 | `module`、`provider`、`api_path`、`cost_ms`、`tokens`、`success`、`fallback`、`error_msg`；`idx_module_created` | `已实现` |
 | `ai_chat_session` | A | `member_id`、`title`、`updated_at`；`idx_member` | 表与 Mapper 均 `已实现` |
 | `ai_chat_message` | A | `session_id`、`role`、`content`、`sku_ids`；`idx_session` | 表与 Mapper 均 `已实现` |
-| `ai_search_feedback` | A | `request_id`、`sku_id`、`action(view/cart/buy)`、`score` | 表 `已实现`，评估脚本待明确 |
+| `ai_search_feedback` | A | `request_id`、`sku_id`、`action(view/cart/buy)`、`score` | 表 `已实现`，另有[公开题集](perf/t14/queries.json)用于离线评估 |
 | `seckill_activity` | B | `sku_id`、`seckill_price`、`stock`、`start_time`、`end_time`、`status` | `已实现` |
 | `seckill_order` | B | `order_no`、`status`；**`UNIQUE uk_activity_member(activity_id, member_id)`**、`uk_order_no` | `已实现` |
 
@@ -168,10 +168,10 @@
 | 单元 / 集成测试与构建 | 原工程自带 `mall-demo` 示例 | T05 功能验收 116 项。T07、T07.1、T08 后端分别通过 130、135、143 项测试，9 个模块打包成功 |
 | 秒杀实测 | 无 | [T07](phase-7.md) 首轮 P99 未达标。[T07.1](phase-7.1.md) 最终组预热后 1000 个预连接客户端五轮首批 HTTP P99 均低于 1 秒，中间组有一轮发生发布确认超时 |
 | 导购与检索实测 | 无 | [T08](phase-8.md) 使用真实 ES、20 件商品与模拟向量结果，另测空回答、503 和超时降级 |
-| 检索效果评估 | 无 | `recall@10` 对比（纯 ES vs 混合）评估脚本待明确，数值 `TODO` |
+| 检索效果评估 | 无 | [T14](phase-14.md) 在 50 道正例上的 Recall@10 为 ES 综合搜索 80.53%、混合检索 86.83%。混合检索有 9/10 道负例返回了商品 |
 | 本地运行 | 上游部署资料 | [启动指南](../../scripts/README.md)、[环境记录](environment.md)、[初始部署](phase-0.md) |
 | 架构图 | 原版系统 / 业务架构图 | [系统架构](../../docs/diagrams/architecture.svg)、[导购流程](../../docs/diagrams/guide.svg)、[秒杀流程](../../docs/diagrams/seckill.svg) |
 | 演示 | 无 | [三分钟视频](../../docs/demo/joymall.mp4)、[演示指南](demo-script.md) |
 | 技术文档 | 无 | [功能与验证记录索引](portfolio.md) |
 
-引用性能数字时请同时说明[实测环境、负载和数据集](performance-report.md)。持续容量、外部 AI 性能和 recall@10 仍待验证。
+引用性能数字时请同时说明[实测环境、负载和数据集](performance-report.md)。持续容量和外部生成模型性能 仍待验证。

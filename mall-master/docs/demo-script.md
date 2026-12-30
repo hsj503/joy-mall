@@ -236,7 +236,7 @@ pwsh -NoProfile -File ./scripts/dev.ps1 -Action start -Build -Install -DelayMs 1
 
 **预期返回**
 
-> `/search/hybrid` 的实际响应为 `CommonResult<HybridSearchResult>`。其中 `items` 是商品列表，`esCount`、`vectorCount` 和 `rrfK` 用于说明两路候选数量与融合参数。召回质量还需要单独的查询集与相关性标注。
+> `/search/hybrid` 的实际响应为 `CommonResult<HybridSearchResult>`。其中 `items` 是商品列表，`esCount`、`vectorCount` 和 `rrfK` 用于说明两路候选数量与融合参数。对照 [T14 逐题排名](perf/t14/cases.md)可以核对相关商品是否进入前十。
 
 ```json
 // GET /search/hybrid，mock-mode=true，形如：
@@ -262,7 +262,7 @@ pwsh -NoProfile -File ./scripts/dev.ps1 -Action start -Build -Install -DelayMs 1
 
 **讲解词**
 
-> 「RRF 使用候选商品的排名融合两路结果。模拟模式用本地商品和模拟向量重排，`source=both` 只说明有两路命中。T08 单独验证了 Elasticsearch 7.17.3 的关键词检索，向量仍取本机固定样本。真实向量服务与召回质量待验证。」
+> 「RRF 使用候选商品的排名融合两路结果。模拟模式用本地商品和模拟向量重排，`source=both` 只说明有两路命中。T08 单独验证了 Elasticsearch 7.17.3 的关键词检索，向量仍取本机固定样本。[T14](phase-14.md) 另用本机 BGE-M3 和 Qdrant 验证了召回率，也保留了无匹配时误推荐的样例。」
 
 **可观测点**
 

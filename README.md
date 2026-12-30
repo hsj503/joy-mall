@@ -11,7 +11,8 @@
   <a href="mall-master/docs/phase-13.md">订单问答</a>　·
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
-  <a href="mall-master/docs/performance-report.md">性能实测</a>
+  <a href="mall-master/docs/phase-14.md">检索实测</a>　·
+  <a href="mall-master/docs/performance-report.md">性能报告</a>
 </p>
 
 在首页打开智能导购，输入 **iPhone 17e**，从推荐卡选定浅粉色、256G，加入购物车。再用同一位会员参加独立秒杀，观察库存从 **3 件降到 2 件**，未支付订单关闭后回到 **3 件**。
@@ -86,6 +87,16 @@
 
 可编辑的 draw.io 源文件　[系统架构](docs/diagrams/architecture.drawio) · [智能导购](docs/diagrams/guide.drawio) · [限时秒杀](docs/diagrams/seckill.drawio)
 
+## 商品检索实测
+
+在 38 件演示商品上，ES 综合搜索和混合检索分别把相关商品排在第一位 **14 次和 37 次**，共 50 道有匹配的题。混合检索的 Recall@10 从对照组的 80.53% 提高到 **86.83%**。
+
+[![两种 ES 搜索与 BGE-M3 混合检索的召回率、首位命中率和空结果对比](mall-master/docs/perf/t14/results.svg)](mall-master/docs/phase-14.md)
+
+还有两处明显局限。场景题的前十覆盖率低于 ES 综合搜索，10 道无匹配的题里有 9 道仍返回了商品。另用 8 个固定查询做本机短测，4 并发下混合检索三轮 P95 中位数为 **139.10 ms**。
+
+[查看检索报告](mall-master/docs/phase-14.md) · [逐题核对排名](mall-master/docs/perf/t14/cases.md) · [离线复算](mall-master/docs/perf/t14/README.md)
+
 ## 性能与可靠性
 
 以下是更换商品目录前的本机实测。各报告保留实验条件、原始数据、失败批次和复核命令。
@@ -96,7 +107,7 @@
 | [导购与检索](mall-master/docs/phase-8.md) | 关键词检索 P95 中位数 **94.584 ms**，混合检索 **258.748 ms** | 当时索引有 20 件商品，16 个客户端，3 轮，真实 ES、模拟向量 |
 | [故障演练](mall-master/docs/perf/raw/t08-audit.json) | **72 / 72** 次返回降级回答和商品卡 | 模拟空回答、本地 HTTP 503 和 8 秒超时 |
 
-[T12](mall-master/docs/phase-12.md) 和 [T13](mall-master/docs/phase-13.md) 已用真实模型与本机向量库验证导购和帮助问答。上表的导购数据沿用 T08 的模拟向量测试，真实向量性能和标注集 `recall@10` 仍待评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
+上表的 T08 测试使用模拟向量。T14 改用了真实向量、不同的商品和并发，两个阶段的耗时不能直接比较。[复核秒杀数据](mall-master/docs/perf/node/README.md) · [复核导购数据](mall-master/docs/perf/t08/README.md)
 
 ## 项目来源
 
