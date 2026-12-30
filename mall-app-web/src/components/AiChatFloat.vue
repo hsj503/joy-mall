@@ -7,7 +7,7 @@
           ><JoyIcon name="close" :size="20"
         /></button>
       </view>
-      <JoyConversation compact />
+      <JoyConversation compact @navigate="open = false" />
       <view class="panel-links">
         <button class="link" @click="go('ai/assistant')">展开对话</button>
         <button class="link" @click="go('help/index')">帮助中心</button>

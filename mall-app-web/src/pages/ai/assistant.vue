@@ -1,16 +1,24 @@
 <template>
   <view class="assistant-page">
     <view class="workspace">
-      <JoyConversation />
+      <JoyConversation :help-only="helpOnly" />
     </view>
     <view class="controls">
-      <view class="title"><JoyIcon name="sparkle" color="#6642c7" :size="26" />AI 智能导购</view>
-      <text class="hint">试试用具体型号查找商品。点击推荐卡可以查看详情，也可以直接选规格。</text>
+      <view class="title">
+        <JoyIcon name="sparkle" color="#6642c7" :size="26" />
+        {{ helpOnly ? '订单与售后' : 'AI 智能导购' }}
+      </view>
+      <text v-if="helpOnly" class="hint"
+        >在这里咨询订单、物流和售后问题。点击回答下方的文章标题，就能查看帮助原文。</text
+      >
+      <text v-else class="hint">用型号或用途找商品，也可以咨询订单和售后问题。</text>
       <view class="buttons">
         <button class="reset-btn" @click="reset"><JoyIcon name="plus" :size="16" />新会话</button>
+        <button v-if="helpOnly" class="switch-btn" @click="goShopping">切换到导购</button>
         <button
+          v-else-if="keyword"
           class="eval-btn"
-          :disabled="!keyword || evaluating || loading"
+          :disabled="evaluating || loading"
           @click="runHybridEval"
         >
           {{ evaluating ? '检索中…' : evalText ? '收起召回来源' : '查看召回来源' }}
@@ -19,7 +27,7 @@
           >帮助中心<JoyIcon name="chevron-right" :size="13"
         /></button>
       </view>
-      <text v-if="evalText" class="eval-text">{{ evalText }}</text>
+      <text v-if="!helpOnly && evalText" class="eval-text">{{ evalText }}</text>
     </view>
   </view>
 </template>
@@ -32,7 +40,8 @@ import JoyIcon from '@/components/JoyIcon.vue'
 import { useAiChat } from '@/composables/useAiChat'
 import { hybridSearchAPI, isAiBusinessError } from '@/apis/ai'
 
-const { messages, send, reset, loading } = useAiChat()
+const helpOnly = ref(false)
+const { messages, send, reset, loading } = useAiChat(helpOnly)
 const keyword = computed(() => messages.value.at(-1)?.keyword)
 const evaluating = ref(false)
 const evalText = ref('')
@@ -42,7 +51,7 @@ watch(keyword, () => {
 
 async function runHybridEval() {
   const message = messages.value.at(-1)
-  if (!message?.keyword || evaluating.value) return
+  if (helpOnly.value || !message?.keyword || evaluating.value) return
   if (evalText.value) {
     evalText.value = ''
     return
@@ -67,7 +76,17 @@ function goHelp() {
   uni.navigateTo({ url: '/pages/help/index' })
 }
 
+function goShopping() {
+  uni.redirectTo({ url: '/pages/ai/assistant' })
+}
+
 onLoad((options) => {
+  helpOnly.value = options?.helpOnly === '1'
+  if (helpOnly.value) {
+    uni.setNavigationBarTitle({ title: '订单与售后' })
+    // 帮助中心仅在内存中传递草稿，必须由用户确认发送。
+    return
+  }
   const preset = options?.question
   if (preset) {
     // 同时兼容 H5 路由已解码的文字和其他端保留的 URL 编码。
@@ -126,7 +145,8 @@ button {
 button:hover {
   color: #6642c7;
 }
-.eval-btn {
+.eval-btn,
+.switch-btn {
   color: #6642c7;
 }
 .eval-btn[disabled] {
@@ -194,6 +214,7 @@ button:hover {
     background: #181a27;
     color: white;
   }
+  .switch-btn,
   .eval-btn,
   .eval-btn[disabled] {
     background: #f6f4ff;

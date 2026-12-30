@@ -31,7 +31,7 @@
 | 混合检索 | 仅 ES 关键词搜索 | 关键词召回与 [BGE-M3 + Qdrant](phase-12.md) 按商品 ID 回查上架状态、价格和条件，再由 RRF 融合 | 已在本机验证 |
 | 检索反馈回写 | 无 | `POST /ai/feedback` 写 `ai_search_feedback`，`action` 限 `view/cart/buy` | `已实现` |
 | 检索降级 | 无 | `GET/POST /search/hybrid` 区分双路 `both`、单路 `es` 或 `vector`、兜底 `keyword_search` 和无匹配 `empty_result`。导购通过 `gatewaySource` 与 `searchSource` 分开标记生成与检索 | 已验证嵌入中断后关键词可用，恢复后双路自动生效 |
-| 售后知识库问答 | 帮助中心静态内容 | 接入 FastGPT 知识库并保留引用溯源 | 规划中（需外部语料/凭证） |
+| 订单与售后问答 | 帮助中心静态内容 | [帮助中心检索与原文引用](phase-13.md)，缺少条款时提示向商家核实 | 操作问答已实现，正式售后政策待提供，未接入 FastGPT 语料 |
 | 秒杀库存扣减 | 无秒杀（仅普通下单同步扣库存） | **Redis Lua 原子预扣**（读库存 / 判断 / 扣减 / 用户去重一次完成），返回码 `1/0/-1/-2/-3` | `已实现` |
 | 库存值归一化 | 无 | Lua 用 `SET KEYS[1] tostring(stock-count)` 写回纯数字，规避 Jackson 带引号值导致 `DECRBY` 报错 | `已实现`（缺陷修复） |
 | 削峰 | 同步写库 | RabbitMQ 削峰，发布确认后返回「排队中」，Consumer 异步落库 | `已实现` |
@@ -88,7 +88,8 @@
 |---|---|---|---|
 | `/ai/health` | GET | Provider 连通状态；mock 下返回 `MOCK` | `已实现` |
 | `/ai/copy` | POST | 通过内部密钥校验后生成文案（title / detail / script），结果 `editable=true` | `已实现` |
-| `/ai/chat` | POST | 智能导购；`AiChatRequest{sessionId, memberId, question, topN=3}` → `AiChatResponse{sessionId, answer, items, source, degraded, provider, gatewaySource, searchSource, requestId}` | `已实现` |
+| `/ai/chat` | POST | 导购与帮助问答共用。`helpOnly=true` 限定在帮助中心检索，`citations` 返回引用文章 | `已实现` |
+| `/ai/help/articles` | GET | 获取公开帮助文章的 `id`、`title`、`content` | `已实现` |
 | `/ai/session/create` | POST | `@RequestParam memberId`，返回新 `sessionId` | `已实现` |
 | `/ai/session/{id}/messages` | GET | 历史消息，assistant 消息 `sku_ids` 记录推荐 SKU | `已实现` |
 | `/ai/feedback` | POST | `AiFeedbackRequest{memberId, keyword, requestId, skuId, action, score}`，`action` 限 `view/cart/buy` | `已实现` |
@@ -126,7 +127,7 @@
 | `mall-app-web` | `src/pages/seckill/index.vue` | 秒杀专区（倒计时 / 排队态 / 结果轮询） | `已实现`（T04） |
 | `mall-app-web` | `src/apis/seckill.ts` | 秒杀 API 封装 | `已实现`（T04） |
 | `mall-app-web` | `src/pages/ai/assistant.vue` | AI 智能导购页（路由 `pages/ai/assistant`，标题「AI 智能导购」） | `已实现`（T03） |
-| `mall-app-web` | `src/pages/help/index.vue` | 帮助中心页（路由 `pages/help/index`，标题「帮助中心」） | 页面 `已实现`（T03）；FastGPT 语料 / 凭证接入为规划中（需外部资源） |
+| `mall-app-web` | `src/pages/help/index.vue` | 帮助文章搜索、转入订单问答、按 `articleId` 展开引用原文 | `已实现`（[T13](phase-13.md)） |
 | `mall-app-web` | `src/components/AiChatFloat.vue` | AI 对话浮窗 | `已实现`（T03） |
 | `mall-app-web` | [推荐卡](../../mall-app-web/src/components/ProductCard.vue) | 打开推荐商品详情，记录用户反馈 | `已实现`（T03） |
 | `mall-app-web` | [商品详情](../../mall-app-web/src/pages/product/product.vue) → [购物车](../../mall-app-web/src/pages/cart/cart.vue) | 选择规格后加入购物车，与秒杀活动的下单流程分开 | `已实现` |

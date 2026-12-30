@@ -12,6 +12,7 @@ import com.macro.mall.ai.config.AiProperties;
 import com.macro.mall.ai.domain.AiCallLog;
 import com.macro.mall.ai.domain.AiChatRequest;
 import com.macro.mall.ai.domain.AiChatResponse;
+import com.macro.mall.ai.domain.HelpCitation;
 import com.macro.mall.ai.domain.AiCopyRequest;
 import com.macro.mall.ai.domain.AiCopyResponse;
 import com.macro.mall.ai.enums.FallbackEnum;
@@ -46,6 +47,11 @@ public class AiGateway {
     private static final int MAX_ERROR_MSG_LENGTH = 500;
     /** mock-mode 下可文档化的 Provider 降级探针：问题含此串时模拟 Provider 返回空文本 */
     private static final String MOCK_PROVIDER_DOWN_PROBE = "__provider_down__";
+    private static final String HELP_PROMPT = """
+            你是 JoyMall 帮助中心的摘录助手。根据问题主题和命中词，从所附文章中摘录能完整回答问题的原文。
+            必须从第一句开始，逐字复制一个或多个连续完整句子，保留适用条件、标点和操作步骤。
+            若不能确定，原样返回全部正文。只输出摘录，不要加标题、引号、链接、解释或额外政策。
+            """;
     /** 模拟 Provider 返回合法 JSON 但 answer 为空，交给 T02 既有 extractText 判空 */
     private static final String MOCK_EMPTY_PROVIDER_RESPONSE = "{\"data\":{\"outputs\":{\"answer\":\"\"}}}";
 
@@ -183,6 +189,42 @@ public class AiGateway {
             LOGGER.warn("AI导购话术生成失败，触发降级 provider={} type={}", attemptedProvider.getCode(), e.getClass().getSimpleName());
             return chatFallback(e.getClass().getSimpleName(), attemptedProvider, start);
         }
+    }
+
+    /**
+     * 帮助问答只允许引用审核过的原文。问题主题和命中词来自文章词表，绝不转发原始订单咨询。
+     * 限流在 HelpCenter.answer 执行，覆盖无依据和本地回答。
+     */
+    public AiChatResponse help(HelpCitation article, String terms) {
+        long start = System.currentTimeMillis();
+        ProviderEnum provider = activeProvider();
+        AiChatResponse response = new AiChatResponse();
+        response.setProvider(ProviderEnum.LOCAL.getCode());
+        response.setGatewaySource("local");
+        response.setAnswer(article.content());
+        if (!provider.isDirectModel()) {
+            return response;
+        }
+        String error = null;
+        try {
+            String excerpt = guarded(() -> modelClient.complete(HELP_PROMPT,
+                    objectMapper.writeValueAsString(Map.of("问题主题", article.title(),
+                            "命中词", terms, "正文", article.content()))));
+            if (excerpt == null || !excerpt.strip().endsWith("。") || !article.content().startsWith(excerpt.strip())) {
+                throw new IllegalArgumentException("无效摘录");
+            }
+            response.setAnswer(excerpt.strip());
+            response.setProvider(provider.getCode());
+            response.setGatewaySource("provider");
+        } catch (Exception failure) {
+            error = failure.getClass().getSimpleName();
+            response.setDegraded(true);
+            LOGGER.warn("帮助问答已改用本地原文 provider={} type={}", provider.getCode(), error);
+        }
+        AiCallLog log = buildChatLog(provider, error == null, error != null, error);
+        log.setModule("help");
+        asyncLog(log, start);
+        return response;
     }
 
     private ProviderEnum activeProvider() {

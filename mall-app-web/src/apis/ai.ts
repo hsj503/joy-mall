@@ -37,11 +37,19 @@ export interface RecommendItem {
   source?: string
 }
 
+/** 已发布的帮助文章，对话引用与帮助中心共用。 */
+export interface HelpArticle {
+  id: number
+  title: string
+  content: string
+}
+
 /** 智能导购响应（对应后端 AiChatResponse） */
 export interface AiChatResponse {
   sessionId: number
   answer: string
   items: RecommendItem[]
+  citations?: HelpArticle[]
   source: string
   degraded: boolean
   provider?: string
@@ -56,6 +64,7 @@ export interface AiChatRequest {
   memberId?: number
   question: string
   topN?: number
+  helpOnly?: boolean
 }
 
 /** 混合检索单条命中 */
@@ -187,6 +196,9 @@ export const aiChatAPI = async (payload: AiChatRequest): Promise<AiChatResponse>
     return res.data
   }
 }
+
+export const getHelpArticlesAPI = () =>
+  aiRequest<HelpArticle[]>('/ai/help/articles', { method: 'GET' })
 
 /** ES + 向量 RRF 混合检索 */
 export const hybridSearchAPI = (keyword: string, topN = 20, rrfK = 60) => {

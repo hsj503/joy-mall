@@ -8,6 +8,7 @@
   <a href="scripts/README.md">本地启动</a>　·　
   <a href="mall-master/docs/phase-11.md">接入大模型</a>　·　
   <a href="mall-master/docs/phase-12.md">向量检索</a>　·　
+  <a href="mall-master/docs/phase-13.md">订单问答</a>　·
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
   <a href="mall-master/docs/performance-report.md">性能实测</a>
@@ -36,6 +37,10 @@
 </p>
 <p align="center"><sub>左图按型号双路命中，右图按使用场景仅向量命中。两次回答均由 DeepSeek Flash 生成。</sub></p>
 
+**下单后，也可以直接问。** 在首页浮窗问“如何查看配送进度？”，点击回答下的参考文章，就能在[帮助中心](mall-master/docs/phase-13.md)核对完整步骤。遇到“退货运费谁承担？”这类缺少商家条款的问题，助手会提示向商家核实。
+
+[![桌面商城的 AI 导购回答物流查询方法，并提供帮助中心原文入口](docs/demo/help-desktop.png)](mall-master/docs/phase-13.md)
+
 默认模拟模式无需密钥。选择 [DeepSeek Flash、OpenAI 兼容接口或 Claude](mall-master/docs/phase-11.md) 后，导购和后台商品文案可共用同一模型。后台生成的文案支持预览后填入。
 
 准备 JDK 17、Maven 3.9、Node.js 22、MySQL 8、Redis、RabbitMQ、MongoDB 和 Elasticsearch 7.17.3。先按[启动指南](scripts/README.md)配置环境变量、中间件、空数据库与开发索引。**已有数据库请跳过初始化**，基础 SQL 含删表语句。
@@ -61,6 +66,7 @@
 | 移动商城 | [JoyMall 响应式界面](mall-app-web/README.md)覆盖 29 个页面。手机用底栏切换，桌面用顶部导航和多列商品网格。导购浮窗与完整页共享当前对话 |
 | 商品目录、关键词搜索 | 自然语言导购、上下文追问、RRF 排名融合和召回来源展示。模型不可用时保留关键词检索路径 |
 | 规格、购物车、普通订单 | 从推荐卡直达规格面板，按所选 SKU 加购。普通购物车与限时抢购分别处理库存 |
+| 帮助中心 | [订单与售后问答](mall-master/docs/phase-13.md)支持关键词和语义检索，回答可跳回原文。模型超时或擅自补充内容时，直接展示原文 |
 | 促销与活动管理 | Redis Lua 原子预扣、RabbitMQ 异步落库、数据库联合唯一索引、延迟关单与库存对账 |
 | 后台商品维护 | 商品文案生成、ES 索引同步与失败重试、活动库存看板 |
 
@@ -75,7 +81,7 @@
 | [mall-app-web](mall-app-web) | uni-app、Vue 3、TypeScript 商城 | 5173 |
 | [mall-admin-web](mall-admin-web) | Vue 3、Element Plus、Pinia 运营后台 | 5174 |
 | [mall-portal](mall-master/mall-portal) · [mall-admin](mall-master/mall-admin) | 会员交易、秒杀订单、运营管理 | 8085 · 8080 |
-| [mall-ai](mall-master/mall-ai) · [mall-search](mall-master/mall-search) | AI 网关、关键词索引、混合检索 | 8083 · 8081 |
+| [mall-ai](mall-master/mall-ai) · [mall-search](mall-master/mall-search) | AI 网关、关键词索引、混合检索、帮助问答 | 8083 · 8081 |
 | [本地语义检索](mall-master/docs/phase-12.md) | 可选的 BGE-M3 嵌入服务与 Qdrant 向量库 | 18084 · 6333 |
 
 可编辑的 draw.io 源文件　[系统架构](docs/diagrams/architecture.drawio) · [智能导购](docs/diagrams/guide.drawio) · [限时秒杀](docs/diagrams/seckill.drawio)
@@ -90,7 +96,7 @@
 | [导购与检索](mall-master/docs/phase-8.md) | 关键词检索 P95 中位数 **94.584 ms**，混合检索 **258.748 ms** | 当时索引有 20 件商品，16 个客户端，3 轮，真实 ES、模拟向量 |
 | [故障演练](mall-master/docs/perf/raw/t08-audit.json) | **72 / 72** 次返回降级回答和商品卡 | 模拟空回答、本地 HTTP 503 和 8 秒超时 |
 
-T12 完成了真实模型和向量检索的功能验证。上表沿用 T08 的模拟向量测试，真实向量性能尚未测量。基于外部语料的售后问答和标注集 `recall@10` 仍待接入与评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
+[T12](mall-master/docs/phase-12.md) 和 [T13](mall-master/docs/phase-13.md) 已用真实模型与本机向量库验证导购和帮助问答。上表的导购数据沿用 T08 的模拟向量测试，真实向量性能和标注集 `recall@10` 仍待评估。可在本地[复核秒杀数据](mall-master/docs/perf/node/README.md)或[复核导购数据](mall-master/docs/perf/t08/README.md)。
 
 ## 项目来源
 

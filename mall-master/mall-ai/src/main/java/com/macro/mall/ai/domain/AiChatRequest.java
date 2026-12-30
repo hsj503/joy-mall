@@ -28,6 +28,9 @@ public class AiChatRequest {
     @Schema(title = "推荐商品数量，默认3，范围1~20")
     private Integer topN;
 
+    @Schema(title = "从帮助中心提问时限定为帮助文章，找不到依据也不推荐商品")
+    private boolean helpOnly;
+
     /** 仅由导购服务根据本轮检索结果生成，禁止通过 HTTP 读写。 */
     @JsonIgnore
     @Schema(hidden = true)

@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     proxy: {
       // H5 本地开发只转发导购公开接口，内部文案接口不经此代理。
-      '^/_mall-ai/(?:ai/(?:chat|feedback|session/(?:create|[0-9]+/messages))|search/hybrid)(?:[?]|$)': {
+      '^/_mall-ai/(?:ai/(?:chat|feedback|help/articles|session/(?:create|[0-9]+/messages))|search/hybrid)(?:[?]|$)': {
         target: 'http://127.0.0.1:8083',
         changeOrigin: true,
         rewrite: path => path.replace(/^\/_mall-ai/, ''),

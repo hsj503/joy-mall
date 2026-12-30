@@ -157,6 +157,8 @@ flowchart LR
 
 [模型网关](phase-11.md)与[向量检索](phase-12.md)可分别配置。默认模拟模式直接查 MySQL，使用演示候选与重排。开启真实检索后，商品向量由独立定时任务维护，查询不等待全量同步。模型收到本轮筛选后的商品资料，商品卡由商城生成。
 
+[订单与售后问答](phase-13.md)在上图的商品检索之前分流。`helpOnly=true` 或命中帮助意图时，`HelpCenter` 在公开文章和独立的 Qdrant 帮助集合中检索。直连模型只能从选定文章开头摘录完整句子，服务端逐字验证，失败就返回全文。遇到缺少依据的售后政策，直接提示向商家核实，不进入商品推荐。
+
 ### 4.2 B 线：秒杀下单（已实现部分）
 
 ```mermaid
@@ -304,7 +306,8 @@ flowchart LR
 | `/portal/seckill/result` | GET | `已实现` | `{status, orderNo}` 轮询 |
 | `/portal/seckill/activity/list` | GET | `已实现` | 活动进行中 / 未开始活动 |
 | `/admin/seckill/activity`（POST/PUT）、`/list`、`/{id}`、`/{id}/online` | — | `已实现` | CRUD、详情、上架预热 |
-| `/ai/chat` | POST | `已实现` | 智能导购；`AiChatRequest{sessionId, memberId, question, topN=3}`，返回 `AiChatResponse` |
+| `/ai/chat` | POST | `已实现` | 导购与帮助问答。`helpOnly=true` 限定帮助检索，回答可带 `citations` |
+| `/ai/help/articles` | GET | `已实现` | 公开文章列表，供帮助页与回答引用使用 |
 | `/ai/session/create` | POST | `已实现` | `@RequestParam memberId`，返回新 `sessionId` |
 | `/ai/session/{id}/messages` | GET | `已实现` | 历史消息，`sku_ids` 记录推荐 SKU |
 | `/ai/feedback` | POST | `已实现` | `AiFeedbackRequest`，`action` 限 `view/cart/buy`；失败码 `10006` / `[A0006]` |
@@ -352,7 +355,7 @@ flowchart LR
 | 12 | DTO 字段：`RecommendItemDTO{skuId, reason, score}`、`HybridItem{skuId, score, source}`、`AiChatResponse{sessionId, answer, items, source, degraded}` | 三者设计字段全部保留；另补 `name/price/pic/source`（供前端商品卡）、`HybridItem` 补 `name/price/pic/reason`、`AiChatResponse` 补 `provider/gatewaySource/searchSource/requestId` | 讲「保留设计 + 补可观测字段」，不要说改了契约 |
 | 13 | §2.7 写 `src/api/ai.js`；`help/index.vue` 标注为「修改」 | 前端实际是 TypeScript + `src/apis/`，落地为 `src/apis/ai.ts`、`src/composables/useAiChat.ts`；仓库原本没有帮助中心，故 `src/pages/help/index.vue` 是**新增**而非修改 | 以各前端仓库实际文件名为准；`.env` 新增 `VITE_AI_API_BASE_URL=http://localhost:8083` |
 | 14 | §3.2 `/portal/ai/chat` 描述为「透传 + 会话落库」 | `mall-portal` 用 RestTemplate 轻量转发到 `http://localhost:8083/ai/chat`（连接 2s / 读 8s），返回 `CommonResult<JsonNode>`；**会话与消息由 `mall-ai` 落库，portal 不落库** | 讲清聚合层只做转发与超时降级，避免说反 |
-| 15 | 原设计 §8 的外部依赖与待测项 | [DeepSeek Flash](phase-11.md) 与 [BGE-M3、Qdrant](phase-12.md) 均已联调。售后语料待提供 | T08 的性能数据来自模拟向量，真实模型吞吐与召回率待测 |
+| 15 | 原设计 §8 的外部依赖与待测项 | [DeepSeek Flash](phase-11.md) 与 [BGE-M3、Qdrant](phase-12.md) 均已联调。[T13](phase-13.md) 已接入公开操作说明，正式售后条款待提供 | T08 的性能数据来自模拟向量，真实模型吞吐与召回率待测 |
 
 ### 7.1 最后一轮落地口径与建议级已知限制
 

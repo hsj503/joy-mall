@@ -17,6 +17,7 @@ import com.macro.mall.ai.gateway.AiGateway;
 import com.macro.mall.ai.mapper.AiChatMessageMapper;
 import com.macro.mall.ai.mapper.AiChatSessionMapper;
 import com.macro.mall.ai.service.AiChatService;
+import com.macro.mall.ai.service.HelpCenter;
 import com.macro.mall.ai.service.HybridSearchService;
 import com.macro.mall.common.exception.ApiException;
 import org.slf4j.Logger;
@@ -53,6 +54,7 @@ public class AiChatServiceImpl implements AiChatService {
     private static final String ROLE_ASSISTANT = "assistant";
 
     private final AiGateway aiGateway;
+    private final HelpCenter help;
     private final HybridSearchService hybridSearchService;
     private final AiChatSessionMapper aiChatSessionMapper;
     private final AiChatMessageMapper aiChatMessageMapper;
@@ -61,11 +63,13 @@ public class AiChatServiceImpl implements AiChatService {
     public AiChatServiceImpl(AiGateway aiGateway,
                              HybridSearchService hybridSearchService,
                              AiChatSessionMapper aiChatSessionMapper,
-                             AiChatMessageMapper aiChatMessageMapper) {
+                             AiChatMessageMapper aiChatMessageMapper,
+                             HelpCenter help) {
         this.aiGateway = aiGateway;
         this.hybridSearchService = hybridSearchService;
         this.aiChatSessionMapper = aiChatSessionMapper;
         this.aiChatMessageMapper = aiChatMessageMapper;
+        this.help = help;
     }
 
     @Override
@@ -76,6 +80,17 @@ public class AiChatServiceImpl implements AiChatService {
         String question = request.getQuestion().trim();
         int topN = normalizeTopN(request.getTopN());
         Long memberId = request.getMemberId() == null ? ANONYMOUS_MEMBER_ID : request.getMemberId();
+
+        // 先分流，避免把订单号、联系方式、售后咨询送进商品搜索或购物模型。
+        if (request.isHelpOnly() || help.supports(question)) {
+            AiChatResponse reply = help.answer(question);
+            String topic = reply.getCitations().isEmpty() ? "售后与服务咨询" : reply.getCitations().get(0).title();
+            Long id = resolveSession(request.getSessionId(), memberId, topic);
+            saveMessage(id, ROLE_USER, topic, null);
+            saveMessage(id, ROLE_ASSISTANT, reply.getAnswer(), "[]");
+            reply.setSessionId(id);
+            return reply;
+        }
 
         Long sessionId = resolveSession(request.getSessionId(), memberId, question);
         String effectiveQuery = sessionId > 0 && sessionId.equals(request.getSessionId())

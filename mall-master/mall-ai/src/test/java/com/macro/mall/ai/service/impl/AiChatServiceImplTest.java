@@ -10,6 +10,7 @@ import com.macro.mall.ai.gateway.AiGateway;
 import com.macro.mall.ai.mapper.AiChatMessageMapper;
 import com.macro.mall.ai.mapper.AiChatSessionMapper;
 import com.macro.mall.ai.service.HybridSearchService;
+import com.macro.mall.ai.service.HelpCenter;
 import com.macro.mall.common.constant.AiErrorCode;
 import com.macro.mall.common.exception.ApiException;
 import org.junit.jupiter.api.BeforeEach;
@@ -66,7 +67,7 @@ class AiChatServiceImplTest {
     @BeforeEach
     void setUp() {
         service = new AiChatServiceImpl(aiGateway, hybridSearchService,
-                aiChatSessionMapper, aiChatMessageMapper);
+                aiChatSessionMapper, aiChatMessageMapper, org.mockito.Mockito.mock(HelpCenter.class));
         when(aiChatMessageMapper.listBySessionId(anyLong())).thenReturn(Collections.emptyList());
         when(aiGateway.chat(any())).thenReturn(gatewayResponse(false));
         when(hybridSearchService.search(anyString(), anyInt(), anyInt()))

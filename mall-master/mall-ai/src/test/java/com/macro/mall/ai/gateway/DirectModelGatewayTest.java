@@ -15,6 +15,7 @@ import com.macro.mall.ai.domain.AiChatRequest;
 import com.macro.mall.ai.domain.AiChatResponse;
 import com.macro.mall.ai.domain.AiCopyRequest;
 import com.macro.mall.ai.domain.AiCopyResponse;
+import com.macro.mall.ai.domain.HelpCitation;
 import com.macro.mall.ai.domain.RecallItem;
 import com.macro.mall.ai.enums.ProviderEnum;
 import com.macro.mall.ai.mapper.ProductLookupMapper;
@@ -225,6 +226,59 @@ class DirectModelGatewayTest {
         assertEquals(Map.of("mock", "MOCK", "dify", "MOCK", "fastgpt", "MOCK"),
                 new AiHealthController(gateway, properties).health().getData());
         verifyNoInteractions(model, products, fastGpt, vectors);
+    }
+
+    @Test
+    void helpAcceptsOnlyCompleteSentencesFromTheReviewedArticle() throws IOException {
+        HelpCitation article = new HelpCitation(5, "怎样取消订单？", "在待付款列表取消订单。其他状态请向商家核实。");
+        when(model.complete(anyString(), anyString())).thenReturn("  在待付款列表取消订单。\n");
+        AiChatResponse result = gateway.help(article, "取消订单");
+        assertEquals("在待付款列表取消订单。", result.getAnswer());
+        assertEquals("provider", result.getGatewaySource());
+        assertEquals("deepseek", result.getProvider());
+        assertFalse(result.getDegraded());
+        assertEquals(JSON.valueToTree(Map.of("问题主题", article.title(), "正文", article.content(), "命中词", "取消订单")),
+                JSON.readTree(capturedModelInput()));
+        verify(logs).asyncLog(argThat(log -> "help".equals(log.getModule()) && log.getSuccess() && !log.getFallback()));
+        verifyNoInteractions(products, dify, fastGpt, vectors);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "在待付款列表", "在待付款列表取消订单。另送退款。", "其他状态请向商家核实。", "已为您办理退款。"})
+    void helpDoesNotRelayUnsupportedClausesOrPartialInstructions(String invalid) {
+        HelpCitation article = new HelpCitation(5, "怎样取消订单？", "在待付款列表取消订单。其他状态请向商家核实。");
+        when(model.complete(anyString(), anyString())).thenReturn(invalid);
+        AiChatResponse result = gateway.help(article, "取消");
+        assertTrue(result.getDegraded());
+        assertEquals("local", result.getGatewaySource());
+        assertEquals(article.content(), result.getAnswer());
+        verify(logs).asyncLog(argThat(log -> "help".equals(log.getModule()) && log.getFallback()
+                && !log.getSuccess() && "IllegalArgumentException".equals(log.getErrorMsg())));
+    }
+
+    @Test
+    void helpTimeoutStillReturnsTheSource() {
+        properties.getTimeout().setGatewayMs(100);
+        when(model.complete(anyString(), anyString())).thenAnswer(invocation -> {
+            new CountDownLatch(1).await(3, TimeUnit.SECONDS);
+            return "超时内容。";
+        });
+        HelpCitation article = new HelpCitation(5, "怎样取消订单？", "在待付款列表取消订单。");
+        AiChatResponse result = assertTimeout(Duration.ofSeconds(2), () -> gateway.help(article, "取消"));
+        assertEquals("local", result.getGatewaySource());
+        assertTrue(result.getDegraded());
+        assertEquals(article.content(), result.getAnswer());
+    }
+
+    @Test
+    void mockAndWorkflowModesUseHelpWithoutNetwork() {
+        HelpCitation article = new HelpCitation(5, "怎样取消订单？", "在待付款列表取消订单。");
+        properties.getProvider().setMockMode(true);
+        assertEquals(article.content(), gateway.help(article, "取消").getAnswer());
+        properties.getProvider().setMockMode(false);
+        properties.getModel().setProvider(ProviderEnum.DIFY);
+        assertEquals("local", gateway.help(article, "").getProvider());
+        verifyNoInteractions(model, dify, fastGpt, vectors, products, logs);
     }
 
     private String capturedModelInput() {

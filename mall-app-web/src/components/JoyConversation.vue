@@ -3,11 +3,18 @@
     <scroll-view class="chat-scroll" scroll-y :scroll-into-view="anchor">
       <view v-if="!messages.length" class="intro">
         <image src="/static/joy/assistant.webp" mode="aspectFit" />
-        <text class="hello">今天想找点什么？</text>
-        <text>告诉我商品名称、型号或使用场景</text>
+        <text class="hello">{{ helpOnly ? '需要什么帮助？' : '今天想了解什么？' }}</text>
+        <text>{{
+          helpOnly ? '咨询订单、物流和售后，查看帮助原文' : '帮你挑商品，也能解答订单和售后问题'
+        }}</text>
         <view class="suggestions">
-          <button v-for="tip in quickTips" :key="tip" class="quick-chip" @click="send(tip)">
-            <JoyIcon name="search" :size="16" color="#7758cc" />{{ tip }}
+          <button
+            v-for="tip in quickTips"
+            :key="tip.text"
+            class="quick-chip"
+            @click="send(tip.text)"
+          >
+            <JoyIcon :name="tip.icon" :size="16" color="#7758cc" />{{ tip.text }}
             <JoyIcon name="arrow-right" :size="16" color="#7758cc" />
           </button>
         </view>
@@ -21,6 +28,22 @@
           :class="msg.role"
         >
           <view class="bubble">{{ msg.content }}</view>
+          <view v-if="msg.citations?.length" class="citations">
+            <text class="citation-heading">参考文章</text>
+            <button
+              v-for="article in msg.citations"
+              :key="article.id"
+              class="citation-link"
+              :aria-label="'查看帮助原文 ' + article.title"
+              @click="openHelp(article.id)"
+            >
+              <text>{{ article.title }}</text>
+              <JoyIcon name="chevron-right" :size="16" color="#6047c9" />
+            </button>
+          </view>
+          <button v-else-if="msg.citations?.length === 0" class="help-link" @click="openHelp()">
+            浏览帮助中心<JoyIcon name="arrow-right" :size="15" color="#6047c9" />
+          </button>
           <view v-if="msg.items.length" class="item-list">
             <ProductCard
               v-for="item in msg.items"
@@ -41,14 +64,14 @@
             {{ describeSources(msg) }}
           </text>
         </view>
-        <view v-if="loading" class="thinking">正在挑选商品…</view>
+        <view v-if="loading" class="thinking">正在查找相关信息…</view>
       </view>
     </scroll-view>
     <view class="input-bar">
       <input
         v-model="input"
         class="chat-input"
-        placeholder="输入想找的商品或需求"
+        :placeholder="helpOnly ? '咨询订单、物流或售后' : '找商品，或咨询订单和售后'"
         confirm-type="send"
         :maxlength="200"
         @confirm="send(input)"
@@ -60,41 +83,34 @@
   </view>
 </template>
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import ProductCard from '@/components/ProductCard.vue'
 import JoyIcon from '@/components/JoyIcon.vue'
-import { useAiChat, type ChatMessage } from '@/composables/useAiChat'
-defineProps<{ compact?: boolean }>()
-const { messages, loading, input, send } = useAiChat()
-const quickTips = ['iPhone 17e', '无线耳机', '轻薄笔记本']
+import { useAiChat } from '@/composables/useAiChat'
+import { describeSources } from '@/utils/chat'
+const props = defineProps<{ compact?: boolean; helpOnly?: boolean }>()
+const emit = defineEmits<{ navigate: [] }>()
+const { messages, loading, input, send } = useAiChat(() => !!props.helpOnly)
+const shoppingTips = [
+  { icon: 'search', text: 'iPhone 17e' },
+  { icon: 'search', text: '无线耳机' },
+  { icon: 'search', text: '轻薄笔记本' },
+]
+const helpTips = [
+  { icon: 'box', text: '待付款的订单怎么取消？' },
+  { icon: 'message', text: '退货运费谁承担？' },
+]
+const quickTips = computed(() =>
+  props.helpOnly
+    ? [...helpTips, { icon: 'truck', text: '在哪里查看快递单号？' }]
+    : [...shoppingTips, ...helpTips],
+)
 const anchor = ref('')
-const providerNames: Record<string, string> = {
-  deepseek: 'DeepSeek',
-  openai: 'OpenAI',
-  anthropic: 'Claude',
-  gemini: 'Gemini',
-  qwen: '通义千问',
-  glm: '智谱',
-  moonshot: 'Kimi',
-  doubao: '豆包',
-  siliconflow: '硅基流动',
-  'openai-compatible': '自定义模型',
-  dify: 'Dify',
-}
-function describeSources(msg: ChatMessage) {
-  if (msg.gatewaySource !== 'provider' || !msg.provider || msg.provider === 'mock') {
-    return (msg.degraded ? '降级检索' : '推荐来源') + ' · ' + msg.source
-  }
-  const sourceNames: Record<string, string> = {
-    both: '混合检索',
-    es: '关键词检索',
-    vector: '向量检索',
-    keyword_search: '关键词兜底',
-  }
-  const search = msg.items.length
-    ? sourceNames[msg.searchSource || ''] || '商品检索'
-    : '暂无匹配商品'
-  return (providerNames[msg.provider] || msg.provider) + ' · ' + search
+function openHelp(articleId?: number) {
+  uni.navigateTo({
+    url: '/pages/help/index' + (articleId ? '?articleId=' + articleId : ''),
+    success: () => emit('navigate'),
+  })
 }
 // 长回复从第一张商品卡开始读，避免直接滚到最后一件商品。
 watch(
@@ -127,11 +143,11 @@ watch(
   justify-content: center;
   color: #686a7c;
   font-size: 14px;
-  padding: 22px 10px;
+  padding: 16px 10px;
 }
 .intro image {
-  width: 144px;
-  height: 144px;
+  width: 124px;
+  height: 124px;
   mix-blend-mode: multiply;
 }
 .hello {
@@ -142,9 +158,9 @@ watch(
 }
 .suggestions {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   width: min(100%, 310px);
-  margin: 28px 0;
+  margin: 20px 0;
 }
 button {
   margin: 0;
@@ -163,7 +179,7 @@ button {
   color: #373949;
   border: 1px solid #eceaf6;
   border-radius: 14px;
-  padding: 13px 16px;
+  padding: 11px 16px;
 }
 .quick-chip:hover {
   border-color: #bcb1ef;
@@ -208,6 +224,43 @@ button {
   color: white;
   align-self: flex-end;
   max-width: 84%;
+}
+.citations {
+  width: min(100%, 480px);
+  padding: 12px 14px 3px;
+  border-radius: 14px;
+  background: #f1eeff;
+}
+.citation-heading {
+  display: block;
+  color: #696181;
+  font-size: 12px;
+}
+.citation-link,
+.help-link {
+  color: #6047c9;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  border-radius: 0;
+}
+.citation-link {
+  justify-content: space-between;
+  width: 100%;
+}
+.citation-link + .citation-link {
+  border-top: 1px solid #e3def6;
+}
+.citation-link:hover,
+.help-link:hover {
+  color: #432ba0;
+  text-decoration: underline;
 }
 .item-list {
   display: grid;
@@ -259,6 +312,7 @@ button {
   }
   .conversation:not(.compact) .bubble {
     font-size: 15px;
+    max-width: min(100%, 640px);
   }
   .conversation:not(.compact) .item-list {
     max-width: 540px;

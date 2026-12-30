@@ -52,6 +52,7 @@ secure:
       - /actuator/**
       - /druid/**
       - /ai/health
+      - /ai/help/articles
       # T03 演示白名单：mock-mode 下无需 JWT 即可完整演示导购/混合检索/反馈链路
       - /ai/chat
       - /ai/session/**

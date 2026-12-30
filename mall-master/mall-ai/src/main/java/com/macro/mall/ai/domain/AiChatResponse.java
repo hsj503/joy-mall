@@ -26,7 +26,10 @@ public class AiChatResponse {
     @Schema(title = "推荐商品卡片列表")
     private List<RecommendItemDTO> items = new ArrayList<>();
 
-    @Schema(title = "结果来源: both/es/vector/keyword_search/provider")
+    @Schema(title = "帮助中心原文，仅有依据的服务问答返回引用")
+    private List<HelpCitation> citations = List.of();
+
+    @Schema(title = "结果来源: both/es/vector/keyword_search/empty_result/help/help_unanswered")
     private String source = "";
 
     @Schema(title = "是否触发降级")

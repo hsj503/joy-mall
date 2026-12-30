@@ -54,6 +54,7 @@ foreach ($name in $keys) {
 - `MALL_AI_COPY_KEY` 由 admin 和 mall-ai 共享，缺失时后台 AI 文案鉴权无法通过。请勿将密钥放进 `VITE_*`、命令参数、日志或仓库。
 - 如需真实大模型，在启动前按[模型接入指南](../mall-master/docs/phase-11.md)设置 `MALL_AI_MOCK`、`MALL_AI_PROVIDER` 和模型专用密钥。它和服务间密钥用途不同。
 - 如需真实向量检索，在启动商城前按 [T12 安装说明](../mall-master/docs/phase-12.md)启动本机 BGE-M3 与 Qdrant。`MALL_AI_VECTOR_ENABLED=true` 与 `MALL_AI_MOCK=false` 同时生效，单独调用 `/search/hybrid` 无需付费模型密钥。
+- [T13 订单问答](../mall-master/docs/phase-13.md)默认用本地关键词和原文，无需额外密钥或导入数据。启用 T12 后自动建立独立的帮助向量集合。按 T11 配置直连模型后可摘录原文。
 - 默认连接 `127.0.0.1:3306` 的 `mall` 库。若需更换端口或库名，请同步调整下方 JDBC 地址和下一节的客户端连接、建库命令。
 
 ```powershell

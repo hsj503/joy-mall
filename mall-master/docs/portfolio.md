@@ -24,7 +24,7 @@ JoyMall 基于开源商城 [macrozheng/mall](https://github.com/macrozheng/mall)
 
 [AI 网关](../mall-ai/src/main/java/com/macro/mall/ai/gateway/AiGateway.java)处理话术生成、限流和超时。[混合检索](../mall-ai/src/main/java/com/macro/mall/ai/service/impl/HybridSearchServiceImpl.java)按两路召回中的排名融合商品。响应中的 `gatewaySource` 与 `searchSource` 分别记录话术来源和检索路径，方便区分模型失败、检索降级和业务限流。
 
-开发环境默认模拟话术与向量，关键词从 MySQL 查询。后台通过 `POST /admin/ai/copy` 请求可编辑文案，转发到内部接口时还需[服务间鉴权](phase-6.md)。可切换到 [DeepSeek Flash](phase-11.md) 和本地 [BGE-M3 + Qdrant](phase-12.md)。售后知识库仍需语料。
+开发环境默认模拟话术与向量，关键词从 MySQL 查询。后台通过 `POST /admin/ai/copy` 请求可编辑文案，转发到内部接口时还需[服务间鉴权](phase-6.md)。可切换到 [DeepSeek Flash](phase-11.md) 和本地 [BGE-M3 + Qdrant](phase-12.md)。[帮助中心](phase-13.md)已接入公开操作说明，商家售后条款待提供。
 
 ### 秒杀如何处理确认超时
 
@@ -46,6 +46,7 @@ JoyMall 基于开源商城 [macrozheng/mall](https://github.com/macrozheng/mall)
 | T08 | [导购与检索性能验证](phase-8.md)。后端 9 个模块打包成功，143 项测试通过，另通过 3 项 Node 统计测试 |
 | T09–T10 | [商品目录](../../docs/catalog.md)、[商城界面和演示视频](../../README.md) |
 | T11–T12 | [多厂商模型](phase-11.md)、[向量检索与候选回查](phase-12.md)，在 H5 实测双路召回和纯向量召回 |
+| T13 | [订单与售后问答](phase-13.md)，在 H5 验证关键词与向量检索、原文跳转、缺失政策提示 |
 
 从仓库根目录执行以下命令即可复核两组完整的秒杀对照、一次异常和导购结果。只读取归档数据，无需启动服务或访问数据库。`audit-uncertain.mjs` 专门核对失败批次，输出 `performance: FAILED` 表示保留原判定。
 

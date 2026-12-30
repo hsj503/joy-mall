@@ -239,6 +239,7 @@ Copyright (c) 2018-2026 macrozheng
 | 已实测 | T07.1 | [秒杀接口长尾延迟与订单核对](docs/phase-7.1.md) · 优化验签和日志处理，最终组预热后 1000 个预连接客户端五轮首批 HTTP P99 均低于 1 秒，保留中间组确认超时记录 |
 | 已实测 | T08 | [导购与混合检索](docs/phase-8.md) · 减少历史消息和商品查询，验证真实 ES 搭配模拟向量的检索路径、空回答、503 与 8 秒超时降级 |
 | 已联调 | T11–T12 | [DeepSeek Flash 与多厂商模型](docs/phase-11.md) · [本地商品向量检索与故障降级](docs/phase-12.md) |
+| 已联调 | T13 | [帮助中心检索、原文引用与售后政策缺失提示](docs/phase-13.md) |
 
 T05 通过 116 项功能测试和 8 项独立 QA 检查。T08 通过 143 项后端测试，含 3 项本机中间件测试，9 个模块打包成功。持续吞吐、真实 AI 性能和 recall@10 仍待验证。
 
@@ -273,4 +274,4 @@ pwsh -NoProfile -File ./scripts/dev.ps1 -Action start -Build -Install
 
 开发环境默认 `ai.provider.mock-mode=true`，无需外部 AI 凭证。导购使用本地商品与模拟候选，保留网关限流、超时、降级判定和调用日志。用 `手机 __provider_down__` 可观察关键词降级。模拟模式有兜底候选，二级降级 `empty_result` 需在关闭模拟且检索与兜底都无结果时验证。文案生成失败时网关返回空文本，admin 转发异常时返回不可用提示。
 
-[T08 检索验证](docs/phase-8.md)使用真实 ES 和本地模拟向量。[T12](docs/phase-12.md) 实测本机 BGE-M3 与 Qdrant 的功能。售后知识库与 recall@10 评估仍待完成。
+[T08 检索验证](docs/phase-8.md)使用真实 ES 和本地模拟向量。[T12](docs/phase-12.md) 实测本机 BGE-M3 与 Qdrant 的功能。[T13](docs/phase-13.md) 支持从商城操作说明检索和引用原文。商家售后政策待提供，`recall@10` 仍需标注集评估。

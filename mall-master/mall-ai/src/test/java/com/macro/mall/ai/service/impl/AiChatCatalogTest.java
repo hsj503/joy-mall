@@ -16,6 +16,7 @@ import com.macro.mall.ai.mapper.AiChatMessageMapper;
 import com.macro.mall.ai.mapper.AiChatSessionMapper;
 import com.macro.mall.ai.mapper.ProductLookupMapper;
 import com.macro.mall.ai.service.HybridSearchService;
+import com.macro.mall.ai.service.HelpCenter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -37,7 +38,8 @@ class AiChatCatalogTest {
     private final AiChatSessionMapper sessions = mock(AiChatSessionMapper.class);
     private final AiChatMessageMapper messages = mock(AiChatMessageMapper.class);
     private final HybridSearchService search = mock(HybridSearchService.class);
-    private final AiChatServiceImpl service = new AiChatServiceImpl(gateway, search, sessions, messages);
+    private final HelpCenter help = mock(HelpCenter.class);
+    private final AiChatServiceImpl service = new AiChatServiceImpl(gateway, search, sessions, messages, help);
 
     @BeforeEach
     void configure() {
@@ -70,7 +72,7 @@ class AiChatCatalogTest {
         request.setCatalogContext("fake");
         assertFalse(json.valueToTree(request).has("catalogContext"));
 
-        AiChatResponse response = new AiChatServiceImpl(gateway, hybrid, sessions, messages).chat(request);
+        AiChatResponse response = new AiChatServiceImpl(gateway, hybrid, sessions, messages, help).chat(request);
 
         assertEquals("可查看下方商品卡片。", response.getAnswer());
         assertEquals(1, response.getItems().size());
@@ -105,7 +107,7 @@ class AiChatCatalogTest {
         AiChatRequest request = new AiChatRequest();
         request.setQuestion(query);
 
-        AiChatResponse response = new AiChatServiceImpl(gateway, hybrid, sessions, messages).chat(request);
+        AiChatResponse response = new AiChatServiceImpl(gateway, hybrid, sessions, messages, help).chat(request);
 
         assertTrue(response.getDegraded());
         assertEquals("vector", response.getSearchSource());

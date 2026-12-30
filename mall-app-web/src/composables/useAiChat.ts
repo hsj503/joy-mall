@@ -2,27 +2,18 @@
  * AI 导购会话状态与发送逻辑（浮窗组件与对话页共用）。
  * 统一处理 sessionId 续接、降级标记与错误兜底，避免两处重复实现。
  */
-import { ref, watch } from 'vue'
-import { defineStore, storeToRefs } from 'pinia'
+import { computed, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
+import { defineStore } from 'pinia'
 import { useMemberStore } from '@/stores/member'
 import { aiChatAPI, isAiBusinessError } from '@/apis/ai'
-import type { RecommendItem } from '@/apis/ai'
+import { chatReply, type ChatMessage } from '@/utils/chat'
+export type { ChatMessage } from '@/utils/chat'
 
-export interface ChatMessage {
-  role: 'user' | 'assistant'
-  content: string
-  items: RecommendItem[]
-  source?: string
-  provider?: string
-  gatewaySource?: string
-  searchSource?: string
-  degraded?: boolean
-  requestId?: string
-  keyword?: string
-}
+// 浮窗与导购页共享会话。帮助入口的草稿、请求和上下文独立，均不持久化到设备。
+const useConversation = defineStore('joy-conversation', () => createConversation(false))
+const useHelpConversation = defineStore('joy-help-conversation', () => createConversation(true))
 
-// 仅在当前应用会话内共享，不持久化到设备。
-const useConversation = defineStore('joy-conversation', () => {
+function createConversation(helpOnly: boolean) {
   const member = useMemberStore()
   let generation = 0
   const messages = ref<ChatMessage[]>([])
@@ -48,23 +39,13 @@ const useConversation = defineStore('joy-conversation', () => {
         memberId: 0,
         question: text,
         topN: 3,
+        ...(helpOnly ? { helpOnly: true } : {}),
       })
       if (generation !== current) return
       sessionId.value = Number(res.sessionId || 0)
       lastSource.value = res.source || ''
       lastDegraded.value = Boolean(res.degraded)
-      messages.value.push({
-        role: 'assistant',
-        content: res.answer || '已为您完成检索。',
-        items: Array.isArray(res.items) ? res.items : [],
-        source: res.source,
-        provider: res.provider,
-        gatewaySource: res.gatewaySource,
-        searchSource: res.searchSource,
-        degraded: res.degraded,
-        requestId: res.requestId,
-        keyword: text,
-      })
+      messages.value.push(chatReply(res, text, helpOnly))
     } catch (e) {
       if (generation !== current) return
       lastSource.value = ''
@@ -83,7 +64,9 @@ const useConversation = defineStore('joy-conversation', () => {
         lastDegraded.value = true
         messages.value.push({
           role: 'assistant',
-          content: '暂时无法连接导购，请稍后重试。你也可以直接搜索商品。',
+          content: helpOnly
+            ? '暂时无法连接 AI 助手，请稍后重试，或在帮助中心查看常见问题。'
+            : '暂时无法连接导购，请稍后重试。你也可以直接搜索商品。',
           items: [],
           degraded: true,
           source: 'frontend_fallback',
@@ -116,9 +99,26 @@ const useConversation = defineStore('joy-conversation', () => {
     send,
     reset,
   }
-})
+}
 
-export function useAiChat() {
-  const store = useConversation()
-  return { ...storeToRefs(store), send: store.send, reset: store.reset }
+export function useAiChat(helpOnly: MaybeRefOrGetter<boolean> = false) {
+  const shopping = useConversation()
+  const support = useHelpConversation()
+  // onLoad 解析参数后再决定当前页面使用的会话，不修改其他页面的模式。
+  const active = computed(() => (toValue(helpOnly) ? support : shopping))
+  return {
+    messages: computed(() => active.value.messages),
+    sessionId: computed(() => active.value.sessionId),
+    loading: computed(() => active.value.loading),
+    lastSource: computed(() => active.value.lastSource),
+    lastDegraded: computed(() => active.value.lastDegraded),
+    input: computed({
+      get: () => active.value.input,
+      set: (value: string) => {
+        active.value.input = value
+      },
+    }),
+    send: (question: string) => active.value.send(question),
+    reset: () => active.value.reset(),
+  }
 }

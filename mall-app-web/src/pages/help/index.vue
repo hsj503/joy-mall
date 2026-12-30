@@ -7,7 +7,8 @@
         <input
           v-model="keyword"
           aria-label="搜索常见问题"
-          placeholder="搜索订单、优惠券等问题"
+          placeholder="搜索订单、物流或售后问题"
+          :maxlength="200"
           confirm-type="search"
         />
         <button v-if="keyword" aria-label="清空搜索" @click="keyword = ''">
@@ -24,100 +25,119 @@
           <view class="chevron"><JoyIcon name="chevron-right" :size="16" color="#878b99" /></view>
         </button>
       </view>
-      <view class="questions">
-        <view class="heading">常见问题</view>
-        <view v-if="!results.length" class="empty">
-          没有找到匹配的问题
-          <button @click="keyword = ''">查看全部问题</button>
-        </view>
-        <view v-for="faq in results" :key="faq.question" class="faq">
-          <button
-            :aria-expanded="current === faq.question"
-            @click="current = current === faq.question ? '' : faq.question"
-          >
-            <text>{{ faq.question }}</text>
-            <JoyIcon
-              :name="current === faq.question ? 'minus' : 'plus'"
-              :color="current === faq.question ? '#d22250' : '#727686'"
-              :size="18"
-            />
-          </button>
-          <view v-if="current === faq.question" class="answer">{{ faq.answer }}</view>
-        </view>
-      </view>
       <button class="guide" @click="openGuide">
         <view>
-          <text>不知道怎么选？</text>
-          <view>问问 AI 导购 <JoyIcon name="arrow-right" :size="16" color="#6036be" /></view>
+          <text>咨询订单与售后</text>
+          <view>
+            {{ keyword.trim() ? '带着问题去问 AI' : '问问 AI 助手' }}
+            <JoyIcon name="arrow-right" :size="16" color="#6036be" />
+          </view>
         </view>
         <image src="/static/joy/assistant.webp" mode="aspectFit" aria-hidden="true" />
       </button>
+      <view class="questions" aria-live="polite">
+        <view class="heading">常见问题</view>
+        <view v-if="loading" class="empty">正在加载帮助文章…</view>
+        <view v-else-if="failed || !articles.length" class="empty">
+          {{ failed ? '暂时无法加载帮助文章，请稍后重试。' : '暂时没有已发布的帮助文章。' }}
+          <button @click="loadArticles">
+            <JoyIcon name="refresh" :size="16" color="#d22250" />重新加载
+          </button>
+        </view>
+        <view v-else-if="!results.length" class="empty">
+          没有找到匹配的问题
+          <button @click="keyword = ''">查看全部问题</button>
+        </view>
+        <template v-else>
+          <view v-if="requestedId && !linkedArticle && !keyword" class="notice">
+            这篇文章暂时无法查看，你可以浏览其他问题。
+          </view>
+          <view v-for="article in results" :key="article.id" class="faq">
+            <button
+              :class="{ expanded: current === article.id }"
+              :aria-expanded="current === article.id"
+              @click="current = current === article.id ? undefined : article.id"
+            >
+              <text>{{ article.title }}</text>
+              <JoyIcon
+                :name="current === article.id ? 'minus' : 'plus'"
+                :color="current === article.id ? '#d22250' : '#727686'"
+                :size="18"
+              />
+            </button>
+            <view v-if="current === article.id" class="answer">{{ article.content }}</view>
+          </view>
+        </template>
+      </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
+import { getHelpArticlesAPI, type HelpArticle } from '@/apis/ai'
 import JoyIcon from '@/components/JoyIcon.vue'
+import { useAiChat } from '@/composables/useAiChat'
 import { useMemberStore } from '@/stores/member'
+import { isHelpArticle } from '@/utils/chat'
 
 const member = useMemberStore()
+const { input: helpInput } = useAiChat(true)
 const keyword = ref('')
-const current = ref('')
+const requestedId = ref('')
+const current = ref<number>()
+const articles = ref<HelpArticle[]>([])
+const loading = ref(true)
+const failed = ref(false)
 const shortcuts = [
   { name: '我的订单', icon: 'box', url: '/pages/order/order?state=0' },
   { name: '收货地址', icon: 'location', url: '/pages/address/address' },
   { name: '优惠券', icon: 'coupon', url: '/pages/coupon/couponList' },
   { name: '我的收藏', icon: 'heart', url: '/pages/user/productCollection' },
 ]
-const faqs = [
-  {
-    question: '在哪里查看订单状态？',
-    answer:
-      '登录后打开「我的订单」，按待付款、待发货等状态筛选。点开「订单详情」可以核对商品和金额。秒杀订单请回到「限时秒杀」页面查询。',
-  },
-  {
-    question: '怎样选择颜色和型号？',
-    answer:
-      '在商品详情页点「已选规格」，选择需要的颜色、型号等选项。确认价格和库存后加入购物车，再勾选要结算的商品。',
-  },
-  {
-    question: '怎么添加或更换收货地址？',
-    answer:
-      '打开「收货地址」，点「新增地址」填写收件信息，或点已有地址旁的编辑图标修改。在提交订单前，也可以点结算页顶部的地址重新选择。',
-  },
-  {
-    question: '领到的优惠券为什么不能用？',
-    answer:
-      '在「优惠券」里查看有效期、使用范围和金额门槛。结算页只列出当前订单可用的券，一次可选一张。',
-  },
-  {
-    question: '提交订单后还能取消吗？',
-    answer:
-      '打开「我的订单」，在「待付款」里找到对应订单，点「取消订单」并确认。订单状态变化后，请以页面显示的操作为准。',
-  },
-  {
-    question: '怎么查询秒杀结果？',
-    answer:
-      '登录后进入首页的「限时秒杀」，在参加过的活动下查询个人订单。订单可能需要一点时间生成，稍后可再刷新。每场活动每人限购一件，订单关闭后不能再次抢购同一场。',
-  },
-  {
-    question: '退换货和售后规则在哪里看？',
-    answer:
-      '当前帮助中心暂未提供商家的退换货政策。请向商家核实适用条件、办理方式和运费，AI 导购的商品建议不能作为售后承诺。',
-  },
-]
-
+const linkedArticle = computed(() =>
+  articles.value.find((article) => String(article.id) === requestedId.value),
+)
 const results = computed(() => {
   const query = keyword.value.trim().toLowerCase()
-  return faqs.filter(({ question, answer }) => (question + answer).toLowerCase().includes(query))
+  if (query) {
+    return articles.value.filter(({ title, content }) =>
+      (title + '\n' + content).toLowerCase().includes(query),
+    )
+  }
+  // 从对话跳转时，将引用的原文置顶展开，避免用户在列表中二次查找。
+  const linked = linkedArticle.value
+  return linked
+    ? [linked, ...articles.value.filter((article) => article.id !== linked.id)]
+    : articles.value
+})
+
+async function loadArticles() {
+  loading.value = true
+  failed.value = false
+  try {
+    const list = await getHelpArticlesAPI()
+    articles.value = list.filter(isHelpArticle)
+    current.value = linkedArticle.value?.id
+  } catch {
+    failed.value = true
+  } finally {
+    loading.value = false
+  }
+}
+
+onLoad((options) => {
+  requestedId.value = options?.articleId || ''
+  void loadArticles()
 })
 
 function go(url: string) {
   uni.navigateTo({ url: member.hasLogin ? url : '/pages/public/login' })
 }
 function openGuide() {
-  uni.navigateTo({ url: '/pages/ai/assistant' })
+  helpInput.value = keyword.value.trim()
+  uni.navigateTo({ url: '/pages/ai/assistant?helpOnly=1' })
 }
 </script>
 
@@ -214,7 +234,9 @@ button:active {
   display: none;
 }
 .questions {
+  min-width: 0;
   padding: 18px 18px 4px;
+  overflow-wrap: anywhere;
 }
 .heading {
   font-size: 18px;
@@ -230,7 +252,14 @@ button:active {
   padding: 16px 0;
   font-weight: 550;
 }
+.expanded {
+  color: #d22250;
+}
+.answer {
+  white-space: pre-wrap;
+}
 .answer,
+.notice,
 .empty {
   padding-bottom: 16px;
   font-size: 14px;
@@ -243,6 +272,7 @@ button:active {
   button {
     margin: 8px auto 0;
     color: #d22250;
+    gap: 5px;
   }
 }
 .guide {
@@ -258,8 +288,8 @@ button:active {
     color: #181a27;
   }
   image {
-    width: 94px;
-    height: 94px;
+    width: 74px;
+    height: 74px;
     mix-blend-mode: multiply;
   }
 }
@@ -318,6 +348,10 @@ button:active {
   }
   .guide {
     padding: 16px 10px 16px 22px;
+    image {
+      width: 94px;
+      height: 94px;
+    }
   }
   button:hover {
     color: #d22250;

@@ -16,7 +16,7 @@
 
 ![移动端的导购、加购与秒杀流程](../docs/demo/preview.gif)
 
-视频使用模拟 AI 回答和向量结果。按[模型接入指南](../mall-master/docs/phase-11.md)切换真实导购后，回复下方会分别展示模型来源与商品检索方式。帮助中心提供本地常见问题搜索。演示不涉及真实付款。
+视频使用模拟 AI 回答和向量结果。按[模型接入指南](../mall-master/docs/phase-11.md)切换真实导购后，回复下方会分别展示模型来源与商品检索方式。[帮助中心](../mall-master/docs/phase-13.md)可以搜索公开文章、带着草稿进入订单问答，点击参考文章可直接核对原文。演示不涉及真实付款。
 
 ## 开发与验证
 
@@ -24,7 +24,7 @@
 
 ```powershell
 npm run tsc
-node --experimental-strip-types --test tests/catalog.test.mjs tests/seckill.test.mjs
+node --experimental-strip-types --test tests/*.test.mjs
 npx vite build --emptyOutDir false
 ```
 

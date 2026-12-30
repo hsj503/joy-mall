@@ -51,8 +51,11 @@ const searchStore = useSearchStore()
 const term = ref('')
 const instance = getCurrentInstance()
 const route = computed(() => {
-  const path = (instance?.proxy as { $route?: { path: string } })?.$route?.path || ''
-  return path.replace(/^\/(?:pages\/)?/, '') || 'index/index'
+  const page = (instance?.proxy as { $route?: { path: string; query?: { helpOnly?: string } } })
+    ?.$route
+  const path = page?.path.replace(/^\/(?:pages\/)?/, '') || 'index/index'
+  // 两个入口共用页面路径。帮助模式下点击顶部的「AI 导购」仍需切回购物会话。
+  return path === 'ai/assistant' && page?.query?.helpOnly === '1' ? path + '?helpOnly=1' : path
 })
 watch(route, () => {
   term.value = ''
