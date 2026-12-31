@@ -11,7 +11,7 @@
   <a href="mall-master/docs/phase-13.md">订单问答</a>　·
   <a href="docs/catalog.md">商品图册</a>　·　
   <a href="mall-master/docs/architecture.md">系统设计</a>　·　
-  <a href="mall-master/docs/phase-14.md">检索实测</a>　·
+  <a href="mall-master/docs/phase-15.md">检索效果</a>　·
   <a href="mall-master/docs/performance-report.md">性能报告</a>
 </p>
 
@@ -87,15 +87,15 @@
 
 可编辑的 draw.io 源文件　[系统架构](docs/diagrams/architecture.drawio) · [智能导购](docs/diagrams/guide.drawio) · [限时秒杀](docs/diagrams/seckill.drawio)
 
-## 商品检索实测
+## 推荐的商品符合要求吗
 
-在 38 件演示商品上，ES 综合搜索和混合检索分别把相关商品排在第一位 **14 次和 37 次**，共 50 道有匹配的题。混合检索的 Recall@10 从对照组的 80.53% 提高到 **86.83%**。
+输入“换个苹果手机，最多拿出六千块，能挑哪些？”旧版返回 10 件商品，符合要求的两件排在第三、第四。新版只留下 **iPhone 17（5999 元）** 和 **iPhone 17e（4499 元）**。没有合适商品时，导购会提示调整条件。
 
-[![两种 ES 搜索与 BGE-M3 混合检索的召回率、首位命中率和空结果对比](mall-master/docs/perf/t14/results.svg)](mall-master/docs/phase-14.md)
+[![36 道独立保留题上，修复前后 Recall@10 为 78.85% 和 82.69%，首件答对 14 题和 22 题，无匹配时正确返回空列表 1 题和 9 题](mall-master/docs/perf/t15/results.svg)](mall-master/docs/phase-15.md)
 
-还有两处明显局限。场景题的前十覆盖率低于 ES 综合搜索，10 道无匹配的题里有 9 道仍返回了商品。另用 8 个固定查询做本机短测，4 并发下混合检索三轮 P95 中位数为 **139.10 ms**。
+在未参与调试的 36 道新题上，**首件命中从 14/26 提升到 22/26**，无匹配时正确返回空列表从 **1/10 提升到 9/10**。仍有 4 道正例完全漏检。“不超过 42 毫米的手表”还漏掉了原本能找到的 40 毫米款。
 
-[查看检索报告](mall-master/docs/phase-14.md) · [逐题核对排名](mall-master/docs/perf/t14/cases.md) · [离线复算](mall-master/docs/perf/t14/README.md)
+[检索改动与局限](mall-master/docs/phase-15.md) · [逐题对照 96 道题](mall-master/docs/perf/t15/cases.md) · [离线复算](mall-master/docs/perf/t15/README.md) · [早期 ES 对照与向量短测](mall-master/docs/phase-14.md)
 
 ## 性能与可靠性
 

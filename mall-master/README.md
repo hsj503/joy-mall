@@ -241,6 +241,7 @@ Copyright (c) 2018-2026 macrozheng
 | 已联调 | T11–T12 | [DeepSeek Flash 与多厂商模型](docs/phase-11.md) · [本地商品向量检索与故障降级](docs/phase-12.md) |
 | 已联调 | T13 | [帮助中心检索、原文引用与售后政策缺失提示](docs/phase-13.md) |
 | 已实测 | T14 | [60 题检索质量评估、BGE-M3 和 Qdrant 小规模负载验证](docs/phase-14.md) |
+| 已验证 | T15 | [按品牌、预算和规格筛选商品，分别核对 60 道旧题与 36 道新题](docs/phase-15.md) |
 
 T05 通过 116 项功能测试和 8 项独立 QA 检查。T08 通过 143 项后端测试，含 3 项本机中间件测试，9 个模块打包成功。T14 另用本机向量库验证了商品召回率与 1、4 并发下的时延。持续吞吐与外部生成模型性能仍待验证。
 
@@ -273,6 +274,6 @@ pwsh -NoProfile -File ./scripts/dev.ps1 -Action start -Build -Install
 
 ### AI 演示范围
 
-开发环境默认 `ai.provider.mock-mode=true`，无需外部 AI 凭证。导购使用本地商品与模拟候选，保留网关限流、超时、降级判定和调用日志。用 `手机 __provider_down__` 可观察关键词降级。模拟模式有兜底候选，二级降级 `empty_result` 需在关闭模拟且检索与兜底都无结果时验证。文案生成失败时网关返回空文本，admin 转发异常时返回不可用提示。
+开发环境默认 `ai.provider.mock-mode=true`，无需外部 AI 凭证。导购使用本地商品与模拟候选，保留网关限流、超时、降级判定和调用日志。用 `手机 __provider_down__` 可观察关键词降级。模拟模式有兜底候选，真实检索无符合条件的商品时返回 `empty_result`，导购在本地提示调整条件，不请求生成模型。文案生成失败时网关返回空文本，admin 转发异常时返回不可用提示。
 
-[T08 检索验证](docs/phase-8.md)使用真实 ES 和本地模拟向量。[T12](docs/phase-12.md) 实测本机 BGE-M3 与 Qdrant 的功能。[T13](docs/phase-13.md) 支持从商城操作说明检索和引用原文。商家售后政策待提供。[T14](docs/phase-14.md) 对比了 ES 简单搜索、综合搜索和混合检索的 `Recall@10`。
+[T08 检索验证](docs/phase-8.md)使用真实 ES 和本地模拟向量。[T12](docs/phase-12.md) 实测本机 BGE-M3 与 Qdrant 的功能。[T13](docs/phase-13.md) 支持从商城操作说明检索和引用原文。商家售后政策待提供。[T14](docs/phase-14.md) 对比了 ES 简单搜索、综合搜索和混合检索的 `Recall@10`。[T15](docs/phase-15.md) 对比同一商品目录上修复前后的混合检索，附[离线核验方法](docs/perf/t15/README.md)。

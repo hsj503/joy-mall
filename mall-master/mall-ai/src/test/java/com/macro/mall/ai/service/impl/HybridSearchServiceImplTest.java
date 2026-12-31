@@ -188,6 +188,26 @@ class HybridSearchServiceImplTest {
     }
 
     @Test
+    void combineChannelsBeforeReadingSkuOptionsAndFilterBeforeTruncating() {
+        properties.getProvider().setMockMode(false);
+        when(keywordRecallClient.recall("512GB平板", 20)).thenReturn(List.of(item(1L), item(2L)));
+        when(vectorStoreClient.search("512GB平板", 20)).thenReturn(List.of(vector("2")));
+        List<Long> ids = List.of(1L, 2L);
+        when(products.findPublishedByIds(ids)).thenReturn(List.of(
+                product(1L, "平板电脑", "2399"), product(2L, "平板电脑", "3399")));
+        when(products.findSkuSpecsByProductIds(ids)).thenReturn(List.of(
+                RecallItem.builder().skuId(1L).skuSpecs("[\"[{\\\"value\\\":\\\"128G\\\"}]\"]").build(),
+                RecallItem.builder().skuId(2L).skuSpecs("[\"[{\\\"value\\\":\\\"512G\\\"}]\"]").build()));
+        HybridSearchResult result = service.search("512GB平板", 1, 60);
+        assertEquals(1, result.getEsCount());
+        assertEquals("both", result.getSource());
+        assertEquals(2L, result.getItems().get(0).getSkuId());
+        verify(products).findPublishedByIds(ids);
+        verify(products).findSkuSpecsByProductIds(ids);
+        verifyNoMoreInteractions(products);
+    }
+
+    @Test
     void qdrantScoresArePrunedOnlyAfterRemovingHiddenOrOverBudgetProducts() {
         properties.getProvider().setMockMode(false);
         properties.getVector().setEnabled(true);
@@ -222,12 +242,23 @@ class HybridSearchServiceImplTest {
     }
 
     @Test
-    void genericRealFallbackIsAlsoHydratedAndNotCountedAsARealMatch() {
+    void emptySearchDoesNotInventMatchesFromThePopularPool() {
         properties.getProvider().setMockMode(false);
-        when(keywordRecallClient.fallbackHits("出行", 3)).thenReturn(List.of(item(3L), item(4L)));
+        for (String query : List.of("出行", "扫地机器人", "三星手机", "1000元以内的笔记本")) {
+            HybridSearchResult result = service.search(query, 3, 60);
+            assertTrue(result.getItems().isEmpty());
+            assertEquals("empty_result", result.getSource());
+        }
+        verify(keywordRecallClient, never()).fallbackHits(anyString(), anyInt());
+    }
+
+    @Test
+    void explicitBrowsingFallbackIsAlsoHydratedAndNotCountedAsARealMatch() {
+        properties.getProvider().setMockMode(false);
+        when(keywordRecallClient.fallbackHits("随便看看", 3)).thenReturn(List.of(item(3L), item(4L)));
         when(products.findPublishedByIds(List.of(3L, 4L))).thenReturn(List.of(pricedItem(4L, "2999")));
 
-        HybridSearchResult result = service.search("出行", 3, 60);
+        HybridSearchResult result = service.search("随便看看", 3, 60);
 
         assertEquals("keyword_search", result.getSource());
         assertEquals(0, result.getEsCount());
@@ -273,7 +304,8 @@ class HybridSearchServiceImplTest {
         assertTrue(service.search("预算1000元的手机", 3, 60).getItems().isEmpty());
         assertEquals(List.of(2L), service.search("2000元手机", 3, 60).getItems().stream()
                 .map(HybridItem::getSkuId).toList());
-        assertEquals(2, service.search("256GB手机", 3, 60).getItems().size());
+        assertTrue(service.search("256GB手机", 3, 60).getItems().isEmpty(), "没有容量依据不能推荐");
+        assertEquals(2, service.search("手机", 3, 60).getItems().size());
         assertTrue(service.search("2000元以上的手机", 3, 60).getItems().stream()
                 .anyMatch(item -> item.getSkuId().equals(1L)));
         verify(keywordRecallClient, never()).fallbackHits(anyString(), anyInt());

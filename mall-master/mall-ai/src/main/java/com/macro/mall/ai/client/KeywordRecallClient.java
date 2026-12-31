@@ -3,6 +3,7 @@ package com.macro.mall.ai.client;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.macro.mall.ai.config.AiProperties;
+import com.macro.mall.ai.domain.ProductSearchIntent;
 import com.macro.mall.ai.domain.RecallItem;
 import com.macro.mall.ai.mapper.ProductLookupMapper;
 import org.slf4j.Logger;
@@ -47,9 +48,6 @@ public class KeywordRecallClient {
     private static final List<String> CATEGORY_TOKENS = List.of(
             "手机", "电脑", "笔记本", "平板", "电视", "相机", "手表", "耳机",
             "服饰", "鞋", "箱包", "家电", "手机壳", "充电器");
-    /** 预算意图：从自然语言中提取价格上限 */
-    private static final java.util.regex.Pattern BUDGET_PATTERN =
-            java.util.regex.Pattern.compile("(\\d{3,6})\\s*元?");
 
     private final WebClient webClient;
     private final AiProperties properties;
@@ -144,8 +142,9 @@ public class KeywordRecallClient {
      * 热门商品伪装成真实命中，降级链永远不可达。
      */
     private List<RecallItem> recallFromDatabase(String keyword, int limit) {
-        List<String> candidates = keywordCandidates(keyword);
-        BigDecimal budget = parseBudget(keyword);
+        ProductSearchIntent intent = ProductSearchIntent.parse(keyword);
+        List<String> candidates = keywordCandidates(keyword, intent);
+        BigDecimal budget = intent.maxPrice();
         List<RecallItem> collected = new ArrayList<>();
         java.util.Set<Long> seen = new java.util.HashSet<>();
 
@@ -193,23 +192,7 @@ public class KeywordRecallClient {
         }
     }
 
-    private static BigDecimal parseBudget(String keyword) {
-        if (keyword == null || keyword.isEmpty()) {
-            return null;
-        }
-        java.util.regex.Matcher matcher = BUDGET_PATTERN.matcher(keyword);
-        if (!matcher.find()) {
-            return null;
-        }
-        try {
-            BigDecimal value = new BigDecimal(matcher.group(1));
-            return value.compareTo(new BigDecimal("100")) >= 0 ? value : null;
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    private static List<String> keywordCandidates(String keyword) {
+    private static List<String> keywordCandidates(String keyword, ProductSearchIntent intent) {
         List<String> candidates = new ArrayList<>();
         if (keyword == null || keyword.isEmpty()) {
             return candidates;
@@ -222,11 +205,16 @@ public class KeywordRecallClient {
                 candidates.add(name);
             }
         }
-        if (candidates.size() > 1) {
+        // 型号、尺寸与芯片在标题里可能有间隔。回退至系列词召回，再由真实商品字段筛选。
+        if (!intent.models().isEmpty()) {
+            String family = intent.models().get(0).replaceFirst(
+                    "^(iphone|ipad|macbook|airpods|watch|pura|mate|nova|畅享|homepod).*", "$1");
+            if (!candidates.contains(family) && !keyword.equalsIgnoreCase(family)) candidates.add(family);
             return candidates;
         }
+        if (intent.category() != null && !candidates.contains(intent.category())) candidates.add(intent.category());
         for (String category : CATEGORY_TOKENS) {
-            if (!keyword.equals(category) && keyword.contains(category)) {
+            if (!candidates.contains(category) && keyword.contains(category)) {
                 candidates.add(category);
             }
         }

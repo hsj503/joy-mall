@@ -135,7 +135,9 @@ class AiChatCatalogTest {
         assertTrue(response.getItems().isEmpty());
         assertEquals("empty_result", response.getSearchSource());
         verify(search, never()).search(eq(""), anyInt(), anyInt());
-        assertEquals(json.readTree("{\"maxPrice\":1000,\"items\":[]}"), json.readTree(captured().getCatalogContext()));
+        AiChatRequest input = captured();
+        assertTrue(input.isNoMatches());
+        assertEquals(json.readTree("{\"maxPrice\":1000,\"items\":[]}"), json.readTree(input.getCatalogContext()));
     }
 
     @Test
@@ -156,6 +158,21 @@ class AiChatCatalogTest {
         assertEquals(json.readTree("""
                 {"minPrice":3000,"maxPrice":5000,"items":[]}
                 """), json.readTree(captured().getCatalogContext()));
+    }
+
+    @Test
+    void followUpReusesBrandButDoesNotIncludeRawHistory() {
+        AiChatSession session = new AiChatSession();
+        session.setMemberId(42L);
+        when(sessions.selectById(22L)).thenReturn(session);
+        when(messages.latestUserQuestion(22L)).thenReturn("家里用的华为手机，预算四千元");
+        when(search.search("4000 元以内huawei 手机 再便宜点", 3, 60)).thenReturn(new HybridSearchResult());
+        AiChatRequest request = new AiChatRequest();
+        request.setQuestion("再便宜点");
+        request.setSessionId(22L);
+        request.setMemberId(42L);
+        service.chat(request);
+        verify(search).search("4000 元以内huawei 手机 再便宜点", 3, 60);
     }
 
     @Test

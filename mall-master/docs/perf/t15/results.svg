@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="248" viewBox="0 0 1060 248" role="img" aria-labelledby="title desc">
+  <title id="title">商品检索 · 修复前后对比</title>
+  <desc id="desc">仅统计保留题。每组上方为修复前，下方为修复后，条长按百分比显示。</desc>
+  <rect width="1060" height="248" rx="20" fill="#f8f9fd"/>
+  <g font-family="Segoe UI, Microsoft YaHei, sans-serif" font-weight="600" font-size="20" fill="#1b2840">
+  <text x="36" y="49" font-size="26">独立保留题</text>
+  <text x="207" y="48" font-size="17" font-weight="400" fill="#52637b">38 件商品　 /　26 道有匹配的题　 /　10 道无匹配的题</text>
+  <circle cx="822" cy="41" r="7" fill="#8795ae"/><text x="838" y="48" font-size="18">修复前</text>
+  <circle cx="948" cy="41" r="7" fill="#4f46ce"/><text x="964" y="48" font-size="18">修复后</text>
+  <path d="M36 72H1026 M358 96V216 M704 96V216" stroke="#dce2ee"/>
+  <g transform="translate(36,148)">
+    <text y="-35">相关商品进入前十的比例</text>
+    <g transform="translate(0,0)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="156.12" height="14" rx="7" fill="#8795ae"/>
+      <text x="298" y="14" text-anchor="end" fill="#465572">78.85%</text>
+    </g>
+    <g transform="translate(0,48)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="163.73" height="14" rx="7" fill="#4f46ce"/>
+      <text x="298" y="14" text-anchor="end" fill="#4035ba">82.69%</text>
+    </g>
+  </g>
+  <g transform="translate(382,148)">
+    <text y="-35">第一件商品符合要求</text>
+    <g transform="translate(0,0)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="106.62" height="14" rx="7" fill="#8795ae"/>
+      <text x="298" y="14" text-anchor="end" fill="#465572">14 / 26</text>
+    </g>
+    <g transform="translate(0,48)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="167.54" height="14" rx="7" fill="#4f46ce"/>
+      <text x="298" y="14" text-anchor="end" fill="#4035ba">22 / 26</text>
+    </g>
+  </g>
+  <g transform="translate(728,148)">
+    <text y="-35">没有匹配时正确返回空列表</text>
+    <g transform="translate(0,0)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="19.80" height="14" rx="7" fill="#8795ae"/>
+      <text x="298" y="14" text-anchor="end" fill="#465572">1 / 10</text>
+    </g>
+    <g transform="translate(0,48)">
+      <rect width="198" height="14" rx="7" fill="#e8ebf3"/>
+      <rect width="178.20" height="14" rx="7" fill="#4f46ce"/>
+      <text x="298" y="14" text-anchor="end" fill="#4035ba">9 / 10</text>
+    </g>
+  </g>
+  </g>
+</svg>

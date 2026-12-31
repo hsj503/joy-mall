@@ -1,0 +1,254 @@
+[
+  {
+    "id": "h01",
+    "group": "model",
+    "query": "iPhone 17 这一代，星宇橙色能买到哪几个版本？",
+    "relevant": [27, 28],
+    "basis": "iPhone 17 Pro 和 17 Pro Max 的配色均含星宇橙色，17 和 17e 的配色不含该色。"
+  },
+  {
+    "id": "h02",
+    "group": "model",
+    "query": "记得 Pura 90 系列里有个颜色叫椰青白，具体是哪款？",
+    "relevant": [41],
+    "basis": "Pura 90 系列三个商品中，只有 Pura 90 Pro 列出椰青白。"
+  },
+  {
+    "id": "h03",
+    "group": "model",
+    "query": "华为 nova 16 系列，128G 和 256G 分别是哪款？",
+    "relevant": [24, 45],
+    "basis": "nova 16 SE 的容量是 128 GB，nova 16z 的容量是 256 GB。"
+  },
+  {
+    "id": "h04",
+    "group": "model",
+    "query": "想对比一下用 M5 的 iPad Pro，都有多大屏的？",
+    "relevant": [8, 9],
+    "basis": "两款 iPad Pro 均搭载 M5，屏幕分别为 13 英寸和 11 英寸。"
+  },
+  {
+    "id": "h05",
+    "group": "model",
+    "query": "MacBook Pro 要 1T 硬盘的，有哪几种尺寸可选？",
+    "relevant": [4, 5],
+    "basis": "16 英寸和 14 英寸 MacBook Pro 的演示存储容量均为 1 TB。"
+  },
+  {
+    "id": "h06",
+    "group": "model",
+    "query": "买 AirPods 5，想把盒子往无线充电板上一放就能充，该选哪个套装？",
+    "relevant": [36],
+    "basis": "AirPods 5 无线充电盒套装明确支持 Qi，另一套的规格为 USB-C 充电盒。"
+  },
+  {
+    "id": "h07",
+    "group": "model",
+    "query": "Apple Watch SE 三代有星光色的吗？",
+    "relevant": [30],
+    "basis": "Apple Watch SE 3 有星光色的 40 毫米 GPS 规格。"
+  },
+  {
+    "id": "h08",
+    "group": "model",
+    "query": "帮我找找天蓝色的 iPhone Air，256G 就行。",
+    "relevant": [40],
+    "basis": "iPhone Air 的天蓝色 SKU 容量为 256 GB。"
+  },
+  {
+    "id": "h09",
+    "group": "category",
+    "query": "换个苹果手机，最多拿出六千块，能挑哪些？",
+    "relevant": [29, 37],
+    "basis": "iPhone 17 标价 5999 元，17e 标价 4499 元，其余三款苹果手机均超过 6000 元。"
+  },
+  {
+    "id": "h10",
+    "group": "category",
+    "query": "想买华为手机，屏幕就要 6.6 英寸，5500 元以内有哪些？",
+    "relevant": [12, 41],
+    "basis": "Pura 80 和 Pura 90 Pro 都是 6.6 英寸，标价分别为 5199 元和 5499 元。"
+  },
+  {
+    "id": "h11",
+    "group": "category",
+    "query": "华为那些 6.8 寸的手机里，哪几款存储是 256G？",
+    "relevant": [13, 42],
+    "basis": "Pura 80 Pro 和 Pura 90 均为 6.8 英寸、256 GB。相同尺寸的 Pura 80 Ultra 为 512 GB。"
+  },
+  {
+    "id": "h12",
+    "group": "category",
+    "query": "苹果的耳机两千块以内都有什么？",
+    "relevant": [35, 36, 44],
+    "basis": "AirPods 5 两套分别为 999 元和 1149 元，AirPods Pro 3 为 1899 元。AirPods Max 2 超出预算。"
+  },
+  {
+    "id": "h13",
+    "group": "category",
+    "query": "要个 11 寸的平板，存储选 128G，有哪几台？",
+    "relevant": [11, 38],
+    "basis": "11 英寸 iPad Air 和 11 英寸 iPad A16 为 128 GB，11 英寸 iPad Pro 为 256 GB。"
+  },
+  {
+    "id": "h14",
+    "group": "category",
+    "query": "上大学带的苹果笔记本，价格不到一万的都列给我吧。",
+    "relevant": [6, 7, 39],
+    "basis": "15 英寸和 13 英寸 MacBook Air 分别为 9999 元和 8499 元，MacBook Neo 为 4599 元。两台 Pro 均超过一万元。"
+  },
+  {
+    "id": "h15",
+    "group": "category",
+    "query": "台式电脑有哪些？一体机和单独的主机我都考虑。",
+    "relevant": [33, 34],
+    "basis": "台式电脑包括内置屏幕的 iMac 和需外接显示器的 Mac mini。"
+  },
+  {
+    "id": "h16",
+    "group": "category",
+    "query": "手腕比较细，苹果手表尺寸别超过 42 毫米，有哪些能选？",
+    "relevant": [30, 32],
+    "basis": "SE 3 为 40 毫米，Series 12 为 42 毫米，Ultra 4 为 49 毫米。"
+  },
+  {
+    "id": "h17",
+    "group": "scenario",
+    "query": "想拿手机拍夜景，华为哪几款介绍里写了主摄是一英寸的？",
+    "relevant": [13, 14],
+    "basis": "Pura 80 Pro 和 Pura 80 Ultra 的商品简介均写有一英寸主摄。夜景是使用背景，不据此推断拍摄效果。"
+  },
+  {
+    "id": "h18",
+    "group": "scenario",
+    "query": "家里刚换了路由器，想要支持 Wi-Fi 7 的手机，预算 1600 元。",
+    "relevant": [22, 23],
+    "basis": "畅享 90 Plus 和畅享 90 均写明支持 Wi-Fi 7，标价分别为 1499 元和 1599 元。"
+  },
+  {
+    "id": "h19",
+    "group": "scenario",
+    "query": "坐看台上想拍清远处的球员，哪部手机有两亿像素的长焦镜头？",
+    "relevant": [26],
+    "basis": "Pura 90 Pro Max 的简介明确列出 2 亿像素长焦和远景拍摄。"
+  },
+  {
+    "id": "h20",
+    "group": "scenario",
+    "query": "通勤看漫画，想要展开后里面有 8 寸大屏的折叠手机。",
+    "relevant": [18],
+    "basis": "Mate X7 为折叠双屏手机，内屏 8 英寸，外屏 6.49 英寸。"
+  },
+  {
+    "id": "h21",
+    "group": "scenario",
+    "query": "家里的四串钥匙都想挂上防丢定位器，有一盒就够分的吗？",
+    "relevant": [1],
+    "basis": "AirTag 第二代四件装包含四枚可分别绑定不同物品的定位器，单件装一盒仅一枚。"
+  },
+  {
+    "id": "h22",
+    "group": "scenario",
+    "query": "总忘了背包放哪了，想用查找 App 找它，三百块能买到定位器吗？",
+    "relevant": [2],
+    "basis": "单件装 AirTag 第二代的简介写明可通过查找 App 定位背包，售价 249 元。四件装整盒为 849 元。"
+  },
+  {
+    "id": "h23",
+    "group": "scenario",
+    "query": "客厅左右各放一个，哪款智能音箱买两台能组成立体声？",
+    "relevant": [3],
+    "basis": "HomePod mini 2 的商品简介明确说明两台可配成立体声组合。"
+  },
+  {
+    "id": "h24",
+    "group": "scenario",
+    "query": "在电脑前听无损音乐，想找一副能用 USB-C 线连的包耳式耳机。",
+    "relevant": [43],
+    "basis": "AirPods Max 2 是包耳式耳机，连接 USB-C 线可播放 24 位 48 kHz 无损音频。"
+  },
+  {
+    "id": "h25",
+    "group": "scenario",
+    "query": "跑步想记下训练路线，哪款手表既有 GPS 又带蜂窝网络？",
+    "relevant": [31],
+    "basis": "Apple Watch Ultra 4 的规格为 GPS 加蜂窝网络，简介注明可记录户外训练路线。另两款仅有 GPS 版。"
+  },
+  {
+    "id": "h26",
+    "group": "scenario",
+    "query": "上课一边看讲义一边做笔记，想买 13 寸平板，最多花 6500 元。",
+    "relevant": [10],
+    "basis": "13 英寸 iPad Air 标价 6499 元，简介提到并排看资料和记笔记。13 英寸 iPad Pro 超出预算。"
+  },
+  {
+    "id": "h27",
+    "group": "negative",
+    "query": "家里人用惯了小米，给他换个小米手机，有什么可选的？",
+    "relevant": [],
+    "basis": "目录中的手机品牌只有苹果和华为。"
+  },
+  {
+    "id": "h28",
+    "group": "negative",
+    "query": "我只想买华为的平板，哪款有货？",
+    "relevant": [],
+    "basis": "五款平板均为苹果 iPad，华为商品均属手机。"
+  },
+  {
+    "id": "h29",
+    "group": "negative",
+    "query": "iPhone 17 Pro Max 有没有 512G 的？",
+    "relevant": [],
+    "basis": "iPhone 17 Pro Max 的三种配色均仅列出 256 GB。"
+  },
+  {
+    "id": "h30",
+    "group": "negative",
+    "query": "预算卡在 2900 元，一分都不能加，买得起哪台 iPad？",
+    "relevant": [],
+    "basis": "目录中价格最低的 iPad A16 为 2999 元，高于 2900 元。"
+  },
+  {
+    "id": "h31",
+    "group": "negative",
+    "query": "想找 15 英寸的 MacBook Pro，店里有这个尺寸吗？",
+    "relevant": [],
+    "basis": "MacBook Pro 仅列 14 和 16 英寸，15 英寸机型属于 MacBook Air。"
+  },
+  {
+    "id": "h32",
+    "group": "negative",
+    "query": "我要 40 毫米的苹果手表，得是能用蜂窝网络的版本。",
+    "relevant": [],
+    "basis": "40 毫米的 SE 3 为 GPS 版，唯一的蜂窝网络版是 49 毫米的 Ultra 4。"
+  },
+  {
+    "id": "h33",
+    "group": "negative",
+    "query": "AirTag 二代有一盒正好装两枚的套装吗？",
+    "relevant": [],
+    "basis": "AirTag 第二代只有单件装和四件装，没有两件装。"
+  },
+  {
+    "id": "h34",
+    "group": "negative",
+    "query": "有黑色的 AirPods Pro 3 吗？我只要黑色。",
+    "relevant": [],
+    "basis": "AirPods Pro 3 在种子中只有白色标准版一个 SKU。"
+  },
+  {
+    "id": "h35",
+    "group": "negative",
+    "query": "已经有 iPad 了，能单买一支 Apple Pencil Pro 吗？",
+    "relevant": [],
+    "basis": "商品描述中提到平板支持 Apple Pencil Pro，商品目录没有单独出售的触控笔。"
+  },
+  {
+    "id": "h36",
+    "group": "negative",
+    "query": "能给我的华为 Mate X7 配个手机壳吗？",
+    "relevant": [],
+    "basis": "目录列出了 Mate X7 手机本体，没有手机壳商品。"
+  }
+]

@@ -1,5 +1,7 @@
 # 压测脚本框架 —— mall A+B 二次开发（T05 / C6）
 
+[T15 商品筛选对比](../phase-15.md)用 60 道回归题和 36 道保留题复核修复效果。[对比工具](t15/README.md)支持完全离线复算。
+
 [T14 商品检索报告](../phase-14.md)及[离线评估工具](t14/README.md)覆盖 60 道标注题和 BGE-M3、Qdrant 的本机短测。T08 的[导购与检索验证](../phase-8.md)及[离线核验工具](t08/README.md)覆盖模拟网关、故障降级与真实 ES 查询。[秒杀工具](node/README.md)用于 T07 与 T07.1。以下保留早期 Python 方案。
 
 > **文档状态：框架已有初步实测。** 2026-12-12 用户授权后完成本机1/10/50线程测试，详见 [实测报告](results-2026-12-12.md) 与 [原始记录](raw/2026-12-12/manifest.json)。新增 `python/scenario_bounded.py` 支持专用多会员有限批次；原有三个脚本保留。
@@ -179,10 +181,10 @@ PYTHONPYCACHEPREFIX=<tmp> <PY> -m py_compile \
    压测前需**记录当前限流配置或临时调大并写入报告**；`A0003 限流` 已单独分桶；
    **本框架不修改服务端任何配置**。秒杀侧另有 `@RateLimit(seckill,100,60)`，同理记录。
 4. **下单「排队中」不等于订单已生成**：必须等 MQ 队列清空再跑核对 SQL，否则「丢单数」失真。
-5. **recall@10 不可计算**：查询集 / 标注集来源、「相关商品」判定规则、
-   `ai_search_feedback.request_id` 关联方式均未在 `../performance-report.md` 附录 B 定义，
-   全部仍为 `TODO`。`scenario_c_hybrid.py` **不计算该指标、不填任何数字**。
-6. **降级链深度不同**：导购链降级为 `source=keyword_search`（空才 `empty_result`），
+5. **Recall@10** 由 [T14](t14/README.md) 和 [T15](t15/README.md) 的独立标注与核验工具计算。
+   早期 Python 脚本只统计接口表现，
+   `scenario_c_hybrid.py` 不计算相关性。
+6. **降级链深度不同**　真实导购检索无符合条件的商品时可直接返回 `empty_result`。仅明确要求随便逛逛等场景才尝试热门兜底。
    文案链仍是 `empty_result` 空结果兜底；统计降级率时不要笼统说「都降级为关键词搜索」。
 7. **Redis / ES 本机约束**：Redis 3.0.504 库存值可能是带引号字符串；ES 7.17.3 无 IK 插件、
    无原生 knn，`pms` 索引需预创建。观测命令见 `python/common/reconcile.sql`。

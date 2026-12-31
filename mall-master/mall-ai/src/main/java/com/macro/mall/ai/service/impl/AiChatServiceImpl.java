@@ -98,13 +98,14 @@ public class AiChatServiceImpl implements AiChatService {
         saveMessage(sessionId, ROLE_USER, question, null);
 
         ProductSearchIntent intent = ProductSearchIntent.parse(effectiveQuery);
-        HybridSearchResult hybrid = callHybridSearch(effectiveQuery, intent, topN);
+        HybridSearchResult hybrid = callHybridSearch(effectiveQuery, topN);
         Catalog catalog = buildCatalog(intent, hybrid, topN);
         AiChatRequest gatewayRequest = new AiChatRequest();
         gatewayRequest.setQuestion(question);
         // 保留 Dify 原有 user 标识。直连模型仅接收当前问题与下方商品清单。
         gatewayRequest.setMemberId(request.getMemberId());
         gatewayRequest.setCatalogContext(catalog.context());
+        gatewayRequest.setNoMatches(hybrid.getItems().isEmpty());
         AiChatResponse gatewayResponse = callGateway(gatewayRequest);
         ProviderEnum provider = ProviderEnum.fromCode(gatewayResponse.getProvider());
         boolean direct = provider != null && provider.isDirectModel();
@@ -118,7 +119,8 @@ public class AiChatServiceImpl implements AiChatService {
         String source = !degraded ? hybrid.getSource()
                 : (items.isEmpty() ? FallbackEnum.EMPTY_RESULT.getCode()
                         : FallbackEnum.KEYWORD_SEARCH.getCode());
-        String answer = direct ? gatewayResponse.getAnswer() : composeAnswer(gatewayResponse, items, degraded);
+        String answer = direct || gatewayRequest.isNoMatches()
+                ? gatewayResponse.getAnswer() : composeAnswer(gatewayResponse, items, degraded);
         saveMessage(sessionId, ROLE_ASSISTANT, answer, toSkuIdsJson(items));
 
         response.setSessionId(sessionId);
@@ -181,9 +183,9 @@ public class AiChatServiceImpl implements AiChatService {
 
     /**
      * 检索服务已处理无命中和回查失败，空结果不能再用热门商品覆盖。
-     * 只有服务异常或返回 null，并且没有指定型号或预算时才单独尝试一次兜底。
+     * 只有服务异常或返回 null，并且用户明确想随便看看时才尝试一次热门兜底。
      */
-    private HybridSearchResult callHybridSearch(String keyword, ProductSearchIntent intent, int topN) {
+    private HybridSearchResult callHybridSearch(String keyword, int topN) {
         HybridSearchResult result = null;
         try {
             result = hybridSearchService.search(keyword, topN, DEFAULT_RRF_K);
@@ -193,7 +195,7 @@ public class AiChatServiceImpl implements AiChatService {
         if (result != null && result.getItems() != null) {
             return result;
         }
-        HybridSearchResult keywordFallback = intent.hasModelOrBudget() ? null : keywordRecallFallback(topN);
+        HybridSearchResult keywordFallback = ProductSearchIntent.allowsPopular(keyword) ? keywordRecallFallback(topN) : null;
         if (keywordFallback != null) {
             return keywordFallback;
         }
@@ -298,7 +300,8 @@ public class AiChatServiceImpl implements AiChatService {
                         if (prior.minPrice() != null) bounds += prior.minPrice() + " 元以上";
                         if (prior.maxPrice() != null) bounds += prior.maxPrice() + " 元以内";
                     }
-                    return bounds
+                    String brand = current.brand() == null && prior.brand() != null ? prior.brand() + " " : "";
+                    return bounds + brand
                             + (previous.contains("拍照") ? "拍照" : "") + category + " " + question;
                 }
             }

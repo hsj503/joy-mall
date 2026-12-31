@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
  * <ul>
  *   <li>关键词为空、向量有结果 → source=vector，degraded=true</li>
  *   <li>关键词有结果、向量为空 → source=es，degraded=true</li>
- *   <li>两路都为空且未指定型号或预算 → 尝试 {@link FallbackEnum#KEYWORD_SEARCH} 兜底池</li>
+ *   <li>真实检索两路都为空且用户明确想随便逛逛 → 尝试 {@link FallbackEnum#KEYWORD_SEARCH} 兜底池</li>
  *   <li>无符合条件的上架商品或回查失败 → {@link FallbackEnum#EMPTY_RESULT}</li>
  *   <li>mock-mode → 不发真实 HTTP，走 DB 兜底/演示池 + 向量 mock 重排，仍产出可演示结果</li>
  * </ul>
@@ -104,11 +104,11 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         }
         List<RecallItem> vectorHits = vectorRecall(normalized, esHits);
         boolean fallback = esHits.isEmpty() && vectorHits.isEmpty();
-        if (fallback && (mock || !intent.hasModelOrBudget())) {
+        if (fallback && (mock || ProductSearchIntent.allowsPopular(normalized))) {
             esHits = keywordFallbackHits(normalized, limit);
         }
         if (!mock) {
-            // 向量、关键词与热门兜底都是候选 ID。两路只查一次，回查为空时不再放宽条件。
+            // 合并两路候选后批量回查，不因筛选后为空而放宽条件。
             Map<Long, RecallItem> catalog = publishedProducts(esHits, vectorHits, intent);
             esHits = orderByIntent(hydrate(esHits, catalog), intent);
             if (properties.getVector().isEnabled()) {
@@ -160,7 +160,17 @@ public class HybridSearchServiceImpl implements HybridSearchService {
         }
         Map<Long, RecallItem> catalog = new LinkedHashMap<>();
         try {
-            for (RecallItem row : productLookup.findPublishedByIds(List.copyOf(ids))) {
+            List<RecallItem> current = productLookup.findPublishedByIds(List.copyOf(ids));
+            if (intent.needsSkuOptions() && !current.isEmpty()) {
+                Map<Long, String> options = new LinkedHashMap<>();
+                for (RecallItem sku : productLookup.findSkuSpecsByProductIds(List.copyOf(ids))) {
+                    options.put(sku.getSkuId(), sku.getSkuSpecs());
+                }
+                for (RecallItem row : current) {
+                    if (row != null) row.setSkuSpecs(options.get(row.getSkuId()));
+                }
+            }
+            for (RecallItem row : current) {
                 if (row != null && ids.contains(row.getSkuId()) && row.getName() != null
                         && !row.getName().isBlank() && row.getPrice() != null && row.getPrice().signum() >= 0
                         && intent.matches(row)) {

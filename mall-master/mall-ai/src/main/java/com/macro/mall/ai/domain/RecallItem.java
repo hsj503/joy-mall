@@ -28,6 +28,9 @@ public class RecallItem {
     private Integer stock;
     private String subTitle;
     private String categoryName;
+    private String brandName;
+    /** 只用于商品回查时验证规格，不进入接口返回或模型上下文。 */
+    private String skuSpecs;
     /** 仅用于回查后的相关性筛选，不作为跨通道融合得分。 */
     private Double vectorScore;
 }

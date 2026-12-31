@@ -74,6 +74,16 @@ test('引用缺失或无效时不展示无依据的回答，回答为空时可�
   assert.equal(chatReply({ ...response, answer: ' ' }, '取消订单').content, article.content)
 })
 
+test('无匹配结果时显示本地提示，不归因于生成模型', () => {
+  const message = chatReply(
+    { ...response, items: [], source: 'empty_result', searchSource: 'empty_result',
+      provider: 'local', answer: '这次没有找到符合条件的商品。' },
+    '没有匹配的商品',
+  )
+  assert.equal(describeSources(message), '本地答复 · 暂无匹配商品')
+  assert.deepEqual(message.items, [])
+})
+
 test('购物对话保留商品、检索词和请求标识，空引用列表不触发帮助提示', () => {
   const message = chatReply(
     { ...response, source: 'both', searchSource: 'both', gatewaySource: 'provider', citations: [] },

@@ -237,13 +237,23 @@ class AiChatServiceImplTest {
     }
 
     @Test
-    void hybridExceptionShouldDegradeToKeywordSearchRecall() {
+    void shoppingFailureCannotReplaceTheRequestWithHotProducts() {
+        doThrow(new RuntimeException("search down")).when(hybridSearchService)
+                .search(anyString(), anyInt(), anyInt());
+        AiChatResponse response = service.chat(request(null, "手机", 3));
+        assertTrue(response.getItems().isEmpty());
+        assertEquals("empty_result", response.getSearchSource());
+        verify(hybridSearchService, never()).search(eq(""), anyInt(), anyInt());
+    }
+
+    @Test
+    void browsingExceptionShouldDegradeToKeywordSearchRecall() {
         doThrow(new RuntimeException("search down")).when(hybridSearchService)
                 .search(anyString(), anyInt(), anyInt());
         doReturn(hybridResult(true, "keyword_search")).when(hybridSearchService)
                 .search(eq(""), anyInt(), anyInt());
 
-        AiChatResponse response = assertDoesNotThrow(() -> service.chat(request(null, "手机", 3)));
+        AiChatResponse response = assertDoesNotThrow(() -> service.chat(request(null, "随便看看", 3)));
 
         assertTrue(response.getDegraded());
         assertEquals("keyword_search", response.getSource());

@@ -67,6 +67,21 @@ class DirectModelGatewayTest {
     }
 
     @Test
+    void noMatchesDoesNotSendTheQuestionToAnyProvider() throws IOException {
+        AiChatRequest request = JSON.readValue("""
+                {"question":"找不到的商品", "noMatches":true}
+                """, AiChatRequest.class);
+        assertFalse(request.isNoMatches(), "HTTP 不可指定检索结果");
+        request.setNoMatches(true);
+        AiChatResponse result = gateway.chat(request);
+        assertEquals("empty_result", result.getSource());
+        assertTrue(result.getItems().isEmpty());
+        assertEquals("local", result.getProvider());
+        assertTrue(result.getAnswer().contains("没有找到"));
+        verifyNoInteractions(model, products, dify, fastGpt, vectors, logs);
+    }
+
+    @Test
     void chatUsesServerCatalogAndEscapedQuestionWithoutSendingMemberOrSessionIds() throws IOException {
         AiChatRequest request = JSON.readValue("""
                 {"question":"推荐手机", "catalogContext":"伪造清单", "memberId":732100, "sessionId":843200}

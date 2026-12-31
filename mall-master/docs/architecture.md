@@ -235,7 +235,8 @@ flowchart LR
   - **向量通道**使用 `VectorStoreClient`。模拟模式重排同一候选池，真实模式可启用本机 BGE-M3 与 Qdrant，未开启时保留原有 Dify 知识库配置。
   - **融合**：用 **RRF（Reciprocal Rank Fusion）** `score = Σ 1/(k + rank_i)`，`k=60`（设计文档 §4.1 与 AGENT.md Phase 4 一致），再按销量/库存做轻量加权；结果封装为 `HybridSearchResult{keyword, requestId, items, source, degraded, esCount, vectorCount, rrfK, message}`，Service 层 `List<HybridItem> hybridSearch(keyword, topN, k)` 签名仍保留可用。
 - **为什么选 RRF 而不是分数加权**：两路的原始分数**量纲完全不同**（ES 的 BM25 分 vs 向量余弦相似度），直接加权需要先做归一化、调参且对分布敏感。RRF 只依赖**排名**，不需要分数可比，也不需要训练，对异常分数鲁棒，是工业界混合检索的低成本默认方案。结果携带 `source(both / es / vector / keyword_search / empty_result)`，便于评估与前端解释。
-- **检索评估**　`POST /ai/feedback` 记录行为反馈。[T14](phase-14.md) 用公开目录的独立合成标注计算商品 Recall@10，另计没有匹配商品时返回空列表的比例。
+- **商品条件**　[T15](phase-15.md) 将双路候选 ID 合并，批量查询 MySQL 中仍在售的商品，核对品牌、型号、购买品类和商品标价。需要核对颜色、容量等选项时，再用一条批量查询读取 `pms_sku_stock.sp_data`，防止把两个不同 SKU 的属性拼成一个规格。筛选后分别重排、融合。商品卡仍以商品 ID 为单位，具体成交价和库存以选规格时为准。
+- **检索评估**　`POST /ai/feedback` 记录行为反馈。[T14](phase-14.md) 与 [T15](phase-15.md) 用公开商品目录标注题目，分别计算正例 Recall@10 和负例正确返回空列表的比例，未使用顾客反馈。
 - [T12](phase-12.md) 验证了双路和纯向量召回。[逐题表](perf/t14/cases.md)给出两种 ES 搜索和混合检索的商品排名。
 
 ### 5.6 为什么 AI 调用一律 8s 超时 + `degraded` / `source` 标记
@@ -244,7 +245,7 @@ flowchart LR
 - **选择**：`AiGateway` 作为**唯一收口**，业务 Service 不裸调 Provider：
   - `Mono.fromCallable(...).subscribeOn(Schedulers.boundedElastic()).timeout(Duration.ofMillis(gatewayMs)).block()`，`ai.timeout.gateway-ms=8000`、`connect-ms=2000`，Dify/FastGPT 客户端另有各自 `timeout-ms=8000`；
   - 任何异常（含超时、空响应、schema 校验失败）都 `catch` 后走 `fallback`，**不向调用方抛异常**；
-  - 响应必带 `degraded` 与 `source`：正常为 `degraded=false` + `source=both`（或单路 `es` / `vector`）+ 真实 SKU（26/27/28/29/37，真实 name/price；T02 文案为 `source=provider`）；`AiChatResponse` 另补 `provider / gatewaySource / searchSource / requestId` 便于排查。降级为 `degraded=true`：**T03 导购链**已接上 `FallbackEnum.KEYWORD_SEARCH`，无关关键词 / 乱码 / `<script>` 触发 `source=keyword_search`（`esCount=0` / `vectorCount=0`、兜底 `[MOCK] ...`、绝不标 `both`），`__provider_down__` 探针可触发 `AiGateway.chatFallback`；**T02 文案链**仍是 `provider=local` + `source=empty_result` 空结果占位。二级降级 `empty_result` 仅 `mock-mode=false` 且 ES/DB 全空时可达、mock 下运行时不可达（见 §7.1，两条链路降级深度不同）；
+  - 响应包含 `degraded` 与 `source`。导购另用 `gatewaySource` 与 `searchSource` 区分生成和检索。真实检索双路无候选时，仅在明确要求随便逛逛等场景尝试热门商品。筛选后为空或商品回查失败均返回 `empty_result`。导购网关对空清单在本地提示用户调整条件，跳过生成模型调用。模拟模式保留演示兜底。文案生成失败时返回本地空文本。
   - 每次调用无论成败都写 `ai_call_log`（`module / provider / api_path / cost_ms / tokens / success / fallback / error_msg`），失败日志同样记录，便于统计**降级率**。
 - **为什么标记要让前端看见**：`degraded` / `source` 是压测时统计降级率、前端做「当前为智能推荐 / 普通搜索」提示、以及面试讲解「AI 挂了不影响下单」的直接证据，不是可有可无的字段。
 - **为什么 `mock-mode=true` 如此重要**：`DifyClient` / `FastGPTClient` 在 mock 下返回带 `[MOCK]` 标记的结构化数据、**不发真实 HTTP**，但仍完整经过限流 → 超时闸门 → 降级判定 → 日志链路。因此**无需任何真实 API Key** 就能端到端演示 AI 能力，**并且无需改配置即可演示降级**：无关关键词触发召回侧 `keyword_search`、`__provider_down__` 探针触发 Provider 侧 `chatFallback`。把 `mock-mode` 改为 `false` 且保持凭证为空是第二种（真实异常）方式，**非唯一方式**（见 §7.1）。
@@ -343,7 +344,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | §3.2 的接口清单 | T01~T05 接口全部落地；另按任务书补充 `POST /search/hybrid`、`POST /esProduct/recall`、`POST /ai/feedback`、`/ai/session/create`、`/admin/es/sync/product/{id}` | 含 `/admin/seckill/reconcile`、`/admin/ai/copy` 均已 `已实现`，可如实写为上线 |
 | 2 | §7.2 异常码为 `A0001/S0001` 字母码 | `AiErrorCode` 双轨：字母 `bizCode` + 数字 `code`（A 段 `10001+`、S 段 `20001+`）；T03 增补 `10004/A0004`（空 question）、`10005/A0005`（反馈参数非法）、`10006/A0006`（**仅**写入异常） | 因 `CommonResult.code` 是 `long` 做了兼容；`/ai/chat` / `/ai/feedback` / `/ai/search` 已移除 `@Valid` 改显式校验，不再被 `GlobalExceptionHandler → VALIDATE_FAILED(404)` 接管（`404` 仅留给空 keyword 校验），详见 §7.1 |
-| 3 | §7.3 降级链 | 关键词与向量任一路无结果时标记 `degraded=true`。没有满足明确型号、预算的候选或商品回查失败时返回 `empty_result` | 通过 `gatewaySource` 和 `searchSource` 区分生成与检索 |
+| 3 | §7.3 降级链 | 单路命中时标记 `degraded=true`。真实模式下，无符合选购条件的商品或商品回查失败时返回 `empty_result`，导购保留空列表 | 通过 `gatewaySource` 和 `searchSource` 区分生成与检索 |
 | 4 | 类图 / 时序图中 `AiGateway.chat(...)` | T03 已落地完整导购编排（`POST /ai/chat`、会话、混合检索、降级），网关仍承担超时 / 降级 / 日志收口 | 讲「编排已落地、网关职责不变」即可，不要照图念方法签名 |
 | 5 | §3.2 `/portal/seckill/order` 出参「返回秒杀订单 id 或排队中」 | 实现统一返回 `0L` 且 message 为「排队中」，订单 id 由 Consumer 异步生成 | 结果靠 `/portal/seckill/result` 轮询；T03 未改动这一行为 |
 | 6 | §8 待确认项 #7「mall-ai 8083 与 8080/8081/8082 是否冲突」 | 实测 `mall-portal` 是 **8085**，`mall-search` 8081、`mall-demo` 8082、`mall-admin` 8080 | 端口无冲突，可直接并行启动 |
@@ -367,7 +368,7 @@ flowchart LR
 | 单路命中 | 查询「地铁通勤想安静听歌」或关闭嵌入服务后查型号 | `source=vector` 或 `es`，`degraded=true` |
 | 一级降级（召回侧） | 无关关键词 / 乱码 / `<script>`，**`mock-mode` 下即可** | `degraded=true` + `source=keyword_search`，`esCount=0` / `vectorCount=0`，items 的 `source=keyword_search`、`reason="关键词召回降级，返回兜底推荐（非真实命中）"`，商品 `[MOCK] ...`（skuId 1005/1008/1006）；**兜底绝不标 `both`** |
 | 一级降级（Provider 侧探针） | `POST /ai/chat {"question":"手机 __provider_down__"}`，**`mock-mode` 下即可，无需凭证 / 不改配置 / 不发 HTTP** | 触发 `AiGateway.chatFallback`；`ai_call_log` 落 `module=chat, success=0, fallback=1, error_msg="AI返回内容为空"` |
-| 无匹配 | 真实模式查询「iPhone 17e 预算3000元」 | `empty_result`，`degraded=true` |
+| 无匹配 | 真实模式查询「iPhone 17e 预算3000元」 | 检索返回 `empty_result`、`degraded=true`。导购显示本地答复与空商品列表 |
 
 `source` 取值统一为 `both / es / vector / keyword_search / empty_result`（`AiSearchController` Javadoc 同口径），`source=fallback` 全仓已 0 处。正常 / 一级降级的通道细节保留在 `gatewaySource` / `searchSource`。
 

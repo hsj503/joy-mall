@@ -151,6 +151,15 @@ public class AiGateway {
         if (request == null || request.getQuestion() == null || request.getQuestion().trim().isEmpty()) {
             return chatFallback("请求参数为空", attemptedProvider, start);
         }
+        if (request.isNoMatches()) {
+            AiChatResponse result = new AiChatResponse();
+            result.setProvider(ProviderEnum.LOCAL.getCode());
+            result.setGatewaySource("local");
+            result.setSource(FallbackEnum.EMPTY_RESULT.getCode());
+            result.setDegraded(true);
+            result.setAnswer("这次没有找到符合条件的商品。可以试试换个型号，或放宽预算和规格要求。");
+            return result;
+        }
 
         try {
             String text = guarded(() -> {

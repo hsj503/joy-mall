@@ -35,4 +35,9 @@ public class AiChatRequest {
     @JsonIgnore
     @Schema(hidden = true)
     private String catalogContext;
+
+    /** 检索没有候选时由网关直接回复，仍然经过网关限流。 */
+    @JsonIgnore
+    @Schema(hidden = true)
+    private boolean noMatches;
 }

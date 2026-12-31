@@ -6,13 +6,14 @@ JoyMall 基于开源商城 [macrozheng/mall](https://github.com/macrozheng/mall)
 
 [商城前端](../../mall-app-web)、[运营后台](../../mall-admin-web)和[后端服务](../)在同一个仓库维护。后端使用 Java 17、Spring Boot 3.5、MyBatis、MySQL、Redis、RabbitMQ 和 Elasticsearch 7.17.3。商城前端使用 uni-app 与 Vue 3，后台使用 Vue 3 与 Element Plus。
 
-## 四组可复核的结果
+## 五组可复核的结果
 
 | 关注点 | 本机实测 | 测试范围 |
 |---|---|---|
 | [秒杀接口响应](phase-7.1.md) | 首批 HTTP P99 中位数从 **1250.025 ms** 降至 **664.477 ms**，下降 **46.84%** | 预热后 1000 个预连接客户端，各测 5 轮突发请求。含售罄响应，异步落库另计 |
 | [关键词与混合检索](phase-8.md) | 关键词搜索 P95 中位数 **94.584 ms**，混合检索 **258.748 ms** | 20 件商品，4 个有命中的查询词，16 个客户端，预热后各测 3 轮。使用真实 ES 和模拟向量结果 |
 | [真实向量与商品召回](phase-14.md) | ES 综合搜索与混合检索的 Recall@10 分别为 **80.53%** 与 **86.83%** | 50 道正例。另有 10 道负例，混合检索仅 1 道返回空列表 |
+| [按购买条件筛选](phase-15.md) | 在保留题中，首位命中从 **14/26** 增至 **22/26**，正确返回空列表从 **1/10** 增至 **9/10** | 36 道新题，另有 60 道回归题。仅核对排名，未做并发测试 |
 | [导购故障处理](perf/raw/t08-audit.json) | **72/72** 次返回降级回答和商品卡 | 内置模拟空回答 32 次，本地 HTTP 503 共 32 次，触发 8 秒超时 8 次 |
 
 以上为同机有限批次。持续吞吐、外部生成模型性能和 AI 故障期间的并行下单表现仍待验证。
@@ -49,6 +50,7 @@ JoyMall 基于开源商城 [macrozheng/mall](https://github.com/macrozheng/mall)
 | T11–T12 | [多厂商模型](phase-11.md)、[向量检索与候选回查](phase-12.md)，在 H5 实测双路召回和纯向量召回 |
 | T13 | [订单与售后问答](phase-13.md)，在 H5 验证关键词与向量检索、原文跳转、缺失政策提示 |
 | T14 | [商品检索实测](phase-14.md)，附 [60 道题的排名](perf/t14/cases.md)和[离线复算工具](perf/t14/README.md) |
+| T15 | [商品筛选与空结果处理](phase-15.md)，附[独立保留题及新旧版本核验工具](perf/t15/README.md) |
 
 从仓库根目录执行以下命令即可复核两组完整的秒杀对照、一次异常和导购结果。只读取归档数据，无需启动服务或访问数据库。`audit-uncertain.mjs` 专门核对失败批次，输出 `performance: FAILED` 表示保留原判定。
 
@@ -58,6 +60,7 @@ node docs/perf/node/compare.mjs docs/perf/raw/t071-before docs/perf/raw/t071-fin
 node docs/perf/node/audit-uncertain.mjs docs/perf/raw/t071-after/6-c1000.json
 node docs/perf/t08/verify.mjs
 node docs/perf/t14/verify.mjs
+node docs/perf/t15/verify.mjs
 ```
 
 完整流程见[秒杀核验说明](perf/node/README.md)与[导购核验说明](perf/t08/README.md)。

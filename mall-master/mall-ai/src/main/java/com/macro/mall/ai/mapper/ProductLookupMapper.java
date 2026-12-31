@@ -23,13 +23,24 @@ public interface ProductLookupMapper {
     @Select("""
             <script>
             SELECT id AS skuId, name, pic, price, sale, stock, sub_title AS subTitle,
-                   product_category_name AS categoryName
+                   product_category_name AS categoryName, brand_name AS brandName
             FROM pms_product
             WHERE delete_status = 0 AND publish_status = 1 AND id IN
             <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
             </script>
             """)
     List<RecallItem> findPublishedByIds(@Param("ids") List<Long> ids);
+
+    /** 仅在用户指定 SKU 规格时批量读取。每一行都保留该商品下各个 SKU 的完整选项组合。 */
+    @Select("""
+            <script>
+            SELECT product_id AS skuId, JSON_ARRAYAGG(sp_data) AS skuSpecs
+            FROM pms_sku_stock WHERE product_id IN
+            <foreach collection="ids" item="id" open="(" separator="," close=")">#{id}</foreach>
+            GROUP BY product_id
+            </script>
+            """)
+    List<RecallItem> findSkuSpecsByProductIds(@Param("ids") List<Long> ids);
 
     /**
      * 按关键词检索上架商品；关键词为空时按销量取热门商品。

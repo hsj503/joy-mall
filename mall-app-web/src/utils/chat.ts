@@ -86,6 +86,9 @@ export function describeSources(msg: ChatMessage) {
     const evidence = msg.citations.length ? search || '帮助中心' : '暂无可引用的帮助文章'
     return (provider || '本地答复') + ' · ' + evidence
   }
+  if (msg.searchSource === 'empty_result' && !msg.items.length && msg.gatewaySource === 'local') {
+    return '本地答复 · 暂无匹配商品'
+  }
   if (!provider) {
     return (msg.degraded ? '降级检索' : '推荐来源') + ' · ' + msg.source
   }
